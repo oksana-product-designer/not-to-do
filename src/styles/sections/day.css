@@ -1,0 +1,86 @@
+/* Screen 4 · Full day. A plain white section (it fully covers the fixed 3D scene, hard edges, no fade),
+   a title and sub on the content grid, then five moments of the day in a row of equal columns divided by
+   thin rules. Phones: one moment per row, rules horizontal.
+   Motion (day.js, JS + motion welcome): the columns appear left to right and each time ticks up. */
+.day {
+  position: relative;
+  min-height: 100vh; /* at least a full screen, so it can cover the whole scene (and the scene can pause) */
+  min-height: 100svh;
+  padding: var(--space-10) var(--space-4);
+  background: var(--color-section-plain);
+  color: var(--color-text);
+}
+.day__inner { width: min(100%, var(--content-max)); margin-inline: auto; }
+.day__sub { margin-top: var(--space-3); }
+
+.day__moments {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  /* one shared set of rows for all five columns (each column is a subgrid), so labels, times, events,
+     lines and indexes line up across the row whatever their length */
+  grid-template-rows: auto 1fr auto auto auto;
+  min-height: var(--size-day-height);
+  margin-top: var(--space-9);
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--color-day-rule); /* with each column's right rule: a rule on every side */
+}
+.day__moment {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  padding: var(--space-5);
+  border-right: 1px solid var(--color-day-rule);
+}
+.day__label, .day__line, .day__index { font-size: var(--text-small); color: var(--color-text-muted); }
+.day__time {
+  align-self: center;
+  font-family: var(--font-display);
+  font-size: var(--text-day-time);
+  line-height: var(--line-height-display);
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+.day__event { font-weight: var(--weight-medium); }
+.day__line { margin-top: var(--space-1); }
+.day__index { margin-top: var(--space-6); font-family: var(--font-mono); font-size: var(--text-caption); }
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .day__time { font-size: var(--text-day-time-tablet); }
+  .day__moment { padding: var(--space-4); }
+}
+
+/* Phone: one moment per row; label and index share the first line, the time below */
+@media (max-width: 767px) {
+  .day { padding: var(--space-9) var(--space-4); }
+  .day__moments { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; margin-top: var(--space-7); border-left: 0; border-top: 1px solid var(--color-day-rule); }
+  .day__moment {
+    grid-row: auto;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: none;
+    grid-template-areas: "label index" "time time" "event event" "line line";
+    min-height: 0;
+    padding: var(--space-5) 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--color-day-rule);
+  }
+  .day__label { grid-area: label; }
+  .day__index { grid-area: index; margin-top: 0; align-self: center; }
+  .day__time { grid-area: time; margin: var(--space-3) 0 var(--space-2); font-size: var(--text-day-time-phone); }
+  .day__event { grid-area: event; }
+  .day__line { grid-area: line; }
+}
+
+/* Entrance (day.js adds is-day-ready, then is-day-in): columns fade and rise in, left to right. */
+@media (prefers-reduced-motion: no-preference) {
+  .day.is-day-ready:not(.is-day-in) .day__moment { opacity: 0; translate: 0 var(--shift-hero-item); }
+  .day.is-day-in .day__moment {
+    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero);
+    transition-delay: calc(var(--n, 0) * var(--stagger-day));
+  }
+  .day__moment:nth-child(2) { --n: 1; }
+  .day__moment:nth-child(3) { --n: 2; }
+  .day__moment:nth-child(4) { --n: 3; }
+  .day__moment:nth-child(5) { --n: 4; }
+}
