@@ -146,8 +146,12 @@ export function initIntro() {
     const skip = document.querySelector('.skip-intro');
     if (skip) skip.addEventListener('click', () => { bypass = true; clearTimeout(timer); release(); linger(false); announce(true); });
 
-    // Arriving below the intro (a link to #hero): the lines count as played.
-    if (window.scrollY >= intro.offsetHeight) {
+    // Arriving below the intro (opened at a link such as #hero or #how-to-play): the lines count as played.
+    // At this point the browser may not have scrolled to the link's target yet, so the target is checked too.
+    const linkTarget = (() => { try { return location.hash ? document.querySelector(location.hash) : null; } catch { return null; } })();
+    const openedBelow = linkTarget && !intro.contains(linkTarget) && linkTarget.getBoundingClientRect().top + window.scrollY >= intro.offsetHeight - 1;
+    if (openedBelow) bypass = true; // like Skip intro: the first scroll arrives below the intro, it must not rewind the lines
+    if (window.scrollY >= intro.offsetHeight || openedBelow) {
       render(last);
       freeAt = 0;
       announce(true, true);

@@ -48,3 +48,13 @@ const loadWhenWide = () => {
   sceneReady.then((showing) => { if (!showing) initScene(); });
 };
 if (!wideEnough.matches) wideEnough.addEventListener('change', loadWhenWide);
+
+// Opened at a link (for example #how-to-play): the browser jumps before the pinned sections have their final
+// size, so it can land short. Once everything has loaded, aim at the target again if it is off.
+if (location.hash) {
+  window.addEventListener('load', () => requestAnimationFrame(() => {
+    let target = null;
+    try { target = document.querySelector(location.hash); } catch { target = null; }
+    if (target && Math.abs(target.getBoundingClientRect().top) > 2) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+  }), { once: true });
+}

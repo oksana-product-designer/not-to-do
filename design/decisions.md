@@ -371,3 +371,8 @@
 - Contrast: muted text #5c5c5c on white 6.7:1.
 - Known, not changed: opening the page at a link below the hero (for example #how-to-play) still leaves the intro holding the page at the hero (pre-existing in intro.js); entering normally or with Skip intro is fine.
 - Tokens: --color-section-plain, --color-day-rule, --font-mono, --text-day-time, --text-day-time-tablet, --text-day-time-phone, --size-day-height, --stagger-day, --duration-day-tick.
+
+## 2026-11-18 · Fix: opening the page at a link below the hero
+- Opening the page directly at a link such as #how-to-play or #full-day left the intro holding the page at the hero (it thought its lines had not played yet), so the target could not be reached. Cause: the intro checked the position when the page started, before the browser had jumped to the link, and its first check then rewound the lines.
+- Now, if the page is opened at a target below the intro, the intro counts its lines as played and takes the same path as Skip intro (intro.js). After everything has loaded, the page aims at the link's target once more if it landed off (the pinned sections only reach their final size after the browser's first jump; main.js).
+- Checked at 1440x900 and 390x844: #hero, #how-to-play and #full-day open exactly at their target and scroll freely; a normal visit still plays the opening and intro (unchanged against the live site); swipe stops unchanged.
