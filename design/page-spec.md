@@ -99,7 +99,26 @@ Demo card: a picture of the app's task card (title, project pill "Waffle Cone Pr
 
 Phone (under 768px): pinned like desktop, arranged for a narrow screen: title on top, the live card full width, then three short progress bars in a row with only the active step's title and text below them. Reduced motion and no JS: three stacked blocks, each with its text and a small card in that step's final state.
 
-## Screen 4 · High score
+## Screen 4 · Full day
+
+Background: plain white (it fully covers the 3D scene: no sky, clouds or hills show through), hard edges at top and bottom. While it fills the screen the 3D scene stops rendering and resumes when it can show again. No header link.
+
+- Title (H2): A full day's work. Allegedly.
+- Sub: A typical Tuesday, 09:00 to 17:59.
+- Five moments (label / time / event / line / index):
+  - Start / 09:00 / Task assigned / Estimated at 3 hours. Bold. / 01
+  - Warm-up / 09:04 / Opened one video / Research, technically. / 02
+  - Deep focus / 11:30 / Reorganized desktop icons / By color, then by size. / 03
+  - Planning / 14:00 / Estimate quietly doubled / Nobody asked. Nobody will. / 04
+  - Finish / 17:59 / Looked busy / Level complete. / 05
+
+Layout (tablet and up): title and sub left-aligned to the content grid. Below, five equal columns divided by thin vertical rules (one on each side), about 420px tall. Each column: label at the top (small, muted), the time large in the middle (Imbue), the event (medium), the deadpan line (small, muted), the index at the bottom (monospace, small, muted). Lots of empty space, everything aligned.
+
+Motion: as the section enters view the columns appear left to right, 150 ms apart (fade and small rise, the hero item motion). Each time ticks up like a clock from the previous column's time (09:00 to 09:04, 09:04 to 11:30, and so on); column 01 starts at 09:00 and does not tick. Plays once. Reduced motion and no JS: everything final, no ticking.
+
+Phone (under 768px): one moment per row, rules horizontal, label and index on one line above the time.
+
+## Screen 5 · High score
 
 Scene: camera level, haze, hills enter at the bottom edge. Number counts up on arrival.
 
@@ -109,7 +128,7 @@ Scene: camera level, haze, hills enter at the bottom edge. Number counts up on a
 - Chips: 4h scrolling · 2h YouTube · 40m shopping
 - Note: A leaderboard of one. Nobody else needs to see it.
 
-## Screen 5 · Stealth
+## Screen 6 · Stealth
 
 Scene: camera drifts over the first hill. App screenshot slides in from the right.
 
@@ -118,7 +137,7 @@ Scene: camera drifts over the first hill. App screenshot slides in from the righ
 - Body: Your manager sees a plan. You see a score.
 - Image: app screenshot, Today's Not-to-do's
 
-## Screen 6 · Final
+## Screen 7 · Final
 
 Scene: camera settles low, hills fill the lower half, text sits in the sky.
 
