@@ -75,6 +75,18 @@ export function setFallbackZoom(z) {
   placeFallback();
 }
 
+// Pause and resume the scene's rendering (the Spline runtime's own stop/play), for stretches where it is
+// fully covered (the plain white Full day section). Safe before the scene has loaded: the wish is remembered.
+let wantPaused = false;
+export function pauseScene() {
+  wantPaused = true;
+  if (app && !app.isStopped) app.stop();
+}
+export function resumeScene() {
+  wantPaused = false;
+  if (app && app.isStopped) app.play();
+}
+
 // Load the scene. Resolves true if it is showing, false if the page stays on the image.
 export async function initScene() {
   const wrap = document.getElementById('scene');
@@ -93,7 +105,7 @@ export async function initScene() {
     }
 
     camera = found[0];
-    if (import.meta.env.DEV) window.__camRef = camera; // test hook, left out of production builds
+    if (import.meta.env.DEV) { window.__camRef = camera; window.__splineApp = app; } // test hooks, left out of production builds
     cameraHome = { x: camera.position.x, rotY: camera.rotation.y };
     setCameraPose(pose);
 
@@ -106,6 +118,7 @@ export async function initScene() {
     // Wait two frames so the first image of the scene is drawn, then crossfade.
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     wrap.classList.add('is-loaded');
+    if (wantPaused) app.stop(); // loaded while covered
     return true;
   } catch (error) {
     console.warn('[scene] 3D scene unavailable, keeping the static image.', error);
