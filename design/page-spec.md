@@ -112,7 +112,7 @@ Background: plain white (it fully covers the 3D scene: no sky, clouds or hills s
   - Planning / 14:00 / Estimate quietly doubled / Nobody asked. Nobody will. / 04
   - Finish / 17:59 / Looked busy / Level complete. / 05
 
-Layout (tablet and up): title and sub left-aligned to the content grid. Below, five equal columns divided by thin vertical rules (one on each side), about 420px tall. Each column: label at the top (small, muted), the time large in the middle (Imbue), the event (medium), the deadpan line (small, muted), the index at the bottom (monospace, small, muted). Lots of empty space, everything aligned.
+Layout (tablet and up): title and sub centered. Below, five equal columns divided by thin vertical rules (one on each side), about 420px tall. Each column: label at the top (small, muted), the time large in the middle (Imbue), the event (medium), the deadpan line (small, muted), the index at the bottom (monospace, small, muted). Lots of empty space, everything aligned.
 
 Motion: as the section enters view the columns appear left to right, 150 ms apart (fade and small rise, the hero item motion). Each time ticks up like a clock from the previous column's time (09:00 to 09:04, 09:04 to 11:30, and so on); column 01 starts at 09:00 and does not tick. Plays once. Reduced motion and no JS: everything final, no ticking.
 
