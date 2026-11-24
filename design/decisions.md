@@ -377,3 +377,9 @@
 - Now, if the page is opened at a target below the intro, the intro counts its lines as played and takes the same path as Skip intro (intro.js). After everything has loaded, the page aims at the link's target once more if it landed off (the pinned sections only reach their final size after the browser's first jump; main.js).
 - Checked at 1440x900 and 390x844: #hero, #how-to-play and #full-day open exactly at their target and scroll freely; a normal visit still plays the opening and intro (unchanged against the live site); swipe stops unchanged.
 - Full day title and sub centered (Oksana), instead of left-aligned to the content grid as in the brief. The moments below are unchanged.
+
+## 2026-11-24 · Intro to hero restored to the working version
+- Oksana: the intro to hero transition was broken again. Cause: commit 3615ba7 made the hero hold count from when the headline is triggered (is-hero-in), which is about 2 s before it is visible (it waits for the hills); with the fresh-swipe rule from bd2508f the wipe could then start before the hero had visibly arrived, and a fast non-stop scroll left the hero half-arrived (measured at 9.3 s) and ended on Problem.
+- Restored the rule from the version Oksana confirmed (9537708): the hero hold counts from when the hero has fully appeared (is-hero-done). Kept the later improvements that do not conflict with it: the 0.5 s hero rest after that and the fresh-swipe detection (quick swipes are not mistaken for one long gesture).
+- Checked: steady and fast continuous scrolls wait on the hero until it has fully appeared; fast scroll then one swipe starts the wipe; quick swipes 2; one long flick stops on the hero; Problem and How to play stops unchanged.
+- Cost: scrolling fast through the intro while swiping steadily takes about 5 swipes (7.5 s) before the wipe starts, because the intro's last lines and the hero's whole entrance play first.
