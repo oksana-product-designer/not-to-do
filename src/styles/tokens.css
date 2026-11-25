@@ -190,7 +190,6 @@
   /* Screen 4 · Full day */
   --color-section-plain: #ffffff;          /* plain white section background: fully covers the 3D scene */
   --color-day-rule: #e4e4e8;               /* thin rules between the moments (decorative) */
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; /* system monospace, nothing downloaded (the moment index) */
   --text-day-time: 4rem;                   /* the big time in each column: 64px on desktop */
   --text-day-time-tablet: 3rem;            /* 48px from 768 to 1279, so "11:30" fits a column */
   --text-day-time-phone: 2.5rem;           /* 40px on phones */

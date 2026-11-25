@@ -405,3 +405,6 @@ Correction to the entry above: the title had moved up to just below the header (
 
 ## 2026-11-25 · Full day: header to title = columns to the screen's bottom
 The title stays where it was (160px from the top, 80px below the header). The room below the columns is now that same 80px gap (`--gap-day-edge`), measured from the screen's bottom edge, instead of 160px, so the columns grow (about 509px tall at 1440x900). `--offset-day-edge` is now built from the header's position plus that gap. On short screens such as 1280x720 the 420px minimum wins and the section scrolls a little. Phones unchanged.
+
+## 2026-11-25 · Full day: no numbering
+The 01 to 05 index at the foot of each column is removed (markup, styles, and the `--font-mono` token, which only it used). The columns now end on the deadpan line; the list is still an ordered list for screen readers. Why: your request; the columns read cleaner without them.
