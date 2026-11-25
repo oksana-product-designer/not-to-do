@@ -61,7 +61,6 @@
   min-height: var(--size-day-height);
   padding: 0;
   list-style: none;
-  border-left: 1px solid var(--color-day-rule); /* with each column's right rule: a rule on every side */
 }
 .day__moment {
   display: grid;
@@ -71,6 +70,8 @@
   padding: var(--space-5);
   border-right: 1px solid var(--color-day-rule);
 }
+/* the outer left rule belongs to the first column (not the list), so it stays hidden and appears with it */
+.day__moment:first-child { border-left: 1px solid var(--color-day-rule); }
 .day__label, .day__line { font-size: var(--text-small); color: var(--color-text-muted); }
 .day__time {
   align-self: center;
@@ -92,7 +93,7 @@
    the time sits on the left (fixed column, so the events line up), label, event and line stacked beside it. */
 @media (max-width: 767px) {
   .day { padding-inline: var(--space-4); }
-  .day__moments { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(5, 1fr); min-height: 0; border-left: 0; border-top: 1px solid var(--color-day-rule); }
+  .day__moments { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(5, 1fr); min-height: 0; }
   .day__moment {
     grid-row: auto;
     grid-template-columns: var(--size-day-time-col) minmax(0, 1fr);
@@ -104,6 +105,7 @@
     border-right: 0;
     border-bottom: 1px solid var(--color-day-rule);
   }
+  .day__moment:first-child { border-left: 0; border-top: 1px solid var(--color-day-rule); } /* the top rule appears with the first row */
   .day__label { grid-area: label; }
   .day__time { grid-area: time; font-size: var(--text-day-time-phone); }
   .day__event { grid-area: event; }

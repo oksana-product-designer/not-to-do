@@ -414,3 +414,6 @@ Before, each phone row stacked label, a 40px time, event and line, so the list r
 
 ## 2026-11-25 · Full day fits short phones too
 On phones 700px tall or less (iPhone SE: 375x667), the gap between the title block and the list goes from 48 to 24px (`--space-5`) and each row's top and bottom padding from 12 to 8px (`--space-2`). The day now fits the screen exactly there too, with the 32px edge gaps kept. Taller phones, tablet and desktop unchanged.
+
+## 2026-11-25 · Full day: no stray rule before the columns appear
+The outer left rule (tablet and up) and the top rule (phones) were drawn by the list itself, so they showed alone while the section rose and before the columns played in. They now belong to the first column, so they stay hidden and appear with it. Look unchanged once shown.
