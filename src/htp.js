@@ -137,6 +137,22 @@ export function initHtp() {
     active: () => section.classList.contains('is-pinned'),
   });
 
+  // Leaving (on the way to Full day): the stage fades and drifts up as the clouds thicken. Scrubbed and
+  // reversible; it accelerates away (an exit), finished by the time How to play is half way off the screen.
+  const stage = section.querySelector('.htp__stage');
+  const leave = gsap.parseEase('power2.in');
+  ScrollTrigger.create({
+    trigger: section,
+    start: 'bottom bottom',
+    end: 'bottom 50%',
+    scrub: WIPE_SMOOTHING,
+    onUpdate: (self) => {
+      const t = leave(self.progress);
+      stage.style.opacity = t ? (1 - t).toFixed(3) : '';
+      stage.style.translate = t ? `0 ${(-t * tokenNumber('--shift-problem-exit', 40)).toFixed(1)}px` : '';
+    },
+  });
+
   // Level buttons: go to the start of that level's share of the pinned scroll.
   buttons.forEach((button, i) => {
     button.addEventListener('click', () => {

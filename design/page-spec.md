@@ -99,9 +99,13 @@ Demo card: a picture of the app's task card (title, project pill "Waffle Cone Pr
 
 Phone (under 768px): pinned like desktop, arranged for a narrow screen: title on top, the live card full width, then three short progress bars in a row with only the active step's title and text below them. Reduced motion and no JS: three stacked blocks, each with its text and a small card in that step's final state.
 
+## Transition 3 to 4 · Into the clouds
+
+From How to play to Full day the page passes through the clouds again. As How to play leaves, its content fades and drifts up, and the 3D camera sinks from the top of the cloud layer into its heart, so the clouds fill the screen (a cloud stretch of 0.8 screen of scroll on tablet and desktop). Full day then rises out of them: its top is a long soft fade from cloud white into its white. Scroll-tied and reversible. Phones, reduced motion and no JS: no 3D, no stretch; the soft white edge carries the hand-over.
+
 ## Screen 4 · Full day
 
-Background: plain white (it fully covers the 3D scene: no sky, clouds or hills show through), hard edges at top and bottom. While it fills the screen the 3D scene stops rendering and resumes when it can show again. No header link.
+Background: plain white (it fully covers the 3D scene: no sky, clouds or hills show through), rising out of the clouds with a soft top edge, hard edge at the bottom. While it fills the screen the 3D scene stops rendering and resumes when it can show again. No header link.
 
 - Title (H2): A full day's work. Allegedly.
 - Sub: A typical Tuesday, 09:00 to 17:59.

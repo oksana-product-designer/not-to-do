@@ -11,6 +11,29 @@
   color: var(--color-text);
 }
 .day__inner { width: min(100%, var(--content-max)); margin-inline: auto; }
+
+/* Rising out of the clouds: a long soft edge above the section, from transparent cloud white into its white,
+   instead of a hard line. Tablet and up with motion: a cloud stretch before it, where the camera sinks into
+   the clouds (scroll.js) so they fill the screen. Phones, reduced motion, no JS: no stretch (there is no 3D
+   scene there, the static image would show); the soft edge alone carries the hand-over. */
+.day::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--size-day-fade);
+  background: linear-gradient(to bottom, var(--color-cloud-cover-edge), var(--color-section-plain));
+  pointer-events: none;
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .js .day { margin-top: var(--length-cloud-bridge); }
+  /* the 3D scene did not load (or not yet): fill the stretch with cloud white instead of the static image */
+  .js .scene:not(.is-loaded) ~ main .day::before {
+    height: calc(var(--length-cloud-bridge) + var(--size-day-fade));
+    background: linear-gradient(to bottom, var(--color-cloud-cover), var(--color-section-plain));
+  }
+}
 .day__title, .day__sub { text-align: center; } /* centered above the moments (Oksana) */
 .day__sub { margin-top: var(--space-3); }
 

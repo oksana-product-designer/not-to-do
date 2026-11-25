@@ -182,6 +182,10 @@
   --color-card-button-pressed: #dcdcee;
   --color-card-empty: #ececf0;             /* placeholder bar where no value is chosen yet */
 
+  /* How to play to Full day: the clouds fill the screen in between */
+  --length-cloud-bridge: 80vh;             /* scroll between the two sections where the camera sinks into the clouds (3D scene only) */
+  --size-day-fade: 40vh;                   /* soft cloud-white edge above Full day: it rises out of the clouds */
+
   /* Screen 4 · Full day */
   --color-section-plain: #ffffff;          /* plain white section background: fully covers the 3D scene */
   --color-day-rule: #e4e4e8;               /* thin rules between the moments (decorative) */

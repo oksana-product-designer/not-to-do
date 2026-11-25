@@ -4,6 +4,9 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { POSES, setCameraPose, setFallbackShift, setFallbackZoom } from './scene.js';
 import { tokenMs, tokenNumber } from './tokens.js';
+
+// The cloud stretch between How to play and Full day, in pixels, as the page lays it out (day.css; 0 on phones).
+const cloudBridgePx = () => { const day = document.getElementById('full-day'); return day ? parseFloat(getComputedStyle(day).marginTop) || 0 : 0; };
 import { wipeStages, wipeEase, holdLengthPx, wipeLengthPx, WIPE_SMOOTHING } from './wipe.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -91,6 +94,10 @@ const SEGMENTS = [
   { trigger: '#act', start: () => `top+=${holdLengthPx()} top`, end: () => `+=${wipeLengthPx()}`, from: POSES.hero, to: POSES.problem, path: climb, smoothing: WIPE_SMOOTHING },
   // How to play: while the section is pinned, the camera sinks slowly from the sky into the top of the cloud layer.
   { trigger: '#how-to-play', start: 'top top', end: 'bottom bottom', from: POSES.problem, to: POSES.htp, path: sink, smoothing: WIPE_SMOOTHING },
+  // How to play to Full day: as How to play leaves, the camera sinks into the heart of the clouds, so they fill
+  // the screen; Full day then rises out of them. From the moment How to play starts to leave (Full day's top is
+  // the cloud stretch below the screen) until Full day's top is 60% down the screen, so the clouds have filled it.
+  { trigger: '#full-day', start: () => `top bottom+=${cloudBridgePx()}`, end: 'top 60%', from: POSES.htp, to: POSES.inClouds, path: sink, smoothing: WIPE_SMOOTHING },
 ];
 const progress = SEGMENTS.map(() => 0);
 let nudge = 0; // small extra progress used by the idle "dip" in intro.js
