@@ -10,7 +10,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: var(--offset-nav) var(--space-6) var(--space-9); /* like How to play's stage: clear of the header on top */
+  /* clear of the header on top, and the same room below the columns as above the title */
+  padding: var(--offset-nav) var(--space-6);
   background: var(--color-section-plain);
   color: var(--color-text);
 }
@@ -20,6 +21,12 @@
   gap: var(--gap-section-group);
   width: min(100%, var(--content-max));
   margin-inline: auto;
+}
+/* Tablet and up: the group fills the screen height between the two equal margins; the columns take the
+   spare height (their time row grows, so the times stay centered between the labels and the events) */
+@media (min-width: 768px) {
+  .day__inner { flex: 1; }
+  .day__moments { flex: 1; }
 }
 .day__head { text-align: center; }
 
@@ -86,7 +93,7 @@
 
 /* Phone: one moment per row; label and index share the first line, the time below */
 @media (max-width: 767px) {
-  .day { padding: var(--offset-nav) var(--space-4) var(--space-9); justify-content: flex-start; }
+  .day { padding: var(--offset-nav) var(--space-4); justify-content: flex-start; }
   .day__moments { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; border-left: 0; border-top: 1px solid var(--color-day-rule); }
   .day__moment {
     grid-row: auto;
