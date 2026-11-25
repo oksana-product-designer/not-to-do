@@ -402,3 +402,6 @@ On tablet and up, the Full day group now fills the screen: the columns stretch t
 
 ## 2026-11-25 · Full day keeps its original room above the title
 Correction to the entry above: the title had moved up to just below the header (96px from the top). It is back where it was, 160px from the top of the screen on tablet and up (new token `--offset-day-edge` = `--offset-nav` + `--space-8`; before it sat at about 164px at 1440x900, the nearest step on the scale is 160). The same 160px is left below the columns, and the columns take the height in between (420px minimum). Phones keep 96px top and bottom, as before.
+
+## 2026-11-25 · Full day: header to title = columns to the screen's bottom
+The title stays where it was (160px from the top, 80px below the header). The room below the columns is now that same 80px gap (`--gap-day-edge`), measured from the screen's bottom edge, instead of 160px, so the columns grow (about 509px tall at 1440x900). `--offset-day-edge` is now built from the header's position plus that gap. On short screens such as 1280x720 the 420px minimum wins and the section scrolls a little. Phones unchanged.

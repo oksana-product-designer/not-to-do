@@ -220,7 +220,8 @@
   --offset-nav-top: 16px;                  /* header distance from the top of the screen */
   --size-nav-height: 64px;                 /* header pill height */
   --offset-nav: calc(var(--offset-nav-top) + var(--size-nav-height) + var(--space-4)); /* room left above a section when a header link scrolls to it */
-  --offset-day-edge: calc(var(--offset-nav) + var(--space-8)); /* Full day, tablet and up: room above the title and below the columns (160px) */
+  --gap-day-edge: calc(var(--space-8) + var(--space-4)); /* Full day, tablet and up: header to title, and columns to the bottom of the screen (80px) */
+  --offset-day-edge: calc(var(--offset-nav-top) + var(--size-nav-height) + var(--gap-day-edge)); /* title 160px from the top, 80px below the header */
   --offset-hero-top: calc(var(--offset-nav) + var(--space-6));  /* hero text starts below the header */
   --offset-hero-cue: 40px;                 /* hero scroll cue distance from the bottom edge of the screen (set by Oksana; between the 32 and 48 steps) */
   --offset-hero-cue-tablet: 96px;          /* tablet (768 to 1279): lifted above the "Built with Spline" badge in the bottom right */
