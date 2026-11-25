@@ -71,7 +71,9 @@ design/
 
 ## Content sections (spacing and appearance)
 
-Every section after Problem (How to play, Full day, and every new one) follows these rules. Full day is the reference implementation (`day.css`, `day.js`). Hero, Problem and the intro have their own compositions and are out of scope.
+Every section after Problem (Full day and every new one) follows these rules. Full day is the reference implementation (`day.css`, `day.js`). Hero, Problem and the intro have their own compositions and are out of scope.
+
+Exception: How to play follows the appearance rules but not the edge rule. Its main element (the app card) is a fixed-shape picture that cannot fill the height, so its group stays compact and centered on the screen, 48px between parts, header room on top and `--space-9` at the bottom. Decided 2026-11-25.
 
 Spacing
 - One centered group: title block (H2 + sub, centered), then the main element, then anything after it. The same gap between each part: `--gap-section-group` (48px).
@@ -129,4 +131,3 @@ Checks for a new or changed section: measure both edge gaps at 1440x900, 768x102
 - Does the Spline file's own motion code run in this export? If not, cloud drift moves into `scene.js`.
 - Signup: where does "Start avoiding" go? Placeholder `#signup` until decided.
 - Pricing or free-plan note: placeholder until decided.
-- How to play does not follow the section edge rule yet: its group is centered, with header room on top and 96px at the bottom (clear of the "Built with Spline" badge). Its appearance already matches. Decide whether to align it.

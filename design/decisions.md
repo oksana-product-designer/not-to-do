@@ -420,3 +420,6 @@ The outer left rule (tablet and up) and the top rule (phones) were drawn by the 
 
 ## 2026-11-25 · Section rules made project wide
 The spacing and appearance rules worked out on Full day are now written into CLAUDE.md ("Content sections") for every section after Problem. Tokens renamed by role so new sections share them: `--gap-day-edge` → `--gap-section-edge`, `--offset-day-edge` → `--offset-section-top`, and new `--delay-section-main` (240ms) and `--stagger-section-item` (70ms), which How to play's `--delay-htp-card` / `--stagger-htp-step` and Full day's `--delay-day-columns` / `--stagger-day` now point to. No values changed; Full day measures the same at every size. How to play's edge spacing still differs (noted as an open question).
+
+## 2026-11-25 · How to play is the exception to the section edge rule
+Tried: How to play with equal edge gaps (header to title = steps to the bottom of the screen). Its card is a fixed-shape picture, so the spare height became empty space around it (158px on tablet, 146px on phones, instead of 48px), and on 1280x800 the steps fell short of the 80px bottom gap. Undone. How to play keeps its compact centered group; CLAUDE.md records it as the one exception (it still follows the appearance rules).
