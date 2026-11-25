@@ -120,7 +120,7 @@ Layout (tablet and up): the same rules as How to play: title and sub centered, t
 
 Motion, the same rules as How to play: the content stays hidden while the section rises out of the clouds and appears in place once the section reaches the top: the title's words rise through their windows, the sub settles (fade, small rise, blur clearing), then the columns follow left to right one step apart (70 ms), each time ticking up like a clock from the previous column's time as its column arrives (09:00 does not tick). Scrolling back up out of the section resets it, so it plays again. Reduced motion and no JS: everything final, no ticking.
 
-Phone (under 768px): the whole day fits one screen, with the same rule as desktop (the gap from the header to the title equals the gap from the list to the bottom of the screen, 32px here). One moment per row, rules horizontal, the rows share the height evenly. In each row the time (32px) sits on the left in a fixed column, with the label, event and line stacked beside it.
+Phone (under 768px): the whole day fits one screen, with the same rule as desktop (the gap from the header to the title equals the gap from the list to the bottom of the screen, 32px here). One moment per row, rules horizontal, the rows share the height evenly. In each row the time (32px) sits on the left in a fixed column, with the label, event and line stacked beside it. Short phones (667px tall and less): 24px under the title block and tighter rows, so it still fits.
 
 ## Screen 5 · High score
 

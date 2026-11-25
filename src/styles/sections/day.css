@@ -110,6 +110,12 @@
   .day__line { grid-area: line; margin-top: 0; }
 }
 
+/* Short phones (iPhone SE size and below): tighter gap under the title and tighter rows, so the day still fits */
+@media (max-width: 767px) and (max-height: 700px) {
+  .day__inner { gap: var(--space-5); }
+  .day__moment { padding-block: var(--space-2); }
+}
+
 /* Entrance, the same order and motion as How to play (day.js adds is-day-ready, then is-day-in when the
    section is in place, and takes it away when the reader scrolls back up, so it plays again):
    1. the title's words rise through their windows (.word-window, base.css);
