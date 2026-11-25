@@ -11,7 +11,7 @@
   flex-direction: column;
   justify-content: center;
   /* clear of the header on top, and the same room below the columns as above the title */
-  padding: var(--offset-nav) var(--space-6);
+  padding: var(--offset-day-edge) var(--space-6) var(--gap-day-edge); /* header to title = columns to the bottom edge */
   background: var(--color-section-plain);
   color: var(--color-text);
 }
@@ -22,13 +22,10 @@
   width: min(100%, var(--content-max));
   margin-inline: auto;
 }
-/* Tablet and up: the group fills the screen height between the two equal margins; the columns take the
-   spare height (their time row grows, so the times stay centered between the labels and the events) */
-@media (min-width: 768px) {
-  .day { padding-block: var(--offset-day-edge) var(--gap-day-edge); } /* header to title = columns to the bottom edge */
-  .day__inner { flex: 1; }
-  .day__moments { flex: 1; }
-}
+/* The group fills the screen height between the two equal gaps; the columns (rows on phones) take the
+   spare height (on tablet and up their time row grows, so the times stay centered) */
+.day__inner { flex: 1; }
+.day__moments { flex: 1; }
 .day__head { text-align: center; }
 
 /* Rising out of the clouds: a long soft edge above the section, from transparent cloud white into its white,
@@ -91,24 +88,26 @@
   .day__moment { padding: var(--space-4); }
 }
 
-/* Phone: one moment per row; the label, then the time below */
+/* Phone: the whole day fits one screen. One moment per row, the rows share the height evenly; in each row
+   the time sits on the left (fixed column, so the events line up), label, event and line stacked beside it. */
 @media (max-width: 767px) {
-  .day { padding: var(--offset-nav) var(--space-4); justify-content: flex-start; }
-  .day__moments { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; border-left: 0; border-top: 1px solid var(--color-day-rule); }
+  .day { padding-inline: var(--space-4); }
+  .day__moments { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(5, 1fr); min-height: 0; border-left: 0; border-top: 1px solid var(--color-day-rule); }
   .day__moment {
     grid-row: auto;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: var(--size-day-time-col) minmax(0, 1fr);
     grid-template-rows: none;
-    grid-template-areas: "label" "time" "event" "line";
-    min-height: 0;
-    padding: var(--space-5) 0;
+    grid-template-areas: "time label" "time event" "time line";
+    align-content: center;
+    column-gap: var(--space-5);
+    padding: var(--space-3) 0;
     border-right: 0;
     border-bottom: 1px solid var(--color-day-rule);
   }
   .day__label { grid-area: label; }
-  .day__time { grid-area: time; margin: var(--space-3) 0 var(--space-2); font-size: var(--text-day-time-phone); }
+  .day__time { grid-area: time; font-size: var(--text-day-time-phone); }
   .day__event { grid-area: event; }
-  .day__line { grid-area: line; }
+  .day__line { grid-area: line; margin-top: 0; }
 }
 
 /* Entrance, the same order and motion as How to play (day.js adds is-day-ready, then is-day-in when the

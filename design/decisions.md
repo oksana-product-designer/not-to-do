@@ -408,3 +408,6 @@ The title stays where it was (160px from the top, 80px below the header). The ro
 
 ## 2026-11-25 · Full day: no numbering
 The 01 to 05 index at the foot of each column is removed (markup, styles, and the `--font-mono` token, which only it used). The columns now end on the deadpan line; the list is still an ordered list for screen readers. Why: your request; the columns read cleaner without them.
+
+## 2026-11-25 · Full day on phones fits one screen
+Before, each phone row stacked label, a 40px time, event and line, so the list ran about 1.5 screens and scrolled under the header. Now each row puts the time (32px, `--text-day-time-phone`) on the left in a fixed column (`--size-day-time-col`, 64px) with label, event and line beside it, and the five rows share the height evenly. The edge rule is the same as desktop: header to title = list to the bottom of the screen, 32px on phones (`--gap-day-edge` steps down in the phone token block). Fits 390x844 and 430x932 exactly; on a 375x667 phone the last line sits about 27px below the screen and the section scrolls a little.
