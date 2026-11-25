@@ -399,3 +399,6 @@
 
 ## 2026-11-25 · Full day fills the screen height
 On tablet and up, the Full day group now fills the screen: the columns stretch to take the spare height, and the time row grows so each time stays centered between its label and its event. The room above the title (`--offset-nav`, clear of the header) is now also the room below the columns, on every size (it was `--space-9` below). The columns keep their 420px minimum, so short screens scroll a little instead of squeezing them. Phones keep the stacked rows, with the same equal margins. Why: the group sat in the middle with empty white above and below; filling the height makes the day read as a full page and keeps the margins even.
+
+## 2026-11-25 · Full day keeps its original room above the title
+Correction to the entry above: the title had moved up to just below the header (96px from the top). It is back where it was, 160px from the top of the screen on tablet and up (new token `--offset-day-edge` = `--offset-nav` + `--space-8`; before it sat at about 164px at 1440x900, the nearest step on the scale is 160). The same 160px is left below the columns, and the columns take the height in between (420px minimum). Phones keep 96px top and bottom, as before.

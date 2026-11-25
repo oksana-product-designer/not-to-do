@@ -25,6 +25,7 @@
 /* Tablet and up: the group fills the screen height between the two equal margins; the columns take the
    spare height (their time row grows, so the times stay centered between the labels and the events) */
 @media (min-width: 768px) {
+  .day { padding-block: var(--offset-day-edge); }
   .day__inner { flex: 1; }
   .day__moments { flex: 1; }
 }
