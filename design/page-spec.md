@@ -116,9 +116,9 @@ Background: plain white (it fully covers the 3D scene: no sky, clouds or hills s
   - Planning / 14:00 / Estimate quietly doubled / Nobody asked. Nobody will. / 04
   - Finish / 17:59 / Looked busy / Level complete. / 05
 
-Layout (tablet and up): title and sub centered. Below, five equal columns divided by thin vertical rules (one on each side), about 420px tall. Each column: label at the top (small, muted), the time large in the middle (Imbue), the event (medium), the deadpan line (small, muted), the index at the bottom (monospace, small, muted). Lots of empty space, everything aligned.
+Layout (tablet and up): the same rules as How to play: title and sub centered, then the five columns, as one group centered below the header with 48 px between parts. The five equal columns are divided by thin vertical rules (one on each side), about 420px tall. Each column: label at the top (small, muted), the time large in the middle (Imbue), the event (medium), the deadpan line (small, muted), the index at the bottom (monospace, small, muted).
 
-Motion: as the section enters view the columns appear left to right, 150 ms apart (fade and small rise, the hero item motion). Each time ticks up like a clock from the previous column's time (09:00 to 09:04, 09:04 to 11:30, and so on); column 01 starts at 09:00 and does not tick. Plays once. Reduced motion and no JS: everything final, no ticking.
+Motion, the same rules as How to play: the content stays hidden while the section rises out of the clouds and appears in place once the section reaches the top: the title's words rise through their windows, the sub settles (fade, small rise, blur clearing), then the columns follow left to right one step apart (70 ms), each time ticking up like a clock from the previous column's time as its column arrives (09:00 does not tick). Scrolling back up out of the section resets it, so it plays again. Reduced motion and no JS: everything final, no ticking.
 
 Phone (under 768px): one moment per row, rules horizontal, label and index on one line above the time.
 

@@ -168,7 +168,8 @@
   --scale-htp-card: 1.45;                  /* the live card is the main visual: shown 1.45x larger (about 700px wide) */
   --scale-htp-card-short: 1.25;            /* screens under 860px tall */
   --scale-htp-card-tablet: 1.1;            /* tablet: a little smaller so it fits with the steps row */
-  --gap-htp-group: var(--space-7);         /* How to play: the same 48px between title, card and steps */
+  --gap-section-group: var(--space-7);     /* a section's title block, main element and the rest: the same 48px between each (How to play, Full day) */
+  --gap-htp-group: var(--gap-section-group);
   --htp-type-share: 0.55;                  /* share of level 1 used to type the title; the estimate ticks up in the rest */
   --htp-shuffle-turns: 3;                  /* times the Instead reel spins through the options before landing */
   --htp-count-share: 0.8;                  /* share of level 3 used to count the tracked time up */
@@ -194,7 +195,8 @@
   --text-day-time-tablet: 3rem;            /* 48px from 768 to 1279, so "11:30" fits a column */
   --text-day-time-phone: 2.5rem;           /* 40px on phones */
   --size-day-height: 420px;                /* height of the five columns */
-  --stagger-day: 150ms;                    /* the columns appear this far apart, left to right (read by day.js) */
+  --stagger-day: var(--stagger-htp-step);  /* the columns appear this far apart, left to right, like How to play's steps (read by day.js) */
+  --delay-day-columns: var(--delay-htp-card); /* the columns start as the title words are rising, like How to play's card (read by day.js) */
   --duration-day-tick: 1200ms;             /* each time ticks up from the previous one over this long (read by day.js) */
 
   /* Layers */

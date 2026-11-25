@@ -1,16 +1,27 @@
-/* Screen 4 · Full day. A plain white section (it fully covers the fixed 3D scene, hard edges, no fade),
-   a title and sub on the content grid, then five moments of the day in a row of equal columns divided by
-   thin rules. Phones: one moment per row, rules horizontal.
-   Motion (day.js, JS + motion welcome): the columns appear left to right and each time ticks up. */
+/* Screen 4 · Full day. A plain white section (it fully covers the fixed 3D scene), a title and sub, then five
+   moments of the day in a row of equal columns divided by thin rules. Phones: one moment per row.
+   Same rules as How to play: title, sub and columns are one group centered below the header with the same
+   gap between parts (--gap-section-group), and the content appears in place once the section is at the top
+   (day.js): title words rise, the sub settles, the columns follow left to right while their times tick. */
 .day {
   position: relative;
   min-height: 100vh; /* at least a full screen, so it can cover the whole scene (and the scene can pause) */
   min-height: 100svh;
-  padding: var(--space-10) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--offset-nav) var(--space-6) var(--space-9); /* like How to play's stage: clear of the header on top */
   background: var(--color-section-plain);
   color: var(--color-text);
 }
-.day__inner { width: min(100%, var(--content-max)); margin-inline: auto; }
+.day__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section-group);
+  width: min(100%, var(--content-max));
+  margin-inline: auto;
+}
+.day__head { text-align: center; }
 
 /* Rising out of the clouds: a long soft edge above the section, from transparent cloud white into its white,
    instead of a hard line. Tablet and up with motion: a cloud stretch before it, where the camera sinks into
@@ -34,7 +45,6 @@
     background: linear-gradient(to bottom, var(--color-cloud-cover), var(--color-section-plain));
   }
 }
-.day__title, .day__sub { text-align: center; } /* centered above the moments (Oksana) */
 .day__sub { margin-top: var(--space-3); }
 
 .day__moments {
@@ -44,7 +54,6 @@
      lines and indexes line up across the row whatever their length */
   grid-template-rows: auto 1fr auto auto auto;
   min-height: var(--size-day-height);
-  margin-top: var(--space-9);
   padding: 0;
   list-style: none;
   border-left: 1px solid var(--color-day-rule); /* with each column's right rule: a rule on every side */
@@ -77,8 +86,8 @@
 
 /* Phone: one moment per row; label and index share the first line, the time below */
 @media (max-width: 767px) {
-  .day { padding: var(--space-9) var(--space-4); }
-  .day__moments { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; margin-top: var(--space-7); border-left: 0; border-top: 1px solid var(--color-day-rule); }
+  .day { padding: var(--offset-nav) var(--space-4) var(--space-9); justify-content: flex-start; }
+  .day__moments { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; min-height: 0; border-left: 0; border-top: 1px solid var(--color-day-rule); }
   .day__moment {
     grid-row: auto;
     grid-template-columns: 1fr auto;
@@ -96,12 +105,26 @@
   .day__line { grid-area: line; }
 }
 
-/* Entrance (day.js adds is-day-ready, then is-day-in): columns fade and rise in, left to right. */
+/* Entrance, the same order and motion as How to play (day.js adds is-day-ready, then is-day-in when the
+   section is in place, and takes it away when the reader scrolls back up, so it plays again):
+   1. the title's words rise through their windows (.word-window, base.css);
+   2. the sub settles: fade, small rise, blur clearing;
+   3. the columns follow left to right, one step apart, each time ticking up as its column arrives. */
 @media (prefers-reduced-motion: no-preference) {
+  .day.is-day-ready:not(.is-day-in) .day__title .word-window > span { transform: translateY(105%) rotate(var(--rotate-hero-word)); opacity: 0; }
+  .day.is-day-ready:not(.is-day-in) .day__sub { opacity: 0; translate: 0 var(--shift-hero-item); filter: blur(var(--blur-hero-item)); }
   .day.is-day-ready:not(.is-day-in) .day__moment { opacity: 0; translate: 0 var(--shift-hero-item); }
+  .day.is-day-in .day__title .word-window > span {
+    transition: transform var(--duration-hero-word) var(--ease-hero), opacity var(--duration-hero-word) var(--ease-hero);
+    transition-delay: calc(var(--i, 0) * var(--stagger-hero-word));
+  }
+  .day.is-day-in .day__sub {
+    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero), filter var(--duration-hero-item) var(--ease-hero);
+    transition-delay: calc(var(--stagger-hero-step) * 2);
+  }
   .day.is-day-in .day__moment {
     transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero);
-    transition-delay: calc(var(--n, 0) * var(--stagger-day));
+    transition-delay: calc(var(--delay-day-columns) + var(--n, 0) * var(--stagger-day));
   }
   .day__moment:nth-child(2) { --n: 1; }
   .day__moment:nth-child(3) { --n: 2; }
