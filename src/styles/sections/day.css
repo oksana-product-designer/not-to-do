@@ -11,7 +11,7 @@
   flex-direction: column;
   justify-content: center;
   /* clear of the header on top, and the same room below the columns as above the title */
-  padding: var(--offset-day-edge) var(--space-6) var(--gap-day-edge); /* header to title = columns to the bottom edge */
+  padding: var(--offset-section-top) var(--space-6) var(--gap-section-edge); /* header to title = columns to the bottom edge */
   background: var(--color-section-plain);
   color: var(--color-text);
 }

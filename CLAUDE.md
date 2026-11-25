@@ -69,6 +69,26 @@ design/
 - Breakpoints: 390 (phone), 768 (tablet), 1280 (desktop), 1440 (wide). Build mobile first.
 - Log any design decision that changes tokens, layout or copy in `design/decisions.md`.
 
+## Content sections (spacing and appearance)
+
+Every section after Problem (How to play, Full day, and every new one) follows these rules. Full day is the reference implementation (`day.css`, `day.js`). Hero, Problem and the intro have their own compositions and are out of scope.
+
+Spacing
+- One centered group: title block (H2 + sub, centered), then the main element, then anything after it. The same gap between each part: `--gap-section-group` (48px).
+- The group fills the screen height. The gap from the bottom of the header to the title equals the gap from the bottom of the main element to the bottom of the screen: `--gap-section-edge` (80px; 32px on phones). Use `--offset-section-top` for the top padding and `--gap-section-edge` for the bottom. The main element takes the spare height (`flex: 1`); its contents stay centered inside it.
+- The main element may keep a minimum height; on screens too short for it the section scrolls a little rather than squeezing it.
+- Phones: the whole section fits one screen (390x844 and 375x667). Make rows compact rather than stacking tall blocks. Short phones (700px tall or less) may tighten inner gaps.
+- Sub sits `--space-3` under the title.
+
+Appearance
+- Content appears in place, once the section has arrived at the top of the screen (ScrollTrigger `start: 'top 2px'`), never while it is still rising or sliding in.
+- Order: 1. title words rise through their windows (`.word-window`, `--stagger-hero-word`); 2. the sub settles (fade, `--shift-hero-item` rise, `--blur-hero-item` clearing) two `--stagger-hero-step` later; 3. the main element starts at `--delay-section-main`, while the words are still rising; 4. repeated items (steps, columns, rows) follow in reading order, `--stagger-section-item` apart. Durations and easing: the hero tokens (`--duration-hero-word`, `--duration-hero-item`, `--ease-hero`).
+- Scrolling back up out of the section resets it, so it plays again. Any JS motion (ticking numbers, counters) restarts cleanly and always lands on the real final value.
+- Nothing shows before its item: every rule, border, background or decoration belongs to the element that animates in, never to a wrapper that stays visible.
+- The hidden "before" state only applies once the section's JS runs with motion allowed (a ready class such as `is-day-ready`). No JS or `prefers-reduced-motion`: everything final, no motion.
+
+Checks for a new or changed section: measure both edge gaps at 1440x900, 768x1024, 390x844 and 375x667; confirm nothing is visible while the section rises; confirm the replay after scrolling back up; screenshot reduced motion.
+
 ## 3D scene
 
 - Spline file: https://app.spline.design/file/d1fdf642-2947-4765-a86b-1b5a1361b28e
@@ -109,3 +129,4 @@ design/
 - Does the Spline file's own motion code run in this export? If not, cloud drift moves into `scene.js`.
 - Signup: where does "Start avoiding" go? Placeholder `#signup` until decided.
 - Pricing or free-plan note: placeholder until decided.
+- How to play does not follow the section edge rule yet: its group is centered, with header room on top and 96px at the bottom (clear of the "Built with Spline" badge). Its appearance already matches. Decide whether to align it.

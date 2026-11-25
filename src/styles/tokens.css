@@ -157,10 +157,12 @@
   --rotate-htp-card: 12deg;                /* the card starts tipped back (3D) and flattens as it lands */
   --perspective-htp: 1400px;               /* depth for that tip */
   --duration-htp-card: 1200ms;             /* the card's arrival (a dramatic reveal, the section's main visual) */
-  --delay-htp-card: 240ms;                 /* the card starts as the title words are rising */
+  --delay-section-main: 240ms;             /* content sections: the main element starts this long after the title words, while they are still rising */
+  --stagger-section-item: 70ms;            /* content sections: repeated items (steps, columns, rows) arrive this far apart, in reading order */
+  --delay-htp-card: var(--delay-section-main); /* the card starts as the title words are rising */
   --delay-htp-card-content: 420ms;         /* its contents start this long after the card */
   --delay-htp-steps: 800ms;                /* the steps start as the card is landing */
-  --stagger-htp-step: 70ms;                /* card rows and steps arrive this far apart */
+  --stagger-htp-step: var(--stagger-section-item); /* card rows and steps arrive this far apart */
   --size-htp-progress: 3px;                /* progress bar height (horizontal, on top of each step) */
   --color-htp-progress-track: rgba(20, 20, 20, 0.12);
   --color-htp-progress-fill: var(--color-cta-bg); /* the brand pink (Oksana); decorative, hidden from screen readers */
@@ -168,7 +170,7 @@
   --scale-htp-card: 1.45;                  /* the live card is the main visual: shown 1.45x larger (about 700px wide) */
   --scale-htp-card-short: 1.25;            /* screens under 860px tall */
   --scale-htp-card-tablet: 1.1;            /* tablet: a little smaller so it fits with the steps row */
-  --gap-section-group: var(--space-7);     /* a section's title block, main element and the rest: the same 48px between each (How to play, Full day) */
+  --gap-section-group: var(--space-7);     /* content sections: title block, main element and the rest, the same 48px between each */
   --gap-htp-group: var(--gap-section-group);
   --htp-type-share: 0.55;                  /* share of level 1 used to type the title; the estimate ticks up in the rest */
   --htp-shuffle-turns: 3;                  /* times the Instead reel spins through the options before landing */
@@ -195,8 +197,8 @@
   --text-day-time-phone: 2rem;             /* 32px on phones, beside the event */
   --size-day-time-col: 4rem;               /* phones: width of the time column, so the events line up */
   --size-day-height: 420px;                /* height of the five columns */
-  --stagger-day: var(--stagger-htp-step);  /* the columns appear this far apart, left to right, like How to play's steps (read by day.js) */
-  --delay-day-columns: var(--delay-htp-card); /* the columns start as the title words are rising, like How to play's card (read by day.js) */
+  --stagger-day: var(--stagger-section-item); /* the columns appear this far apart, left to right (read by day.js) */
+  --delay-day-columns: var(--delay-section-main); /* the columns start as the title words are rising (read by day.js) */
   --duration-day-tick: 1200ms;             /* each time ticks up from the previous one over this long (read by day.js) */
 
   /* Layers */
@@ -220,8 +222,8 @@
   --offset-nav-top: 16px;                  /* header distance from the top of the screen */
   --size-nav-height: 64px;                 /* header pill height */
   --offset-nav: calc(var(--offset-nav-top) + var(--size-nav-height) + var(--space-4)); /* room left above a section when a header link scrolls to it */
-  --gap-day-edge: calc(var(--space-8) + var(--space-4)); /* Full day: header to title, and columns to the bottom of the screen (80px, 32px on phones) */
-  --offset-day-edge: calc(var(--offset-nav-top) + var(--size-nav-height) + var(--gap-day-edge)); /* title 160px from the top, 80px below the header */
+  --gap-section-edge: calc(var(--space-8) + var(--space-4)); /* content sections: header to title = main element to the bottom of the screen (80px, 32px on phones) */
+  --offset-section-top: calc(var(--offset-nav-top) + var(--size-nav-height) + var(--gap-section-edge)); /* content sections: title this far from the top of the screen (160px; 112px on phones) */
   --offset-hero-top: calc(var(--offset-nav) + var(--space-6));  /* hero text starts below the header */
   --offset-hero-cue: 40px;                 /* hero scroll cue distance from the bottom edge of the screen (set by Oksana; between the 32 and 48 steps) */
   --offset-hero-cue-tablet: 96px;          /* tablet (768 to 1279): lifted above the "Built with Spline" badge in the bottom right */
@@ -243,6 +245,6 @@
     --text-h2: 2.5rem;                     /* 40px */
     --text-h3: 1.25rem;                    /* 20px */
     --text-body-l: 1.125rem;               /* 18px */
-    --gap-day-edge: var(--space-6);        /* 32px: Full day fits one phone screen */
+    --gap-section-edge: var(--space-6);    /* 32px: a section fits one phone screen */
   }
 }
