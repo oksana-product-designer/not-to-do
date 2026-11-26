@@ -490,3 +490,6 @@ Your request (the band changed your mind; #75B5EC tried and discarded). The full
 
 ## 2026-11-26 · Ways out bubble: a round wispy puff (your reference)
 Your feedback: not a cartoon cloud, a bubble close to a circle, like the reference (a soft white puff on blue). Redrawn (`index.html` SVG, `ways.css`): one round puff, a radial fill solid white to 72% of its radius then thinning to clear, broken into soft wisps at the edge by a noise filter (feTurbulence + feDisplacementMap, slight blur), with a blurred solid white core so the text always sits on white; a faint blue glow below (0 16px 48px, rgb(59 130 246 / 0.22)). 528px across (--size-ways-bubble 33rem, --ratio-ways-bubble 1); the text keeps to the middle 66%. Pills start 24px clear of it. It is drawn once (not animated) and has its own layer, so following the cursor only moves it: 60 fps while the cursor circles, 55 with the CPU slowed 4x. Tokens: --color-ways-bubble-edge replaced by --color-ways-bubble-mist (#EEF5FD) and --opacity-ways-bubble-mist (0.9); --size-ways-bubble-soft 0.
+
+## 2026-11-26 · Ways out bubble: smoother edge
+Your request. The wisp filter is calmer: coarser noise (base frequency 0.026 → 0.014, 4 → 2 octaves), smaller distortion (46 → 34) and more blur (3 → 8). The edge is now a soft, gently uneven glow instead of ragged wisps; the middle stays solid white.
