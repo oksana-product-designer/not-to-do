@@ -1,27 +1,27 @@
 /* Design tokens. The only place raw values live.
-   Colors are STARTING values sampled from the app screenshot, not final. */
+   Text, greys, pink and buttons follow the Figma UI Kit (--figma-*). Other colors are sampled from the app screenshot. */
 :root {
   /* Fonts (fallbacks are defined in base.css to avoid layout shift) */
   --font-display: 'Imbue', 'Imbue Fallback', Georgia, serif;
   --font-text: 'Inter', 'Inter Fallback', Arial, sans-serif;
 
-  /* Colors */
-  --color-text: #141414;
-  --color-text-muted: #5c5c5c;
-  --color-surface-card: #ffffff;
-  --color-page-bg: #eaf3ff;
-  --color-activity: #facc15;
-  /* Figma UI Kit palette (Design Assets, "Variable collection"): source of truth for components.
-     So far only the buttons use it; the rest of the page keeps its own values above until decided. */
+  /* Figma UI Kit palette (Design Assets, "Variable collection"): the source of truth for text, greys and pink */
   --figma-main-black: #111827;
   --figma-main-pink: #ff96ea;
   --figma-text-grey: #6b7280;
   --figma-greyish: #e9e9f4;
   --figma-additional-red: #e33c58;
   --figma-white: #ffffff;
-  --color-cta-bg: #f9a8f0;          /* brand pink as used outside the buttons (How to play's progress bars) */
-  --color-focus-ring: #141414;
-  --color-intro-text: #141414;      /* text on the sky; checked for AA against the scene */
+
+  /* Colors */
+  --color-text: var(--figma-main-black);
+  --color-text-muted: var(--figma-text-grey);  /* used on white only: 4.8:1 */
+  --color-surface-card: #ffffff;
+  --color-page-bg: #eaf3ff;
+  --color-activity: #facc15;
+  --color-cta-bg: var(--figma-main-pink);      /* brand pink outside the buttons (How to play's progress bars) */
+  --color-focus-ring: var(--figma-main-black);
+  --color-intro-text: var(--figma-main-black); /* text on the sky; checked for AA against the scene */
   --color-nav-link: var(--color-text-muted);  /* header section links and Log in, on the white pill */
   --color-nav-link-current: var(--color-text);
   --color-nav-surface: var(--color-surface-card);
@@ -200,7 +200,7 @@
   --delay-htp-steps: 800ms;                /* the steps start as the card is landing */
   --stagger-htp-step: var(--stagger-section-item); /* card rows and steps arrive this far apart */
   --size-htp-progress: 3px;                /* progress bar height (horizontal, on top of each step) */
-  --color-htp-progress-track: rgba(20, 20, 20, 0.12);
+  --color-htp-progress-track: rgb(17 24 39 / 0.12); /* Main Black at 12% */
   --color-htp-progress-fill: var(--color-cta-bg); /* the brand pink (Oksana); decorative, hidden from screen readers */
   --size-htp-card: 480px;                  /* demo card width (before scaling) */
   --scale-htp-card: 1.45;                  /* the live card is the main visual: shown 1.45x larger (about 700px wide) */
@@ -214,7 +214,7 @@
   --shadow-htp-lift: var(--shadow-float);  /* at level 3 the card lifts with the default deeper shadow (Oksana: no pink glow) */
 
   /* App task card (demo, matches the app screenshot in design/reference) */
-  --color-card-label: #6b6b6b;             /* "When:", "tracked": 5.3:1 on white */
+  --color-card-label: var(--figma-text-grey); /* "When:", "tracked": 4.8:1 on white */
   --color-card-divider: #e6e6ea;
   --color-card-pill: var(--color-text);
   --color-card-empty: #ececf0;             /* placeholder bar where no value is chosen yet */

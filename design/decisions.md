@@ -432,3 +432,12 @@ Source: Design Assets, UI Kit (node 60:1435). The buttons did not match it. Chan
 - App card "Start avoiding" (the Figma Timer button): padding 8/16 → 36px tall with 12px sides; fill `#ECECF6` → Greyish `#E9E9F4`; pressed `#DCDCEE` plus shrink → Main Black at 20% over the fill.
 - Tokens: Figma palette added as `--figma-*`; button tokens `--color-button-*`, `--text-button`, `--size-button-height`, `--padding-button-x`, `--gap-button`, timer button tokens. Removed `--color-cta-text`, `--color-card-button(-pressed)`, `--shift-button-hover`, `--scale-button-press`. `--color-cta-bg` stays `#F9A8F0` for How to play's progress bars (not a button; left unchanged on request).
 Contrast: Main Black on Main Pink 9.1:1, on pressed pink 5.9:1. Not changed: the rest of the page's colors and type, which differ from the Figma palette (see CLAUDE.md).
+
+## 2026-11-26 · Page colors follow the Figma palette
+Your request, after the buttons. Tokens now point at `--figma-*` instead of holding their own values:
+- `--color-text`, `--color-focus-ring`, `--color-intro-text`: `#141414` → Main Black `#111827`.
+- `--color-text-muted` (header links, Full day labels and lines): `#5C5C5C` → Text Grey `#6B7280`.
+- `--color-card-label` ("When:", "tracked"): `#6B6B6B` → Text Grey `#6B7280`.
+- `--color-cta-bg` (How to play's progress bars): `#F9A8F0` → Main Pink `#FF96EA`.
+- `--color-htp-progress-track`: black at 12% now built from Main Black.
+Contrast, measured on the page: Main Black 17.7:1 on white, 15.9:1 on the page blue (darker than before, so the sky checks only improve); Text Grey 4.83:1 on white (AA needs 4.5; it was 6.7:1). Text Grey is used on white only. Not changed (no Figma match): page and sky blues, cloud white, `--color-problem-muted` `#888888`, `--color-htp-inactive` `#263040`, card divider and empty bar, Full day rules, activity yellow.
