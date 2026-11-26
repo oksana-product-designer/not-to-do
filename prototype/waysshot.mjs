@@ -2,7 +2,7 @@
 import { chromium } from 'playwright';
 const [URL, mode = 'reduce', tag = 'static'] = process.argv.slice(2);
 const b = await chromium.launch();
-for (const [w, h] of [[1440, 900], [768, 1024], [390, 844], [375, 667]]) {
+for (const [w, h] of (process.argv[5] ? JSON.parse(process.argv[5]) : [[1440, 900], [768, 1024], [390, 844], [375, 667]])) {
   const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: mode === 'reduce' ? 'reduce' : 'no-preference' });
   await p.goto(URL); await p.waitForTimeout(1500);
   if (mode !== 'reduce') { await p.evaluate(() => document.querySelector('.skip-intro')?.click()); await p.waitForTimeout(4000); }

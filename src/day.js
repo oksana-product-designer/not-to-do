@@ -7,8 +7,9 @@
 // 3. As each column appears, its time ticks up like a clock from the previous column's time; the first one
 //    starts at 09:00 and does not tick. The <time> datetime always holds the real time.
 // Reduced motion and no JS: everything final, no ticking (the scene is not loaded then anyway).
+import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { tokenMs } from './tokens.js';
+import { tokenMs, tokenNumber } from './tokens.js';
 import { coverScreen } from './cover.js';
 import { addLanding } from './landing.js';
 
@@ -31,6 +32,38 @@ export function initDay() {
     at: () => Math.round(section.getBoundingClientRect().top + window.scrollY),
     range: () => section.offsetHeight,
   });
+
+  // Leaving (on the way to Ways out): Full day stays pinned in place while Ways out rises underneath it (both
+  // white, so nothing seems to move), and its content fades and drifts up, tied to the scroll, the same exit as
+  // How to play. It has left as Ways out arrives at the top and appears in place: the reader never sits on a
+  // half scrolled Full day over a blank screen. Reversible: scrolling back up brings it back.
+  const next = document.getElementById('ways-out');
+  const inner = section.querySelector('.day__inner');
+  if (next && inner) {
+    // The pin lets go 1px before Ways out reaches the top: Ways out is the last screen, so the page can stop exactly
+    // there, and Full day (white, on top while pinned) must not still cover it.
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top top',
+      endTrigger: next,
+      end: 'top 1px',
+      pin: true,
+      pinSpacing: false,
+      onToggle: (self) => section.classList.toggle('is-day-pinned', self.isActive),
+    });
+    const leave = gsap.parseEase('power2.in');
+    ScrollTrigger.create({
+      trigger: next,
+      start: 'top bottom',
+      end: 'top top',
+      scrub: true,
+      onUpdate: (self) => {
+        const t = leave(self.progress);
+        inner.style.opacity = t ? (1 - t).toFixed(3) : '';
+        inner.style.translate = t ? `0 ${(-t * tokenNumber('--shift-problem-exit', 40)).toFixed(1)}px` : '';
+      },
+    });
+  }
 
   // 2 and 3. Entrance and ticking, the same rules as How to play: the content appears in place once the
   // section is at the top (not while it rises out of the clouds), and scrolling back up resets it so it plays again.

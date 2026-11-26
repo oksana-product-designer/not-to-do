@@ -25,6 +25,8 @@
 /* The group fills the screen height between the two equal gaps; the columns (rows on phones) take the
    spare height (on tablet and up their time row grows, so the times stay centered) */
 .day__inner { flex: 1; }
+/* While pinned (day.js), Full day stays above Ways out rising underneath it, until its content has left */
+.day.is-day-pinned { z-index: var(--z-day-pinned); }
 .day__moments { flex: 1; }
 .day__head { text-align: center; }
 

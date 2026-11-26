@@ -248,10 +248,11 @@
   --padding-ways-pill-x: var(--space-4);
   --padding-ways-pill-x-phone: var(--space-3);
   --size-ways-task-col: 50%;               /* tasks fill the left half, pills the right half; the center block covers the middle */
-  --size-ways-center: 28rem;               /* width of the center block: 448px */
-  --size-ways-center-tablet: 17rem;        /* 272px from 768 to 1279, so tasks and pills keep room on both sides */
-  --size-ways-fade: 64px;                  /* soft white edges: top and bottom of the stage, sides of the center block */
-  --size-ways-fade-tablet: 32px;           /* narrower side edges on tablets, where the columns are tight */
+  --size-ways-center: 56rem;               /* width of the center band: 896px */
+  --size-ways-center-tablet: 34rem;        /* 544px from 768 to 1279 */
+  --size-ways-side-min: 11rem;             /* the band never leaves less than 176px on each side for the tasks and pills (narrower screens: narrower band) */
+  --size-ways-band-soft: 64px;             /* the band's white fades out over its outer 64px, all round */
+  --size-ways-fade: 64px;                  /* soft white edges at the top and bottom of the stage */
   --size-ways-stage-min: 420px;            /* the stage never gets shorter than this; very short screens scroll a little */
   --color-ways-dots: #d1d5db;              /* dotted line after each task (decorative) */
   --color-ways-dots-lit: var(--figma-main-black); /* the line that draws when a task lights up */
@@ -268,6 +269,7 @@
   /* Layers */
   --z-scene: 0;
   --z-content: 1;
+  --z-day-pinned: 2;                       /* Full day pinned over Ways out while its content leaves (day.js) */
   --z-cloud-cover: 2;                      /* the wipe's clouds, above hero and Problem, inside the page layer (the header stays above) */
   --z-nav: 10;
   --z-skip: 20;

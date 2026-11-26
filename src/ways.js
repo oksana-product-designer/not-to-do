@@ -109,7 +109,7 @@ export function initWays() {
   const visibleBox = () => {
     const w = win.getBoundingClientRect();
     const fade = phone.matches ? 0 : px(section, '--ways-fade');
-    const left = phone.matches ? w.left : center.getBoundingClientRect().right + fade;
+    const left = phone.matches ? w.left : center.getBoundingClientRect().right; // the band's soft edge is inside its box
     return { top: w.top + fade, bottom: w.bottom - fade, left, right: window.innerWidth };
   };
   const pairOf = (task) => {

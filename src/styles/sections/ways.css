@@ -26,30 +26,35 @@
 }
 .ways__stage > * { grid-area: 1 / 1; }
 
-/* Center band: the section's white over the middle of both columns, full height, soft at the sides, so the
-   pills slide under it rather than being cut. The white itself is invisible on white: only its contents appear. */
+/* Center band: a fully rounded shape in the section's white over the middle of both columns, full height,
+   its edge fading softly into the rows, so pills and dotted lines slide under it rather than being cut.
+   The white itself is invisible on white: only its contents appear. Its width keeps at least
+   --size-ways-side-min free on each side for the tasks and pills (the stage is the size container). */
+.ways__stage { container-type: inline-size; }
+.ways__center, .ways__row { --ways-band: min(var(--ways-center), 100cqw - 2 * var(--size-ways-side-min)); }
 .ways__center {
   position: relative;
   z-index: 1;
+  isolation: isolate;
   justify-self: center;
-  width: var(--ways-center);
+  width: var(--ways-band);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: var(--color-section-plain);
 }
-.ways__center::before, .ways__center::after {
+.ways__center::before {
   content: '';
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: var(--ways-fade);
+  inset: 0 var(--size-ways-band-soft); /* full height: the middle of the band, where the pill rows are cut off, is always solid white */
+  z-index: -1;
+  border-radius: var(--radius-chip);
+  background: var(--color-section-plain);
+  filter: blur(calc(var(--size-ways-band-soft) / 2)); /* the soft edge: white fades out over the band's outer --size-ways-band-soft */
   pointer-events: none;
 }
-.ways__center::before { right: 100%; background: linear-gradient(to left, var(--color-section-plain), var(--color-section-plain-edge)); }
-.ways__center::after { left: 100%; background: linear-gradient(to right, var(--color-section-plain), var(--color-section-plain-edge)); }
+.ways__center > * { max-width: calc(100% - 2 * var(--size-ways-band-soft)); } /* the text stays inside the band's solid white, clear of its soft edge */
 .ways__count { display: flex; flex-direction: column; align-items: center; }
 .ways__number {
   font-family: var(--font-display);
@@ -123,7 +128,7 @@
   min-width: 0;
   overflow: hidden;
   margin-right: calc(-1 * var(--ways-bleed));
-  padding-left: calc(var(--ways-center) / 2 + var(--ways-fade)); /* the first pill starts clear of the band's soft edge */
+  padding-left: calc(var(--ways-band) / 2); /* the first pill starts clear of the band */
 }
 .ways__track { display: flex; width: max-content; }
 .ways__set { display: flex; gap: var(--space-2); padding-right: var(--space-2); } /* the gap after the last pill matches the gap between pills, so copies join seamlessly */
@@ -145,7 +150,7 @@
 .ways__pill.is-lit { background-color: var(--color-ways-lit); border-color: var(--color-ways-lit); }
 
 @media (min-width: 768px) and (max-width: 1279px) {
-  .ways { --ways-center: var(--size-ways-center-tablet); --ways-fade: var(--size-ways-fade-tablet); }
+  .ways { --ways-center: var(--size-ways-center-tablet); }
   .ways__number { font-size: var(--text-ways-count-tablet); }
 }
 
@@ -165,7 +170,6 @@
     height: var(--size-ways-fade);
     pointer-events: none;
   }
-  .ways.is-ways-ready .ways__center::before, .ways.is-ways-ready .ways__center::after { top: var(--size-ways-fade); bottom: var(--size-ways-fade); } /* the band's soft sides stop where the top and bottom fades take over (overlapping gradients drew faint marks) */
   .ways.is-ways-ready .ways__window::before { top: 0; background: linear-gradient(to bottom, var(--color-section-plain), var(--color-section-plain-edge)); }
   .ways.is-ways-ready .ways__window::after { bottom: 0; background: linear-gradient(to top, var(--color-section-plain), var(--color-section-plain-edge)); }
 }
@@ -184,7 +188,9 @@
     text-align: left;
     background: none;
   }
-  .ways__center::before, .ways__center::after { content: none; }
+  .ways__stage { container-type: normal; }
+  .ways__center::before { content: none; }
+  .ways__center > * { max-width: none; }
   .ways__count { display: contents; }
   .ways__number { grid-column: 1; grid-row: 1 / span 2; font-size: var(--text-ways-count-phone); }
   .ways__line { grid-column: 2; grid-row: 1; margin-top: 0; align-self: end; font-size: var(--text-small); }
