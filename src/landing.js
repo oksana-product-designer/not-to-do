@@ -13,6 +13,15 @@ import { tokenMs } from './tokens.js';
 
 const SCROLL_KEYS = [' ', 'PageDown', 'ArrowDown', 'End'];
 const INPUT_KEYS = [...SCROLL_KEYS, 'PageUp', 'ArrowUp', 'Home'];
+// How far one press of each key scrolls down, at most (browsers page by a little less than the screen).
+const KEY_STEP = { ' ': () => window.innerHeight, PageDown: () => window.innerHeight, ArrowDown: () => 40, End: () => Infinity };
+// Keys a focused field or button needs for itself: typing, moving the caret, Space pressing a button.
+const ownsKey = (event) => {
+  const el = event.target;
+  if (!(el instanceof Element)) return false;
+  if (el.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return true;
+  return event.key === ' ' && !!el.closest('button, [role="button"], summary');
+};
 
 export function addLanding({ at, range, sitOn = () => true, active = () => true, ready = () => true, minToken = '--duration-landing-min' }) {
   const minMs = () => tokenMs(minToken, 1000);
@@ -93,9 +102,22 @@ export function addLanding({ at, range, sitOn = () => true, active = () => true,
     const down = touchY - event.touches[0].clientY > 0; // finger moving up = page scrolling down
     if (down && wantsDown()) event.preventDefault();
   }, { passive: false });
+  // Keys. A key press scrolls smoothly, and that smooth scroll kept going after the page was put back on the
+  // resting point, so Page Down and Space slid past it. Instead, a key press that would carry the page past
+  // the resting point scrolls to it and lands there. Keys meant for a form field or a button are left alone.
   window.addEventListener('keydown', (event) => {
     if (INPUT_KEYS.includes(event.key)) lastInput = performance.now();
-    if (SCROLL_KEYS.includes(event.key) && wantsDown()) event.preventDefault();
+    if (!SCROLL_KEYS.includes(event.key) || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === ' ' && event.shiftKey) return; // Shift+Space scrolls up
+    if (ownsKey(event)) return;
+    if (wantsDown()) { event.preventDefault(); return; }
+    const y = window.scrollY;
+    const stop = at();
+    if (!landed && !settled && active() && sitOn() && stop > y + 1 && stop <= y + KEY_STEP[event.key]()) {
+      event.preventDefault();
+      window.scrollTo({ top: stop, behavior: 'smooth' });
+      land();
+    }
   });
   // Arrival without a scroll crossing (for example the intro held the page on the hero and has let go):
   // start the landing now, so the first swipe after the section is ready moves on, as after a normal arrival.
