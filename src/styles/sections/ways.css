@@ -1,4 +1,5 @@
-/* Screen 5 · Ways out. Plain white, straight on from Full day. Ten tasks on the left (each with a dotted line
+/* Screen 5 · Ways out. On the clouded sky: the section is see-through, the 3D scene shows behind it (without
+   the scene, a pale sky of its own, like How to play). Ten tasks on the left (each with a dotted line
    toward the right), their ways out on the right as rows of pills, and one big count in a white band in the
    middle that covers both columns. Content sections rules: no visible title, so the stage is the whole group,
    filling the height between the two equal edge gaps.
@@ -14,9 +15,24 @@
   display: flex;
   flex-direction: column;
   padding: var(--offset-section-top) var(--space-6) var(--gap-section-edge); /* header to stage = stage to the bottom edge */
-  background: var(--color-section-plain);
+  background: linear-gradient(to bottom, var(--color-sky-pale-top), var(--color-sky-pale-mid) 60%, var(--color-sky-pale-bottom));
   color: var(--color-text);
 }
+/* With the 3D scene: no background of its own, the clouded sky shows through */
+.scene.is-loaded ~ main .ways { background: none; }
+/* Without the scene, while Full day (pinned) fades away above it, Ways out's sky reaches up behind Full day too,
+   so the white dissolves into sky everywhere, not only where Ways out has already risen */
+.ways.is-ways-rising::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--length-ways-sky-above);
+  background: var(--color-sky-pale-top);
+  pointer-events: none;
+}
+.scene.is-loaded ~ main .ways.is-ways-rising::before { content: none; }
 
 /* Stage: the center band and the rows share one cell; the band sits on top. */
 .ways__stage {
@@ -26,9 +42,9 @@
 }
 .ways__stage > * { grid-area: 1 / 1; }
 
-/* Center band: a fully rounded shape in the section's white over the middle of both columns, full height,
+/* Center band: a fully rounded shape in sky blue over the middle of both columns, full height,
    its edge fading softly into the rows, so pills and dotted lines slide under it rather than being cut.
-   The white itself is invisible on white: only its contents appear. Its width keeps at least
+   It belongs to the sky: only its contents appear in the entrance. Its width keeps at least
    --size-ways-side-min free on each side for the tasks and pills (the stage is the size container). */
 .ways__stage { container-type: inline-size; }
 .ways__center, .ways__row { --ways-band: min(var(--ways-center), 100cqw - 2 * var(--size-ways-side-min)); }
@@ -47,14 +63,14 @@
 .ways__center::before {
   content: '';
   position: absolute;
-  inset: 0 var(--size-ways-band-soft); /* full height: the middle of the band, where the pill rows are cut off, is always solid white */
+  inset: 0 var(--size-ways-band-soft); /* full height: the middle of the band, where the pill rows are cut off, is always solid */
   z-index: -1;
   border-radius: var(--radius-chip);
-  background: var(--color-section-plain);
-  filter: blur(calc(var(--size-ways-band-soft) / 2)); /* the soft edge: white fades out over the band's outer --size-ways-band-soft */
+  background: var(--color-ways-band);
+  filter: blur(calc(var(--size-ways-band-soft) / 2)); /* the soft edge: the blue fades out over the band's outer --size-ways-band-soft */
   pointer-events: none;
 }
-.ways__center > * { max-width: calc(100% - 2 * var(--size-ways-band-soft)); } /* the text stays inside the band's solid white, clear of its soft edge */
+.ways__center > * { max-width: calc(100% - 2 * var(--size-ways-band-soft)); } /* the text stays inside the band's solid blue, clear of its soft edge */
 .ways__count { display: flex; flex-direction: column; align-items: center; }
 .ways__number {
   font-family: var(--font-display);
@@ -64,7 +80,7 @@
   font-variant-numeric: tabular-nums;
 }
 .ways__line { margin-top: var(--space-3); font-size: var(--text-body); text-wrap: balance; }
-.ways__more { margin-top: var(--space-1); font-size: var(--text-small); color: var(--color-text-muted); }
+.ways__more { margin-top: var(--space-1); font-size: var(--text-small); color: var(--color-ways-muted); }
 .ways__pause {
   margin-top: var(--space-5);
   min-height: var(--size-button-compact-height);
@@ -95,7 +111,7 @@
   letter-spacing: var(--tracking-ways-caps);
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--color-text-muted);
+  color: var(--color-ways-muted);
   transition: color var(--duration-ways-lit) var(--ease-enter);
 }
 /* The dotted line belongs to its task (it appears with it). A darker line draws over it when the task lights up. */
@@ -137,7 +153,7 @@
   align-items: center;
   height: var(--size-ways-pill-height);
   padding: 0 var(--padding-ways-pill-x);
-  border: 1px solid var(--color-button-outline);
+  border: 1px solid var(--color-ways-pill-border);
   border-radius: var(--radius-chip);
   font-size: var(--text-caption);
   font-weight: var(--weight-button);
@@ -161,17 +177,13 @@
   .ways.is-ways-ready .ways__window { overflow: visible clip; align-self: stretch; } /* clip the drift at the top and bottom only: pill rows still run on to the screen edge */
   /* the drifting rows (and their copies) are taken out of the layout, so the stage keeps the screen's height */
   .ways.is-ways-ready .ways__drift { position: absolute; top: 0; left: 0; right: 0; padding-top: var(--size-ways-fade); transform: translate3d(0, var(--ways-shift-y, 0px), 0); } /* the first row on screen starts below the top fade; one block sits above it (ways.js) */
-  .ways.is-ways-ready .ways__window::before, .ways.is-ways-ready .ways__window::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: calc(-1 * var(--ways-bleed));
-    z-index: 1;
-    height: var(--size-ways-fade);
-    pointer-events: none;
+  /* top and bottom of the stage: the drifting rows fade out (a mask, so the sky behind stays as it is). The stage
+     reaches on to the screen edge so the pill rows running past the page margin are inside the mask too. */
+  .ways.is-ways-ready .ways__stage {
+    margin-right: calc(-1 * var(--ways-bleed));
+    padding-right: var(--ways-bleed);
+    mask-image: linear-gradient(to bottom, var(--color-mask-hide), var(--color-mask-show) var(--size-ways-fade), var(--color-mask-show) calc(100% - var(--size-ways-fade)), var(--color-mask-hide));
   }
-  .ways.is-ways-ready .ways__window::before { top: 0; background: linear-gradient(to bottom, var(--color-section-plain), var(--color-section-plain-edge)); }
-  .ways.is-ways-ready .ways__window::after { bottom: 0; background: linear-gradient(to top, var(--color-section-plain), var(--color-section-plain-edge)); }
 }
 
 /* Phone: the center on top as one compact row (number, then its line and "and counting", then an icon Pause

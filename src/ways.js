@@ -1,5 +1,5 @@
 // Screen 5 · Ways out. ways.css holds the layout and the loops; this file:
-// 1. registers the section with cover.js, so the 3D scene stays paused while white fills the screen;
+// 1. (the section is see-through: the clouded sky of the 3D scene shows behind it, so it does not pause the scene);
 // 2. entrance, the Content sections rules: once the section is in place at the top of the screen the center
 //    settles and the number counts up to the real total, then the rows follow top to bottom. Scrolling back up
 //    out of it resets it, so it plays again;
@@ -9,7 +9,6 @@
 // Reduced motion and no JS: none of this runs; the page shows the still state (total shown, first pair lit).
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenMs } from './tokens.js';
-import { coverScreen } from './cover.js';
 
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const px = (el, name) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
@@ -17,7 +16,6 @@ const px = (el, name) => parseFloat(getComputedStyle(el).getPropertyValue(name))
 export function initWays() {
   const section = document.getElementById('ways-out');
   if (!section) return;
-  coverScreen(section);
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const stage = section.querySelector('.ways__stage');

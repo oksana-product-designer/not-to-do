@@ -1,9 +1,10 @@
-// Plain white sections (Full day, Ways out) fully cover the 3D scene. While they cover the whole screen,
-// together or alone, the scene stops rendering (scene.js pauseScene); as soon as any of it could show,
-// it runs again (resumeScene). One owner for the pause: every white section registers here.
+// Plain white sections (Full day) fully cover the 3D scene. While they cover the whole screen, together or
+// alone, the scene stops rendering (scene.js pauseScene); as soon as any of it could show, it runs again
+// (resumeScene). One owner for the pause: every white section registers here, with a test for whether it is
+// opaque right now (Full day stops being opaque while it fades away into Ways out's sky).
 import { pauseScene, resumeScene } from './scene.js';
 
-const sections = [];
+const sections = []; // { el, opaque }
 let covered = null;
 let frame = 0;
 
@@ -11,7 +12,7 @@ let frame = 0;
 // span the screen from top to bottom.
 const check = () => {
   frame = 0;
-  const rects = sections.map((s) => s.getBoundingClientRect()).sort((a, b) => a.top - b.top);
+  const rects = sections.filter((s) => s.opaque()).map((s) => s.el.getBoundingClientRect()).sort((a, b) => a.top - b.top);
   let isCovered = false;
   let top = null;
   let bottom = null;
@@ -25,12 +26,15 @@ const check = () => {
 };
 
 // Checked once per frame on scroll, and on resize.
-export function coverScreen(section) {
+export function coverScreen(section, opaque = () => true) {
   if (!section) return;
-  sections.push(section);
+  sections.push({ el: section, opaque });
   if (sections.length === 1) {
     window.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(check); }, { passive: true });
     window.addEventListener('resize', check);
   }
   check();
 }
+
+// Check again now (for example a section has just started or stopped fading).
+export function recheckCover() { if (sections.length) check(); }

@@ -12,7 +12,7 @@
   justify-content: center;
   /* clear of the header on top, and the same room below the columns as above the title */
   padding: var(--offset-section-top) var(--space-6) var(--gap-section-edge); /* header to title = columns to the bottom edge */
-  background: var(--color-section-plain);
+  background: color-mix(in srgb, var(--color-section-plain) calc((1 - var(--day-fade, 0)) * 100%), var(--color-section-plain-edge)); /* white; it thins out as Full day fades away into Ways out (day.js) */
   color: var(--color-text);
 }
 .day__inner {

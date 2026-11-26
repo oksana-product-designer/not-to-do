@@ -20,6 +20,7 @@ export const POSES = {
   problem: { rotX: -0.12, y: 10500, z: 3733 }, // above the cloud layer: open sky, cloud tops along the bottom, no hills
   htp: { rotX: 0.02, y: 7200, z: -600 },      // How to play: sunk into the top of the cloud layer, clouds drifting behind the card
   inClouds: { rotX: 0, y: 5200, z: -5400 },   // How to play to Full day: buried in the clouds, the whole screen is cloud (same as the opening)
+  ways: { rotX: 0.02, y: 7200, z: -600 },     // Ways out: back up at the top of the cloud layer, a clouded sky behind the lists (as How to play)
 };
 
 let app = null;

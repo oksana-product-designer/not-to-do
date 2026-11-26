@@ -226,6 +226,8 @@
   /* Screen 4 · Full day */
   --color-section-plain: #ffffff;          /* plain white section background: fully covers the 3D scene */
   --color-section-plain-edge: rgb(255 255 255 / 0); /* the same white, fully transparent: end of soft white edges */
+  --color-mask-show: #000;                 /* masks: this part of the element shows */
+  --color-mask-hide: rgb(0 0 0 / 0);       /* masks: this part is hidden */
   --color-day-rule: #e4e4e8;               /* thin rules between the moments (decorative) */
   --text-day-time: 4rem;                   /* the big time in each column: 64px on desktop */
   --text-day-time-tablet: 3rem;            /* 48px from 768 to 1279, so "11:30" fits a column */
@@ -254,7 +256,11 @@
   --size-ways-band-soft: 64px;             /* the band's white fades out over its outer 64px, all round */
   --size-ways-fade: 64px;                  /* soft white edges at the top and bottom of the stage */
   --size-ways-stage-min: 420px;            /* the stage never gets shorter than this; very short screens scroll a little */
-  --color-ways-dots: #d1d5db;              /* dotted line after each task (decorative) */
+  --color-ways-dots: rgb(17 24 39 / 0.25); /* dotted line after each task, on the sky (decorative) */
+  --color-ways-muted: var(--color-htp-inactive); /* tasks and "and counting" on the sky: dark slate (Text Grey fails AA on blue) */
+  --color-ways-pill-border: rgb(17 24 39 / 0.35); /* pill outline on the sky */
+  --color-ways-band: var(--color-sky-pale-mid); /* the center band: sky blue */
+  --length-ways-sky-above: 100vh;          /* without the 3D scene: Ways out's sky reaches this far up behind the fading Full day */
   --color-ways-dots-lit: var(--figma-main-black); /* the line that draws when a task lights up */
   --color-ways-lit: var(--figma-main-pink); /* the pill that lights up with its task */
   --duration-ways-count: 1400ms;           /* the number counts up from 0 over this long (read by ways.js) */

@@ -10,7 +10,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenMs, tokenNumber } from './tokens.js';
-import { coverScreen } from './cover.js';
+import { coverScreen, recheckCover } from './cover.js';
 import { addLanding } from './landing.js';
 
 const toMinutes = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
@@ -22,7 +22,8 @@ export function initDay() {
   if (!section) return;
 
   // 1. Pause the scene while the section fills the screen, alone or together with Ways out (cover.js).
-  coverScreen(section);
+  let fading = false; // set while Full day fades away into Ways out's sky (below): it no longer covers the scene
+  coverScreen(section, () => !fading);
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -33,10 +34,11 @@ export function initDay() {
     range: () => section.offsetHeight,
   });
 
-  // Leaving (on the way to Ways out): Full day stays pinned in place while Ways out rises underneath it (both
-  // white, so nothing seems to move), and its content fades and drifts up, tied to the scroll, the same exit as
-  // How to play. It has left as Ways out arrives at the top and appears in place: the reader never sits on a
-  // half scrolled Full day over a blank screen. Reversible: scrolling back up brings it back.
+  // Leaving (on the way to Ways out): Full day stays pinned in place while Ways out rises underneath it, and the
+  // whole section fades away, tied to the scroll: its content fades and drifts up (the same exit as How to play)
+  // and its white thins out, so the clouded sky behind Ways out shows through as the camera rises out of the
+  // clouds (scroll.js). It has gone as Ways out arrives at the top and appears in place: the reader never sits on
+  // a half scrolled Full day over a blank screen. Reversible: scrolling back up brings it back.
   const next = document.getElementById('ways-out');
   const inner = section.querySelector('.day__inner');
   if (next && inner) {
@@ -49,7 +51,10 @@ export function initDay() {
       end: 'top 1px',
       pin: true,
       pinSpacing: false,
-      onToggle: (self) => section.classList.toggle('is-day-pinned', self.isActive),
+      onToggle: (self) => {
+        section.classList.toggle('is-day-pinned', self.isActive);
+        next.classList.toggle('is-ways-rising', self.isActive); // without the 3D scene, Ways out's own sky fills in above it
+      },
     });
     const leave = gsap.parseEase('power2.in');
     ScrollTrigger.create({
@@ -61,6 +66,8 @@ export function initDay() {
         const t = leave(self.progress);
         inner.style.opacity = t ? (1 - t).toFixed(3) : '';
         inner.style.translate = t ? `0 ${(-t * tokenNumber('--shift-problem-exit', 40)).toFixed(1)}px` : '';
+        section.style.setProperty('--day-fade', t ? t.toFixed(3) : '0'); // its white thins out too (day.css)
+        if (fading !== self.progress > 0) { fading = self.progress > 0; recheckCover(); }
       },
     });
   }

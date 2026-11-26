@@ -98,6 +98,9 @@ const SEGMENTS = [
   // the screen; Full day then rises out of them. From the moment How to play starts to leave (Full day's top is
   // the cloud stretch below the screen) until Full day's top is 60% down the screen, so the clouds have filled it.
   { trigger: '#full-day', start: () => `top bottom+=${cloudBridgePx()}`, end: 'top 60%', from: POSES.htp, to: POSES.inClouds, path: sink, smoothing: WIPE_SMOOTHING },
+  // Full day to Ways out: while Full day (pinned) fades away, the camera rises out of the clouds to the top of the
+  // cloud layer, so Ways out sits on a clouded sky. From when Ways out starts to rise until it is at the top.
+  { trigger: '#ways-out', start: 'top bottom', end: 'top top', from: POSES.inClouds, to: POSES.ways, path: sink, smoothing: WIPE_SMOOTHING },
 ];
 const progress = SEGMENTS.map(() => 0);
 let nudge = 0; // small extra progress used by the idle "dip" in intro.js
