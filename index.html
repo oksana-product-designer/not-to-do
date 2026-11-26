@@ -278,6 +278,37 @@
           </ol>
         </div>
       </section>
+
+      <!-- Screen 5 · Ways out. Plain white, straight on from Full day. Lists are built from src/data/ways-out.js (vite.config.js). -->
+      <section class="ways" id="ways-out" aria-labelledby="ways-out-title">
+        <h2 class="visually-hidden" id="ways-out-title">Every task has a way out</h2>
+        <div class="ways__stage">
+          <div class="ways__center">
+            <p class="ways__count">
+              <span class="ways__number" aria-hidden="true"><!-- ways-out:count --></span>
+              <span class="ways__line"><span class="visually-hidden"><!-- ways-out:count --> </span>avoiding activities, ready when you are</span>
+            </p>
+            <p class="ways__more">and counting</p>
+            <button class="button button--secondary ways__pause" type="button" hidden>
+              <svg class="ways__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
+              <svg class="ways__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" /></svg>
+              <span class="ways__pause-label">Pause motion</span>
+            </button>
+          </div>
+          <div class="ways__window">
+            <div class="ways__drift">
+              <div class="ways__rows">
+                <ul class="ways__tasks" role="list" aria-label="Tasks">
+                  <!-- ways-out:tasks -->
+                </ul>
+                <ul class="ways__instead" role="list" aria-label="Instead">
+                  <!-- ways-out:instead -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
       <section class="placeholder" id="high-score" aria-labelledby="high-score-title">
         <h2 class="visually-hidden" id="high-score-title">High score</h2>
       </section>

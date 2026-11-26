@@ -1,0 +1,251 @@
+/* Screen 5 · Ways out. Plain white, straight on from Full day. Ten tasks on the left (each with a dotted line
+   toward the right), their ways out on the right as rows of pills, and one big count in a white band in the
+   middle that covers both columns. Content sections rules: no visible title, so the stage is the whole group,
+   filling the height between the two equal edge gaps.
+   Motion (ways.js): the center settles, the rows follow top to bottom, then everything loops: tasks and
+   their rows drift up together, each pill row drifts sideways, and every few seconds one pair lights up. */
+.ways {
+  --ways-center: var(--size-ways-center);
+  --ways-fade: var(--size-ways-fade);
+  --ways-bleed: var(--space-6); /* pill rows run on to the screen edge, past the page margin */
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: var(--offset-section-top) var(--space-6) var(--gap-section-edge); /* header to stage = stage to the bottom edge */
+  background: var(--color-section-plain);
+  color: var(--color-text);
+}
+
+/* Stage: the center band and the rows share one cell; the band sits on top. */
+.ways__stage {
+  flex: 1;
+  display: grid;
+  min-height: var(--size-ways-stage-min);
+}
+.ways__stage > * { grid-area: 1 / 1; }
+
+/* Center band: the section's white over the middle of both columns, full height, soft at the sides, so the
+   pills slide under it rather than being cut. The white itself is invisible on white: only its contents appear. */
+.ways__center {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: var(--ways-center);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--color-section-plain);
+}
+.ways__center::before, .ways__center::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--ways-fade);
+  pointer-events: none;
+}
+.ways__center::before { right: 100%; background: linear-gradient(to left, var(--color-section-plain), var(--color-section-plain-edge)); }
+.ways__center::after { left: 100%; background: linear-gradient(to right, var(--color-section-plain), var(--color-section-plain-edge)); }
+.ways__count { display: flex; flex-direction: column; align-items: center; }
+.ways__number {
+  font-family: var(--font-display);
+  font-size: var(--text-ways-count);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+.ways__line { margin-top: var(--space-3); font-size: var(--text-body); text-wrap: balance; }
+.ways__more { margin-top: var(--space-1); font-size: var(--text-small); color: var(--color-text-muted); }
+.ways__pause {
+  margin-top: var(--space-5);
+  min-height: var(--size-button-compact-height);
+  padding-inline: var(--padding-button-compact-x);
+}
+.ways__pause[hidden] { display: none; } /* no JS or reduced motion: nothing moves, so nothing to pause */
+.ways__pause svg { stroke-linecap: round; stroke-linejoin: round; }
+.ways__icon-play, .ways.is-ways-paused .ways__icon-pause { display: none; }
+.ways.is-ways-paused .ways__icon-play { display: block; }
+
+/* Rows: both lists share one grid, so task i and its pills sit on the same row. */
+.ways__window { position: relative; min-width: 0; align-self: center; } /* still rows sit centered in the stage */
+.ways__rows {
+  display: grid;
+  grid-template-columns: var(--size-ways-task-col) minmax(0, 1fr);
+  grid-auto-rows: var(--size-ways-row);
+}
+.ways__tasks, .ways__instead { display: contents; }
+.ways__task {
+  grid-column: 1;
+  grid-row: var(--row);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-ways-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  transition: color var(--duration-ways-lit) var(--ease-enter);
+}
+/* The dotted line belongs to its task (it appears with it). A darker line draws over it when the task lights up. */
+.ways__dots {
+  position: relative;
+  flex: 1;
+  min-width: var(--space-6);
+  border-top: 1px dotted var(--color-ways-dots);
+}
+.ways__dots::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  border-top: 1px dotted var(--color-ways-dots-lit);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-ways-lit) var(--ease-enter);
+}
+.ways__task.is-lit { color: var(--color-text); }
+.ways__task.is-lit .ways__dots::after { transform: scaleX(1); }
+
+/* Pill rows start at the band's edge; pills drifting left slide under the band. */
+.ways__row {
+  grid-column: 2;
+  grid-row: var(--row);
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+  margin-right: calc(-1 * var(--ways-bleed));
+  padding-left: calc(var(--ways-center) / 2 + var(--ways-fade)); /* the first pill starts clear of the band's soft edge */
+}
+.ways__track { display: flex; width: max-content; }
+.ways__set { display: flex; gap: var(--space-2); padding-right: var(--space-2); } /* the gap after the last pill matches the gap between pills, so copies join seamlessly */
+.ways__pill {
+  display: inline-flex;
+  align-items: center;
+  height: var(--size-ways-pill-height);
+  padding: 0 var(--padding-ways-pill-x);
+  border: 1px solid var(--color-button-outline);
+  border-radius: var(--radius-chip);
+  font-size: var(--text-caption);
+  font-weight: var(--weight-button);
+  letter-spacing: var(--tracking-ways-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-button-text);
+  transition: background-color var(--duration-ways-lit) var(--ease-enter), border-color var(--duration-ways-lit) var(--ease-enter);
+}
+.ways__pill.is-lit { background-color: var(--color-ways-lit); border-color: var(--color-ways-lit); }
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .ways { --ways-center: var(--size-ways-center-tablet); --ways-fade: var(--size-ways-fade-tablet); }
+  .ways__number { font-size: var(--text-ways-count-tablet); }
+}
+
+/* With motion: the stage clips the drifting rows and fades them at its top and bottom. Without motion (and
+   without JS) the rows simply stack; on very short screens the section scrolls a little instead of clipping. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .ways.is-ways-ready .ways__stage { grid-template-rows: minmax(0, 1fr); }
+  .ways.is-ways-ready .ways__window { overflow: hidden; align-self: stretch; }
+  .ways.is-ways-ready .ways__drift { padding-top: var(--size-ways-fade); } /* the first row starts below the top fade */
+  .ways.is-ways-ready .ways__window::before, .ways.is-ways-ready .ways__window::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    height: var(--size-ways-fade);
+    pointer-events: none;
+  }
+  .ways.is-ways-ready .ways__window::before { top: 0; background: linear-gradient(to bottom, var(--color-section-plain), var(--color-section-plain-edge)); }
+  .ways.is-ways-ready .ways__window::after { bottom: 0; background: linear-gradient(to top, var(--color-section-plain), var(--color-section-plain-edge)); }
+}
+
+/* Phone: the center on top as one compact row (number, then its line and "and counting", then an icon Pause
+   button), then the rows: each task with its three pills in one line under it. No vertical drift. */
+@media (max-width: 767px) {
+  .ways { padding-inline: var(--space-4); --ways-bleed: var(--space-4); }
+  .ways__stage { display: flex; flex-direction: column; gap: var(--space-5); min-height: 0; }
+  .ways__center {
+    width: auto;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: var(--space-4);
+    align-items: center;
+    text-align: left;
+    background: none;
+  }
+  .ways__center::before, .ways__center::after { content: none; }
+  .ways__count { display: contents; }
+  .ways__number { grid-column: 1; grid-row: 1 / span 2; font-size: var(--text-ways-count-phone); }
+  .ways__line { grid-column: 2; grid-row: 1; margin-top: 0; align-self: end; font-size: var(--text-small); }
+  .ways__more { grid-column: 2; grid-row: 2; align-self: start; margin-top: 0; font-size: var(--text-caption); }
+  .ways__pause { grid-column: 3; grid-row: 1 / span 2; margin-top: 0; width: var(--size-button-compact-height); padding-inline: 0; }
+  .ways__pause-label { position: absolute; width: var(--size-visually-hidden); height: var(--size-visually-hidden); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ways__window { flex: 1; display: flex; flex-direction: column; align-self: stretch; }
+  .ways__drift { flex: 1; display: flex; flex-direction: column; }
+  /* task, pills, then a flexible gap before the next task: the ten pairs share the height evenly */
+  .ways__rows {
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto repeat(9, minmax(var(--size-ways-row-gap-phone), 1fr) auto auto);
+    grid-auto-rows: auto;
+  }
+  .ways__task { grid-column: 1; grid-row: var(--row-phone); }
+  .ways__row { grid-column: 1; grid-row: var(--row-phone); padding-left: 0; margin-top: var(--space-1); }
+  .ways__pill { height: var(--size-ways-pill-height-phone); padding: 0 var(--padding-ways-pill-x-phone); }
+}
+/* Short phones (iPhone SE size and below): the first eight pairs; the last two stay in the lists for screen readers */
+@media (max-width: 767px) and (max-height: 700px) {
+  .ways__stage { gap: var(--space-4); }
+  .ways__rows { grid-template-rows: auto auto repeat(7, minmax(var(--size-ways-row-gap-phone), 1fr) auto auto); }
+  .ways__task:nth-child(n + 9), .ways__row:nth-child(n + 9) {
+    position: absolute;
+    width: var(--size-visually-hidden);
+    height: var(--size-visually-hidden);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* Entrance and loops (ways.js adds is-ways-ready, then is-ways-in when the section is in place, then
+   is-ways-looping once the rows have arrived; scrolling back up takes them away, so it plays again):
+   1. the center settles (fade, small rise, blur clearing) while the number counts up;
+   2. the rows follow top to bottom, one step apart; the Pause button comes last;
+   3. the rows drift: up together (tablet and up), and sideways row by row, alternating direction and speed. */
+@media (prefers-reduced-motion: no-preference) {
+  .ways.is-ways-ready:not(.is-ways-in) :is(.ways__number, .ways__line, .ways__more, .ways__pause) { opacity: 0; translate: 0 var(--shift-hero-item); filter: blur(var(--blur-hero-item)); }
+  .ways.is-ways-ready:not(.is-ways-in) :is(.ways__task, .ways__row) { opacity: 0; translate: 0 var(--shift-hero-item); }
+  .ways.is-ways-in :is(.ways__number, .ways__line, .ways__more, .ways__pause) {
+    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero), filter var(--duration-hero-item) var(--ease-hero);
+  }
+  .ways.is-ways-in .ways__more { transition-delay: var(--stagger-hero-step); }
+  .ways.is-ways-in .ways__pause { transition-delay: calc(var(--delay-section-main) + var(--ways-rows-shown, 10) * var(--stagger-section-item)); }
+  .ways.is-ways-in :is(.ways__task, .ways__row) {
+    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero), color var(--duration-ways-lit) var(--ease-enter);
+    transition-delay: calc(var(--delay-section-main) + var(--n, 0) * var(--stagger-section-item)), calc(var(--delay-section-main) + var(--n, 0) * var(--stagger-section-item)), 0s;
+  }
+
+  .ways.is-ways-looping .ways__track { animation: ways-drift-x var(--ways-drift-x) linear infinite; }
+  .ways__row:nth-child(3n + 1) .ways__track { --ways-drift-x: var(--duration-ways-drift-x-1); }
+  .ways__row:nth-child(3n + 2) .ways__track { --ways-drift-x: var(--duration-ways-drift-x-2); }
+  .ways__row:nth-child(3n) .ways__track { --ways-drift-x: var(--duration-ways-drift-x-3); }
+  .ways__row:nth-child(even) .ways__track { animation-direction: reverse; } /* every other row drifts to the right */
+  .ways.is-ways-looping .ways__drift { animation: ways-drift-y var(--duration-ways-drift-y) linear infinite; }
+  /* Held: off screen, paused with the button, or a pair under the pointer */
+  .ways:is(.is-ways-offscreen, .is-ways-paused, .is-ways-held) :is(.ways__drift, .ways__track) { animation-play-state: paused; }
+}
+@media (max-width: 767px) {
+  .ways.is-ways-looping .ways__drift { animation: none; }
+}
+/* Each loop moves exactly one set (measured by ways.js), so its last frame equals its first: no seam. */
+@keyframes ways-drift-y { to { transform: translate3d(0, var(--ways-shift-y, 0px), 0); } }
+@keyframes ways-drift-x { to { transform: translate3d(var(--ways-shift-x, 0px), 0, 0); } }

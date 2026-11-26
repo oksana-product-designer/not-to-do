@@ -225,6 +225,7 @@
 
   /* Screen 4 · Full day */
   --color-section-plain: #ffffff;          /* plain white section background: fully covers the 3D scene */
+  --color-section-plain-edge: rgb(255 255 255 / 0); /* the same white, fully transparent: end of soft white edges */
   --color-day-rule: #e4e4e8;               /* thin rules between the moments (decorative) */
   --text-day-time: 4rem;                   /* the big time in each column: 64px on desktop */
   --text-day-time-tablet: 3rem;            /* 48px from 768 to 1279, so "11:30" fits a column */
@@ -234,6 +235,35 @@
   --stagger-day: var(--stagger-section-item); /* the columns appear this far apart, left to right (read by day.js) */
   --delay-day-columns: var(--delay-section-main); /* the columns start as the title words are rising (read by day.js) */
   --duration-day-tick: 1200ms;             /* each time ticks up from the previous one over this long (read by day.js) */
+
+  /* Screen 5 · Ways out */
+  --text-ways-count: 10rem;                /* the big count in the center, Imbue: 160px on desktop */
+  --text-ways-count-tablet: 7.5rem;        /* 120px from 768 to 1279 */
+  --text-ways-count-phone: 4rem;           /* 64px on phones, beside its line */
+  --tracking-ways-caps: 0.04em;            /* uppercase tasks and pills: a little air between capitals */
+  --size-ways-row: 64px;                   /* one task and its row of pills */
+  --size-ways-row-gap-phone: var(--space-2); /* phones: pills line to the next task */
+  --size-ways-pill-height: 32px;
+  --size-ways-pill-height-phone: 24px;
+  --padding-ways-pill-x: var(--space-4);
+  --padding-ways-pill-x-phone: var(--space-3);
+  --size-ways-task-col: 50%;               /* tasks fill the left half, pills the right half; the center block covers the middle */
+  --size-ways-center: 28rem;               /* width of the center block: 448px */
+  --size-ways-center-tablet: 17rem;        /* 272px from 768 to 1279, so tasks and pills keep room on both sides */
+  --size-ways-fade: 64px;                  /* soft white edges: top and bottom of the stage, sides of the center block */
+  --size-ways-fade-tablet: 32px;           /* narrower side edges on tablets, where the columns are tight */
+  --size-ways-stage-min: 420px;            /* the stage never gets shorter than this; very short screens scroll a little */
+  --color-ways-dots: #d1d5db;              /* dotted line after each task (decorative) */
+  --color-ways-dots-lit: var(--figma-main-black); /* the line that draws when a task lights up */
+  --color-ways-lit: var(--figma-main-pink); /* the pill that lights up with its task */
+  --duration-ways-count: 1400ms;           /* the number counts up from 0 over this long (read by ways.js) */
+  --duration-ways-drift-y: 60s;            /* tasks and rows drift up one full set in this long */
+  --duration-ways-drift-x-1: 70s;          /* pill rows drift sideways one full set in these, by row (1, 2, 3, 1, 2, 3...) */
+  --duration-ways-drift-x-2: 90s;
+  --duration-ways-drift-x-3: 80s;
+  --duration-ways-highlight-gap: 3200ms;   /* a new task lights up this often (read by ways.js) */
+  --duration-ways-highlight-hold: 1800ms;  /* and stays lit this long before fading back (read by ways.js) */
+  --duration-ways-lit: 600ms;              /* the line drawing and the pill filling or fading back */
 
   /* Layers */
   --z-scene: 0;

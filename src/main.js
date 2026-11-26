@@ -8,6 +8,7 @@ import './styles/sections/wipe.css';
 import './styles/sections/problem.css';
 import './styles/sections/htp.css';
 import './styles/sections/day.css';
+import './styles/sections/ways.css';
 import './styles/sections/placeholders.css';
 import { initScene } from './scene.js';
 import { initScroll, playOpening } from './scroll.js';
