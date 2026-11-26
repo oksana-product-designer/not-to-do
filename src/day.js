@@ -10,6 +10,7 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenMs } from './tokens.js';
 import { coverScreen } from './cover.js';
+import { addLanding } from './landing.js';
 
 const toMinutes = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 const toClock = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
@@ -23,6 +24,13 @@ export function initDay() {
   coverScreen(section);
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Landing (landing.js), like hero, Problem and How to play: a downward scroll stops when the section is in
+  // place at the top of the screen, so it cannot be scrolled straight through into Ways out.
+  addLanding({
+    at: () => Math.round(section.getBoundingClientRect().top + window.scrollY),
+    range: () => section.offsetHeight,
+  });
 
   // 2 and 3. Entrance and ticking, the same rules as How to play: the content appears in place once the
   // section is at the top (not while it rises out of the clouds), and scrolling back up resets it so it plays again.
