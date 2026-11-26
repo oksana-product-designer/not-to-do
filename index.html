@@ -284,28 +284,12 @@
         <h2 class="visually-hidden" id="ways-out-title">Every task has a way out</h2>
         <div class="ways__stage">
           <div class="ways__center">
-            <!-- The cloud bubble behind the count: a round puff, solid white in the middle and thinning out towards its
-                 edge, which a noise filter breaks into soft wisps (ways.css colors it; it is drawn once, not animated). -->
-            <svg class="ways__bubble" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
-              <defs>
-                <radialGradient id="ways-puff" cx="50%" cy="48%" r="50%">
-                  <stop class="ways__puff-core" offset="0" />
-                  <stop class="ways__puff-core" offset="0.72" />
-                  <stop class="ways__puff-mist" offset="0.9" />
-                  <stop class="ways__puff-clear" offset="1" />
-                </radialGradient>
-                <filter id="ways-wisps" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="7" result="noise" />
-                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="28" xChannelSelector="R" yChannelSelector="G" result="wisps" />
-                  <feGaussianBlur in="wisps" stdDeviation="16" />
-                </filter>
-                <filter id="ways-core" x="-25%" y="-25%" width="150%" height="150%">
-                  <feGaussianBlur stdDeviation="10" />
-                </filter>
-              </defs>
-              <circle cx="200" cy="200" r="172" fill="url(#ways-puff)" filter="url(#ways-wisps)" />
-              <circle class="ways__puff-solid" cx="200" cy="202" r="148" filter="url(#ways-core)" />
-            </svg>
+            <!-- The bubble behind the count (Figma: Design Assets, Ellipse 1, node 488:42): a white circle with a very soft
+                 edge and a soft blue spot inside it that looks toward the cursor (ways.css, ways.js). -->
+            <div class="ways__bubble" aria-hidden="true">
+              <span class="ways__bubble-glow"></span>
+              <span class="ways__bubble-tint"><span class="ways__spot"></span></span>
+            </div>
             <p class="ways__count">
               <span class="ways__number" aria-hidden="true"><!-- ways-out:count --></span>
               <span class="ways__line"><span class="visually-hidden"><!-- ways-out:count --> </span>avoiding activities, ready when you are</span>

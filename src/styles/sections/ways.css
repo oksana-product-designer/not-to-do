@@ -42,9 +42,8 @@
 }
 .ways__stage > * { grid-area: 1 / 1; }
 
-/* Center: a round white cloud puff over the middle of both columns, holding the count. Solid in the middle, thinning
-   into soft wisps at its edge, a faint blue glow below, and it leans toward the cursor (ways.js sets
-   --ways-follow-x / -y). Its width keeps at least --size-ways-side-min free on each side for the tasks and pills
+/* Center: the bubble from Figma (Ellipse 1, node 488:42) over the middle of both columns, holding the count: a white
+   circle with a very soft edge and a soft blue spot inside it that looks toward the cursor (ways.js moves the spot). Its width keeps at least --size-ways-side-min free on each side for the tasks and pills
    (the stage is the size container); its height follows the cloud's shape. */
 .ways__stage { container-type: inline-size; }
 .ways__center, .ways__row { --ways-bubble: min(var(--size-ways-bubble), 100cqw - 2 * var(--ways-side-min)); }
@@ -61,22 +60,37 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  translate: var(--ways-follow-x, 0px) var(--ways-follow-y, 0px);
-  will-change: translate; /* its own layer: following the cursor moves it without redrawing the wisps */
 }
-.ways__bubble {
+.ways__bubble { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* the white circle; its edge blurred in the same proportion as in Figma (blur 26 on a 471px circle) */
+.ways__bubble-glow {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  filter: blur(var(--size-ways-bubble-soft)) drop-shadow(var(--shadow-ways-bubble));
-  pointer-events: none;
+  border-radius: 50%;
+  background: var(--color-ways-bubble);
+  filter: blur(calc(var(--ways-bubble) * var(--ratio-ways-bubble-blur)));
 }
-.ways__puff-core, .ways__puff-solid { stop-color: var(--color-ways-bubble); fill: var(--color-ways-bubble); }
-.ways__puff-mist { stop-color: var(--color-ways-bubble-mist); stop-opacity: var(--opacity-ways-bubble-mist); }
-.ways__puff-clear { stop-color: var(--color-ways-bubble-mist); stop-opacity: 0; }
+/* the blue spot, kept inside the circle (soft at the circle's edge), moved with a transform only */
+.ways__bubble-tint {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  mask-image: radial-gradient(closest-side, var(--color-mask-show) 75%, var(--color-mask-hide));
+}
+.ways__spot {
+  position: absolute;
+  left: calc(50% - var(--size-ways-spot) / 2);
+  top: calc(50% - var(--size-ways-spot) / 2);
+  width: var(--size-ways-spot);
+  height: var(--size-ways-spot);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--stops-ways-spot));
+  /* where it rests (Figma's position, up and to the right) plus where the cursor pulls it (ways.js) */
+  translate: calc(var(--ways-bubble) * var(--ways-spot-rest-x) + var(--ways-spot-x, 0px)) calc(var(--ways-bubble) * var(--ways-spot-rest-y) + var(--ways-spot-y, 0px));
+  will-change: translate;
+}
+.ways__center { --ways-spot-rest-x: var(--ratio-ways-spot-rest-x); --ways-spot-rest-y: var(--ratio-ways-spot-rest-y); --size-ways-spot: calc(var(--ways-bubble) * var(--ratio-ways-spot)); }
 .ways__center > :not(.ways__bubble) { max-width: var(--size-ways-bubble-text); } /* the text stays inside the cloud's body */
 .ways__count { display: flex; flex-direction: column; align-items: center; }
 .ways__number {
@@ -212,7 +226,7 @@
   }
   .ways__stage { container-type: normal; }
   .ways__bubble { display: none; }
-  .ways__center { aspect-ratio: auto; align-self: auto; translate: none; }
+  .ways__center { aspect-ratio: auto; align-self: auto; }
   .ways__center > :not(.ways__bubble) { max-width: none; }
   .ways__count { display: contents; }
   .ways__number { grid-column: 1; grid-row: 1 / span 2; font-size: var(--text-ways-count-phone); }

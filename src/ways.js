@@ -6,7 +6,7 @@
 // 3. builds the loop copies (aria-hidden) and measures how far one set is, so each loop is seamless;
 // 4. every few seconds lights one task and one of its pills; hovering a pair holds the drift and keeps it lit;
 // 5. the Pause motion button stops all of it (WCAG 2.2.2), and everything pauses while the section is off screen;
-// 6. the cloud bubble in the middle leans toward the cursor (mouse and trackpad, tablet size and up).
+// 6. the blue spot in the bubble looks toward the cursor (mouse and trackpad, tablet size and up).
 // Reduced motion and no JS: none of this runs; the page shows the still state (total shown, first pair lit).
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenMs } from './tokens.js';
@@ -199,8 +199,9 @@ export function initWays() {
     if (offscreen) { clearTimeout(cycleTimer); clearTimeout(litTimer); if (!hovered) unlight(); } else schedule();
   }).observe(section);
 
-  // 6. The bubble leans toward the cursor: up to --size-ways-bubble-follow, eased (it catches up over about
-  // --duration-ways-follow). Back to the middle when the pointer leaves or motion is paused.
+  // 6. The blue spot inside the bubble looks toward the cursor: it moves from where it rests (Figma's position)
+  // toward the pointer, at most --ratio-ways-spot-travel of the bubble's diameter from its center, eased (it catches
+  // up over about --duration-ways-follow). Back to rest when the pointer leaves or motion is paused.
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const follow = { x: 0, y: 0, tx: 0, ty: 0, frame: 0, last: 0 };
   const lean = (now) => {
@@ -209,8 +210,8 @@ export function initWays() {
     const k = 1 - Math.exp(-dt / tokenMs('--duration-ways-follow', 250));
     follow.x += (follow.tx - follow.x) * k;
     follow.y += (follow.ty - follow.y) * k;
-    center.style.setProperty('--ways-follow-x', `${follow.x.toFixed(1)}px`);
-    center.style.setProperty('--ways-follow-y', `${follow.y.toFixed(1)}px`);
+    center.style.setProperty('--ways-spot-x', `${follow.x.toFixed(1)}px`);
+    center.style.setProperty('--ways-spot-y', `${follow.y.toFixed(1)}px`);
     if (Math.abs(follow.tx - follow.x) < 0.2 && Math.abs(follow.ty - follow.y) < 0.2) { follow.frame = 0; follow.last = 0; return; }
     follow.frame = requestAnimationFrame(lean);
   };
@@ -221,10 +222,16 @@ export function initWays() {
   };
   section.addEventListener('pointermove', (e) => {
     if (!fine.matches || phone.matches || paused) return;
-    const r = stage.getBoundingClientRect();
-    const max = px(section, '--size-ways-bubble-follow');
-    const clamp = (v) => Math.max(-1, Math.min(1, v));
-    aim(clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * max, clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * max);
+    const r = center.getBoundingClientRect();
+    const d = r.width;
+    let vx = e.clientX - (r.left + d / 2);
+    let vy = e.clientY - (r.top + r.height / 2);
+    const max = d * (parseFloat(getComputedStyle(section).getPropertyValue('--ratio-ways-spot-travel')) || 0.22);
+    const len = Math.hypot(vx, vy);
+    if (len > max) { vx *= max / len; vy *= max / len; }
+    // the CSS already places the spot at rest; this is the way from there to the cursor's direction
+    aim(vx - d * (parseFloat(getComputedStyle(section).getPropertyValue('--ratio-ways-spot-rest-x')) || 0),
+      vy - d * (parseFloat(getComputedStyle(section).getPropertyValue('--ratio-ways-spot-rest-y')) || 0));
   });
   section.addEventListener('pointerleave', () => aim(0, 0));
 

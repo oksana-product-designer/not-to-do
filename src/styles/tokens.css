@@ -250,13 +250,17 @@
   --padding-ways-pill-x: var(--space-4);
   --padding-ways-pill-x-phone: var(--space-3);
   --size-ways-task-col: 50%;               /* tasks fill the left half, pills the right half; the center block covers the middle */
-  --size-ways-bubble: 49.5rem;             /* diameter of the cloud puff, wisps included: 792px (narrower screens: as wide as the side room allows) */
+  --size-ways-bubble: 49.5rem;             /* diameter of the bubble: 792px (narrower screens: as wide as the side room allows) */
   --ratio-ways-bubble: 1;                  /* round */
+  --ratio-ways-bubble-blur: 0.055;         /* its edge blur, as a share of its diameter (Figma: 26 on 471) */
+  --ratio-ways-spot: 0.98;                 /* the blue spot's size, as a share of the bubble (Figma: radius 231 on 471) */
+  --ratio-ways-spot-rest-x: 0.091;         /* where the spot rests, from the bubble's center, as a share of its diameter (Figma: 43 right, */
+  --ratio-ways-spot-rest-y: -0.146;        /* 69 up) */
+  --ratio-ways-spot-travel: 0.22;          /* how far the spot moves toward the cursor, as a share of the diameter (read by ways.js) */
+  --stops-ways-spot: rgb(117 181 236 / 0.3) 0%, rgb(128 187 238 / 0.276) 20%, rgb(163 206 242 / 0.2) 40%, rgb(209 230 249 / 0.1) 60%, rgb(244 249 253 / 0.024) 80%, rgb(255 255 255 / 0) 100%; /* Figma's spot: #75B5EC at 30%, eased out */
   --scale-ways-bubble-in: 0.92;            /* the bubble swells in from this size as the section appears */
-  --size-ways-bubble-text: 66%;            /* the count's text stays inside the puff's solid middle */
-  --size-ways-bubble-soft: 0px;            /* extra softness on the whole puff (the wisps are already soft) */
-  --size-ways-bubble-follow: 40px;         /* the bubble leans this far toward the cursor, at most (read by ways.js) */
-  --duration-ways-follow: 250ms;           /* and catches up with it over about this long (read by ways.js) */
+  --size-ways-bubble-text: 66%;            /* the count's text stays inside the bubble's solid middle */
+  --duration-ways-follow: 250ms;           /* the spot catches up with the cursor over about this long (read by ways.js) */
   --size-ways-side-min: 11rem;             /* the bubble never leaves less than 176px on each side for the tasks and pills */
   --size-ways-side-min-tablet: 9rem;       /* 144px on tablets, so the bubble still fits its text */
   --size-ways-fade: 64px;                  /* soft white edges at the top and bottom of the stage */
@@ -264,10 +268,7 @@
   --color-ways-dots: rgb(17 24 39 / 0.25); /* dotted line after each task, on the sky (decorative) */
   --color-ways-muted: var(--color-htp-inactive); /* tasks and "and counting" on the sky: dark slate (Text Grey fails AA on blue) */
   --color-ways-pill-border: rgb(17 24 39 / 0.35); /* pill outline on the sky */
-  --color-ways-bubble: #ffffff;            /* the cloud bubble: white */
-  --color-ways-bubble-mist: #eef5fd;       /* where the puff thins out: white with a touch of blue */
-  --opacity-ways-bubble-mist: 0.9;
-  --shadow-ways-bubble: 0 16px 48px rgb(59 130 246 / 0.22); /* a faint blue glow below it */
+  --color-ways-bubble: #ffffff;            /* the bubble: white */
   --length-ways-sky-above: 100vh;          /* without the 3D scene: Ways out's sky reaches this far up behind the fading Full day */
   --color-ways-dots-lit: var(--figma-main-black); /* the line that draws when a task lights up */
   --color-ways-lit: var(--figma-main-pink); /* the pill that lights up with its task */
