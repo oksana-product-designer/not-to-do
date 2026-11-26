@@ -17,6 +17,21 @@ const px = (el, name) => parseFloat(getComputedStyle(el).getPropertyValue(name))
 export function initWays() {
   const section = document.getElementById('ways-out');
   if (!section) return;
+  // Phones: each row's task takes the room its pill leaves (ways.css). Runs with and without motion.
+  const phoneQuery = window.matchMedia('(max-width: 767px)');
+  const fitRows = () => {
+    if (!phoneQuery.matches) return;
+    section.querySelectorAll('.ways__rows').forEach((block) => {
+      const tasks = block.querySelectorAll('.ways__task');
+      block.querySelectorAll('.ways__row').forEach((row, i) => {
+        const pill = row.querySelector('.ways__pill.is-pick') || row.querySelector('.ways__pill');
+        if (pill && tasks[i]) tasks[i].style.setProperty('--ways-pill-room', `${Math.ceil(pill.getBoundingClientRect().width)}px`);
+      });
+    });
+  };
+  fitRows();
+  document.fonts?.ready.then(fitRows);
+  window.addEventListener('resize', fitRows);
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const stage = section.querySelector('.ways__stage');
@@ -45,7 +60,7 @@ export function initWays() {
   const build = () => {
     drift.querySelectorAll('.ways__rows[aria-hidden]').forEach((n) => n.remove());
     rows.querySelectorAll('.ways__set[aria-hidden]').forEach((n) => n.remove());
-    rows.querySelectorAll('.ways__row').forEach((row) => {
+    if (!phone.matches) rows.querySelectorAll('.ways__row').forEach((row) => {
       const track = row.querySelector('.ways__track');
       const set = track.querySelector('.ways__set');
       const w = set.getBoundingClientRect().width;
@@ -58,17 +73,29 @@ export function initWays() {
       }
       track.style.setProperty('--ways-shift-x', `${-reps * w}px`);
     });
-    if (!phone.matches) {
+    {
+      // phones pick a different pill in each copy (below), so their loop runs three copies' length to come back
+      // to the same picks; the speed stays the same (ways.css multiplies the duration by the same number)
+      const period = phone.matches ? 3 : 1;
       const h = rows.getBoundingClientRect().height;
-      const copies = h ? Math.ceil(win.clientHeight / h) + 1 : 0;
+      const copies = h ? Math.ceil(win.clientHeight / h) + 2 * period - 1 : 0;
       for (let i = 0; i < copies; i++) {
         const copy = rows.cloneNode(true);
         copy.setAttribute('aria-hidden', 'true');
         copy.querySelectorAll('[aria-label]').forEach((n) => n.removeAttribute('aria-label'));
         drift.append(copy);
       }
-      drift.style.setProperty('--ways-shift-y', `${-h}px`);
-    } else drift.style.removeProperty('--ways-shift-y');
+      drift.style.setProperty('--ways-shift-y', `${-h * period}px`);
+      drift.style.setProperty('--ways-drift-period', String(period));
+    }
+    // Phones show one pill per row: each copy of the list picks the next of the task's three (ways.css)
+    [...drift.querySelectorAll('.ways__rows')].forEach((block, k) => {
+      block.dataset.pick = String(k % 3);
+      block.querySelectorAll('.ways__row').forEach((row) => {
+        row.querySelectorAll('.ways__pill').forEach((pill, j) => pill.classList.toggle('is-pick', j === k % 3));
+      });
+    });
+    fitRows();
     // Entrance order: the rows on screen top to bottom (rows above the stage, in its top fade, come first);
     // the Pause button follows the last row on screen.
     const w = win.getBoundingClientRect();
@@ -118,7 +145,7 @@ export function initWays() {
   };
   const pillIn = (row, box) => [...row.querySelectorAll('.ways__pill')].filter((p) => {
     const r = p.getBoundingClientRect();
-    return r.left >= box.left && r.right <= box.right;
+    return r.width > 2 && r.left >= box.left && r.right <= box.right; // shown (phones hide all but one) and on screen
   });
   const light = (task, pill) => {
     unlight();
@@ -138,6 +165,7 @@ export function initWays() {
     const tasks = [...drift.querySelectorAll('.ways__task')].filter((t) => {
       if (t === lastTask) return false;
       const r = t.getBoundingClientRect();
+      if (phone.matches) { const c = center.getBoundingClientRect(); if (r.bottom > c.top && r.top < c.bottom) return false; } // not behind the count
       return r.height > 2 && r.top >= box.top && r.bottom <= box.bottom;
     });
     for (let tries = 0; tries < tasks.length; tries++) {

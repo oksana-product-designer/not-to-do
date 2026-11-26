@@ -228,6 +228,7 @@
   --color-section-plain-edge: rgb(255 255 255 / 0); /* the same white, fully transparent: end of soft white edges */
   --color-mask-show: #000;                 /* masks: this part of the element shows */
   --color-mask-hide: rgb(0 0 0 / 0);       /* masks: this part is hidden */
+  --color-mask-dim: rgb(0 0 0 / 0.14);    /* masks: this part shows faintly (phones: the rows behind the count) */
   --color-day-rule: #e4e4e8;               /* thin rules between the moments (decorative) */
   --text-day-time: 4rem;                   /* the big time in each column: 64px on desktop */
   --text-day-time-tablet: 3rem;            /* 48px from 768 to 1279, so "11:30" fits a column */
@@ -241,10 +242,11 @@
   /* Screen 5 · Ways out */
   --text-ways-count: 10rem;                /* the big count in the center, Imbue: 160px on desktop */
   --text-ways-count-tablet: 7.5rem;        /* 120px from 768 to 1279 */
-  --text-ways-count-phone: 4rem;           /* 64px on phones, beside its line */
+  --text-ways-count-phone: 5rem;           /* 80px on phones, over the middle of the list */
   --tracking-ways-caps: 0.04em;            /* uppercase tasks and pills: a little air between capitals */
+  --tracking-ways-caps-phone: 0.02em;      /* tighter on phones, where a task and its pill share one row */
   --size-ways-row: 64px;                   /* one task and its row of pills */
-  --size-ways-row-gap-phone: var(--space-2); /* phones: pills line to the next task */
+  --size-ways-row-phone: 44px;             /* phones: one task and its pill */
   --size-ways-pill-height: 32px;
   --size-ways-pill-height-phone: 24px;
   --padding-ways-pill-x: var(--space-4);
