@@ -18,6 +18,13 @@ for (const [w, h] of JSON.parse(process.argv[3] || '[[1131,987],[1440,900],[390,
   await p.screenshot({ path: `design/screenshots/waysky-${w}x${h}-exit.png` });
   await go(day + h, 4500); console.log(w, 'at Ways out', JSON.stringify(await st()));
   await p.screenshot({ path: `design/screenshots/waysky-${w}x${h}-arrived.png` });
+  if (w >= 768) {
+    const c0 = await p.evaluate(() => { const r = document.querySelector('.ways__center').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)]; });
+    await p.mouse.move(40, 140, { steps: 8 }); await p.waitForTimeout(900);
+    const c1 = await p.evaluate(() => { const r = document.querySelector('.ways__center').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)]; });
+    await p.screenshot({ path: `design/screenshots/waysky-${w}x${h}-cursor.png` });
+    console.log(w, 'bubble before', c0, 'after the cursor goes top left', c1);
+  }
   await p.close();
 }
 await b.close();

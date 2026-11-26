@@ -284,6 +284,27 @@
         <h2 class="visually-hidden" id="ways-out-title">Every task has a way out</h2>
         <div class="ways__stage">
           <div class="ways__center">
+            <!-- The cloud bubble behind the count: a body and fluffy lumps, each shaded from white to pale blue at its edge (ways.css). -->
+            <svg class="ways__bubble" viewBox="0 0 560 400" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="ways-puff" cx="46%" cy="40%" r="58%">
+                  <stop class="ways__puff-light" offset="0.62" />
+                  <stop class="ways__puff-edge" offset="1" />
+                </radialGradient>
+              </defs>
+              <ellipse class="ways__puff-body" cx="280" cy="236" rx="232" ry="132" />
+              <g fill="url(#ways-puff)">
+                <circle cx="150" cy="190" r="95" />
+                <circle cx="262" cy="142" r="120" />
+                <circle cx="388" cy="172" r="104" />
+                <circle cx="474" cy="240" r="78" />
+                <circle cx="92" cy="268" r="74" />
+                <circle cx="190" cy="312" r="86" />
+                <circle cx="324" cy="316" r="82" />
+                <circle cx="440" cy="304" r="76" />
+              </g>
+              <ellipse class="ways__puff-body" cx="280" cy="246" rx="190" ry="104" />
+            </svg>
             <p class="ways__count">
               <span class="ways__number" aria-hidden="true"><!-- ways-out:count --></span>
               <span class="ways__line"><span class="visually-hidden"><!-- ways-out:count --> </span>avoiding activities, ready when you are</span>

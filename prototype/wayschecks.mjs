@@ -14,7 +14,7 @@ const go = async (y, wait = 300) => { await p.evaluate((y) => scrollTo({ top: y,
 const state = () => p.evaluate(() => {
   const s = document.getElementById('ways-out');
   const op = (sel) => [...s.querySelectorAll(sel)].slice(0, 12).map((e) => +getComputedStyle(e).opacity);
-  return { cls: s.className.replace('ways ', ''), number: s.querySelector('.ways__number').textContent, maxOpacityCenter: Math.max(...op('.ways__number, .ways__line, .ways__more, .ways__pause')), maxOpacityRows: Math.max(...op('.ways__task, .ways__row')), sceneStopped: window.__splineApp ? window.__splineApp.isStopped : 'no scene' };
+  return { cls: s.className.replace('ways ', ''), number: s.querySelector('.ways__number').textContent, maxOpacityCenter: Math.max(...op('.ways__number, .ways__line, .ways__more, .ways__pause, .ways__bubble')), maxOpacityRows: Math.max(...op('.ways__task, .ways__row')), sceneStopped: window.__splineApp ? window.__splineApp.isStopped : 'no scene' };
 });
 
 console.log('\n1. While rising (section top below 2px): nothing visible');

@@ -6,7 +6,7 @@
    Motion (ways.js): the center settles, the rows follow top to bottom, then everything loops: tasks and
    their rows drift up together, each pill row drifts sideways, and every few seconds one pair lights up. */
 .ways {
-  --ways-center: var(--size-ways-center);
+  --ways-side-min: var(--size-ways-side-min);
   --ways-fade: var(--size-ways-fade);
   --ways-bleed: var(--space-6); /* pill rows run on to the screen edge, past the page margin */
   position: relative;
@@ -42,35 +42,41 @@
 }
 .ways__stage > * { grid-area: 1 / 1; }
 
-/* Center band: a fully rounded shape in sky blue over the middle of both columns, full height,
-   its edge fading softly into the rows, so pills and dotted lines slide under it rather than being cut.
-   It belongs to the sky: only its contents appear in the entrance. Its width keeps at least
-   --size-ways-side-min free on each side for the tasks and pills (the stage is the size container). */
+/* Center: a white cloud bubble over the middle of both columns, holding the count. Fluffy lumps shaded from white
+   to pale blue at their edges, a soft blue shadow below, and it leans toward the cursor (ways.js sets
+   --ways-follow-x / -y). Its width keeps at least --size-ways-side-min free on each side for the tasks and pills
+   (the stage is the size container); its height follows the cloud's shape. */
 .ways__stage { container-type: inline-size; }
-.ways__center, .ways__row { --ways-band: min(var(--ways-center), 100cqw - 2 * var(--size-ways-side-min)); }
+.ways__center, .ways__row { --ways-bubble: min(var(--size-ways-bubble), 100cqw - 2 * var(--ways-side-min)); }
 .ways__center {
   position: relative;
   z-index: 1;
   isolation: isolate;
   justify-self: center;
-  width: var(--ways-band);
+  align-self: center;
+  width: var(--ways-bubble);
+  aspect-ratio: var(--ratio-ways-bubble);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
+  translate: var(--ways-follow-x, 0px) var(--ways-follow-y, 0px);
 }
-.ways__center::before {
-  content: '';
+.ways__bubble {
   position: absolute;
-  inset: 0 var(--size-ways-band-soft); /* full height: the middle of the band, where the pill rows are cut off, is always solid */
+  inset: 0;
   z-index: -1;
-  border-radius: var(--radius-chip);
-  background: var(--color-ways-band);
-  filter: blur(calc(var(--size-ways-band-soft) / 2)); /* the soft edge: the blue fades out over the band's outer --size-ways-band-soft */
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: blur(var(--size-ways-bubble-soft)) drop-shadow(var(--shadow-ways-bubble));
   pointer-events: none;
 }
-.ways__center > * { max-width: calc(100% - 2 * var(--size-ways-band-soft)); } /* the text stays inside the band's solid blue, clear of its soft edge */
+.ways__puff-body { fill: var(--color-ways-bubble); }
+.ways__puff-light { stop-color: var(--color-ways-bubble); }
+.ways__puff-edge { stop-color: var(--color-ways-bubble-edge); }
+.ways__center > :not(.ways__bubble) { max-width: var(--size-ways-bubble-text); } /* the text stays inside the cloud's body */
 .ways__count { display: flex; flex-direction: column; align-items: center; }
 .ways__number {
   font-family: var(--font-display);
@@ -120,6 +126,7 @@
   flex: 1;
   min-width: var(--space-6);
   border-top: 1px dotted var(--color-ways-dots);
+  mask-image: linear-gradient(to right, var(--color-mask-show) 50%, var(--color-mask-hide)); /* fades out toward the middle */
 }
 .ways__dots::after {
   content: '';
@@ -144,7 +151,9 @@
   min-width: 0;
   overflow: hidden;
   margin-right: calc(-1 * var(--ways-bleed));
-  padding-left: calc(var(--ways-band) / 2); /* the first pill starts clear of the band */
+  padding-left: calc(var(--ways-bubble) / 2); /* the first pill starts clear of the bubble */
+  /* pills fade out toward the middle of the screen, where the row is cut off (the bubble only covers part of it) */
+  mask-image: linear-gradient(to right, var(--color-mask-hide), var(--color-mask-show) calc(var(--ways-bubble) / 2));
 }
 .ways__track { display: flex; width: max-content; }
 .ways__set { display: flex; gap: var(--space-2); padding-right: var(--space-2); } /* the gap after the last pill matches the gap between pills, so copies join seamlessly */
@@ -166,7 +175,7 @@
 .ways__pill.is-lit { background-color: var(--color-ways-lit); border-color: var(--color-ways-lit); }
 
 @media (min-width: 768px) and (max-width: 1279px) {
-  .ways { --ways-center: var(--size-ways-center-tablet); }
+  .ways { --ways-side-min: var(--size-ways-side-min-tablet); }
   .ways__number { font-size: var(--text-ways-count-tablet); }
 }
 
@@ -201,8 +210,9 @@
     background: none;
   }
   .ways__stage { container-type: normal; }
-  .ways__center::before { content: none; }
-  .ways__center > * { max-width: none; }
+  .ways__bubble { display: none; }
+  .ways__center { aspect-ratio: auto; align-self: auto; translate: none; }
+  .ways__center > :not(.ways__bubble) { max-width: none; }
   .ways__count { display: contents; }
   .ways__number { grid-column: 1; grid-row: 1 / span 2; font-size: var(--text-ways-count-phone); }
   .ways__line { grid-column: 2; grid-row: 1; margin-top: 0; align-self: end; font-size: var(--text-small); }
@@ -219,7 +229,7 @@
     grid-auto-rows: auto;
   }
   .ways__task { grid-column: 1; grid-row: var(--row-phone); }
-  .ways__row { grid-column: 1; grid-row: var(--row-phone); margin: var(--space-1) calc(-1 * var(--ways-bleed)) 0; padding-left: var(--ways-bleed); } /* pills run on to both screen edges */
+  .ways__row { grid-column: 1; grid-row: var(--row-phone); margin: var(--space-1) calc(-1 * var(--ways-bleed)) 0; padding-left: var(--ways-bleed); mask-image: none; } /* pills run on to both screen edges */
   .ways__pill { height: var(--size-ways-pill-height-phone); padding: 0 var(--padding-ways-pill-x-phone); }
 }
 /* Short phones (iPhone SE size and below): the first eight pairs; the last two stay in the lists for screen readers */
@@ -244,6 +254,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .ways.is-ways-ready:not(.is-ways-in) :is(.ways__number, .ways__line, .ways__more, .ways__pause) { opacity: 0; translate: 0 var(--shift-hero-item); filter: blur(var(--blur-hero-item)); }
   .ways.is-ways-ready:not(.is-ways-in) :is(.ways__task, .ways__row) { opacity: 0; translate: 0 var(--shift-hero-item); }
+  .ways.is-ways-ready:not(.is-ways-in) .ways__bubble { opacity: 0; scale: var(--scale-ways-bubble-in); } /* the cloud swells in with the count */
+  .ways.is-ways-in .ways__bubble { transition: opacity var(--duration-hero-item) var(--ease-hero), scale var(--duration-hero-item) var(--ease-hero); }
   .ways.is-ways-in :is(.ways__number, .ways__line, .ways__more, .ways__pause) {
     transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero), filter var(--duration-hero-item) var(--ease-hero);
   }

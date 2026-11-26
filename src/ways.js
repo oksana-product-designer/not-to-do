@@ -5,7 +5,8 @@
 //    out of it resets it, so it plays again;
 // 3. builds the loop copies (aria-hidden) and measures how far one set is, so each loop is seamless;
 // 4. every few seconds lights one task and one of its pills; hovering a pair holds the drift and keeps it lit;
-// 5. the Pause motion button stops all of it (WCAG 2.2.2), and everything pauses while the section is off screen.
+// 5. the Pause motion button stops all of it (WCAG 2.2.2), and everything pauses while the section is off screen;
+// 6. the cloud bubble in the middle leans toward the cursor (mouse and trackpad, tablet size and up).
 // Reduced motion and no JS: none of this runs; the page shows the still state (total shown, first pair lit).
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenMs } from './tokens.js';
@@ -190,13 +191,42 @@ export function initWays() {
     paused = !paused;
     section.classList.toggle('is-ways-paused', paused);
     pauseLabel.textContent = paused ? 'Play motion' : 'Pause motion';
-    if (paused) { clearTimeout(cycleTimer); clearTimeout(litTimer); unlight(); } else schedule();
+    if (paused) { clearTimeout(cycleTimer); clearTimeout(litTimer); unlight(); aim(0, 0); } else schedule();
   });
   new IntersectionObserver(([entry]) => {
     offscreen = !entry.isIntersecting;
     section.classList.toggle('is-ways-offscreen', offscreen);
     if (offscreen) { clearTimeout(cycleTimer); clearTimeout(litTimer); if (!hovered) unlight(); } else schedule();
   }).observe(section);
+
+  // 6. The bubble leans toward the cursor: up to --size-ways-bubble-follow, eased (it catches up over about
+  // --duration-ways-follow). Back to the middle when the pointer leaves or motion is paused.
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const follow = { x: 0, y: 0, tx: 0, ty: 0, frame: 0, last: 0 };
+  const lean = (now) => {
+    const dt = Math.min(64, now - (follow.last || now));
+    follow.last = now;
+    const k = 1 - Math.exp(-dt / tokenMs('--duration-ways-follow', 250));
+    follow.x += (follow.tx - follow.x) * k;
+    follow.y += (follow.ty - follow.y) * k;
+    center.style.setProperty('--ways-follow-x', `${follow.x.toFixed(1)}px`);
+    center.style.setProperty('--ways-follow-y', `${follow.y.toFixed(1)}px`);
+    if (Math.abs(follow.tx - follow.x) < 0.2 && Math.abs(follow.ty - follow.y) < 0.2) { follow.frame = 0; follow.last = 0; return; }
+    follow.frame = requestAnimationFrame(lean);
+  };
+  const aim = (x, y) => {
+    follow.tx = x;
+    follow.ty = y;
+    if (!follow.frame) follow.frame = requestAnimationFrame(lean);
+  };
+  section.addEventListener('pointermove', (e) => {
+    if (!fine.matches || phone.matches || paused) return;
+    const r = stage.getBoundingClientRect();
+    const max = px(section, '--size-ways-bubble-follow');
+    const clamp = (v) => Math.max(-1, Math.min(1, v));
+    aim(clamp((e.clientX - (r.left + r.width / 2)) / (r.width / 2)) * max, clamp((e.clientY - (r.top + r.height / 2)) / (r.height / 2)) * max);
+  });
+  section.addEventListener('pointerleave', () => aim(0, 0));
 
   // 2. Entrance, count and loop start. A new run cancels the previous one's timers and count.
   let run = 0;
