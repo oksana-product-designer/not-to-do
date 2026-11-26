@@ -37,9 +37,11 @@ export function initWays() {
   pause.hidden = false;
   section.classList.add('is-ways-ready');
 
-  // 3. Loop copies. Horizontal: each pill row repeats its set until one group is wider than the row, then
-  // doubles it, and drifts by exactly one group. Vertical (tablet and up): the rows block repeats until it
-  // covers the stage plus one block, and drifts up by exactly one block. Rebuilt when the size changes.
+  // 3. Loop copies. Each loop runs from one set's length to two (ways.css), so there is always a copy before
+  // and after what is on screen, and its first and last frames are identical: no seam.
+  // Horizontal: each pill row repeats its set until one group is wider than the row, three groups in all.
+  // Vertical (tablet and up): the rows block repeats until it covers the stage plus two blocks.
+  // Rebuilt when the size changes or the fonts arrive.
   let rowsShown = 0;
   const build = () => {
     drift.querySelectorAll('.ways__rows[aria-hidden]').forEach((n) => n.remove());
@@ -50,44 +52,45 @@ export function initWays() {
       const w = set.getBoundingClientRect().width;
       if (!w) return;
       const reps = Math.max(1, Math.ceil(row.clientWidth / w));
-      for (let i = 1; i < reps * 2; i++) {
+      for (let i = 1; i < reps * 3; i++) {
         const copy = set.cloneNode(true);
         copy.setAttribute('aria-hidden', 'true');
         track.append(copy);
       }
       track.style.setProperty('--ways-shift-x', `${-reps * w}px`);
     });
-    const blocks = [rows];
     if (!phone.matches) {
       const h = rows.getBoundingClientRect().height;
-      const copies = h ? Math.ceil(win.clientHeight / h) : 0;
+      const copies = h ? Math.ceil(win.clientHeight / h) + 1 : 0;
       for (let i = 0; i < copies; i++) {
         const copy = rows.cloneNode(true);
         copy.setAttribute('aria-hidden', 'true');
         copy.querySelectorAll('[aria-label]').forEach((n) => n.removeAttribute('aria-label'));
         drift.append(copy);
-        blocks.push(copy);
       }
       drift.style.setProperty('--ways-shift-y', `${-h}px`);
-    }
-    // entrance order: rows top to bottom through every copy; the Pause button follows the last row on screen
-    const bottom = win.getBoundingClientRect().bottom;
+    } else drift.style.removeProperty('--ways-shift-y');
+    // Entrance order: the rows on screen top to bottom (rows above the stage, in its top fade, come first);
+    // the Pause button follows the last row on screen.
+    const w = win.getBoundingClientRect();
+    const fade = phone.matches ? 0 : px(section, '--ways-fade');
+    const pairs = [...drift.querySelectorAll('.ways__rows')].flatMap((block) => {
+      const pills = block.querySelectorAll('.ways__row');
+      return [...block.querySelectorAll('.ways__task')].map((task, i) => ({ task, pills: pills[i], top: task.getBoundingClientRect().top, h: task.getBoundingClientRect().height }));
+    }).sort((a, b) => a.top - b.top);
     let n = 0;
     rowsShown = 0;
-    blocks.forEach((block) => {
-      const tasks = block.querySelectorAll('.ways__task');
-      const pills = block.querySelectorAll('.ways__row');
-      tasks.forEach((task, i) => {
-        task.style.setProperty('--n', n);
-        pills[i].style.setProperty('--n', n);
-        const r = task.getBoundingClientRect();
-        if (r.height > 2 && r.top < bottom) rowsShown = n + 1;
-        n++;
-      });
+    pairs.forEach((pair) => {
+      const onStage = pair.h > 2 && pair.top >= w.top + fade - pair.h / 2;
+      const order = onStage ? n++ : 0;
+      pair.task.style.setProperty('--n', order);
+      pair.pills.style.setProperty('--n', order);
+      if (onStage && pair.top < w.bottom) rowsShown = order + 1;
     });
     section.style.setProperty('--ways-rows-shown', rowsShown);
   };
   build();
+  document.fonts?.ready.then(build); // the pills' width changes when Inter arrives: measure the loops again
 
   // 4. Highlight: one task and one of its pills, both fully on screen and clear of the center band.
   let lit = null;

@@ -40,6 +40,8 @@ src/
   scene.js                  loads Spline, exposes camera and object helpers
   scroll.js                 GSAP ScrollTrigger: maps scroll progress to camera poses
   intro.js                  intro screen: line reveal, scroll hint, skip
+  cover.js                  pauses the 3D scene while white sections (Full day, Ways out) cover the screen
+  data/ways-out.js          Ways out copy: tasks and suggestions (vite.config.js builds the lists into index.html)
   styles/
     tokens.css              design tokens (CSS custom properties). Only place raw values live
     base.css                reset, typography, layout primitives
