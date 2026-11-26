@@ -1,6 +1,6 @@
 // Screen 4 · Full day. day.css holds the layout; this file does three things:
-// 1. While the plain white section covers the whole screen, the 3D scene behind it stops rendering
-//    (scene.js pauseScene / resumeScene), and runs again as soon as any of it could show.
+// 1. While the plain white section covers the whole screen (alone or with Ways out after it), the 3D scene
+//    behind it stops rendering (cover.js, shared with Ways out), and runs again as soon as any of it could show.
 // 2. Entrance (JS + motion welcome), the same rules as How to play: once the section is in place at the top
 //    of the screen, the title's words rise, the sub settles and the columns follow left to right (day.css).
 //    Scrolling back up out of it resets it, so it plays again.
@@ -9,7 +9,7 @@
 // Reduced motion and no JS: everything final, no ticking (the scene is not loaded then anyway).
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenMs } from './tokens.js';
-import { pauseScene, resumeScene } from './scene.js';
+import { coverScreen } from './cover.js';
 
 const toMinutes = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 const toClock = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
@@ -19,20 +19,8 @@ export function initDay() {
   const section = document.getElementById('full-day');
   if (!section) return;
 
-  // 1. Pause the scene while the section fills the screen (checked once per frame on scroll).
-  let covered = null;
-  let frame = 0;
-  const check = () => {
-    frame = 0;
-    const r = section.getBoundingClientRect();
-    const isCovered = r.top <= 1 && r.bottom >= window.innerHeight - 1; // 1px tolerance for fractional positions
-    if (isCovered === covered) return;
-    covered = isCovered;
-    if (isCovered) pauseScene(); else resumeScene();
-  };
-  window.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(check); }, { passive: true });
-  window.addEventListener('resize', check);
-  check();
+  // 1. Pause the scene while the section fills the screen, alone or together with Ways out (cover.js).
+  coverScreen(section);
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
