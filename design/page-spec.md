@@ -122,7 +122,34 @@ Motion, the same rules as How to play: the content stays hidden while the sectio
 
 Phone (under 768px): the whole day fits one screen, with the same rule as desktop (the gap from the header to the title equals the gap from the list to the bottom of the screen, 32px here). One moment per row, rules horizontal, the rows share the height evenly. In each row the time (32px) sits on the left in a fixed column, with the label, event and line stacked beside it. Short phones (667px tall and less): 24px under the title block and tighter rows, so it still fits.
 
-## Screen 5 · High score
+## Screen 5 · Ways out
+
+Background: the same plain white as Full day, continuing straight from it (no seam, no clouds). While either white section fills the screen the 3D scene stays paused. No header link.
+
+- Title (H2, hidden, for screen readers only): Every task has a way out
+- Center: 30 / avoiding activities, ready when you are / and counting
+  (30 is the number of suggestions below, counted from the list.)
+- Pause button: Pause motion / Play motion
+- Tasks (left), each with three ways out (right):
+  - Quarterly report: Researching keyboards, One more video, Coffee number four
+  - Reply to client email: Video gaming, Renaming files, Checking the build again
+  - Prototype for testing: Online shopping, Reading the whole thread, Desk plant care
+  - Update the roadmap: Reorganizing desktop icons, Watching Netflix, Snack run
+  - Expense report: Scrolling the internet, Meeting about the meeting, Updating the status to busy
+  - Self-assessment: Inbox zero, sort of, Sharpening pencils, Wikipedia rabbit hole
+  - Fix the onboarding bug: Cleaning the keyboard, Planning the vacation, Changing the wallpaper
+  - Prepare sprint demo: Testing the new font, Watering the plant again, Reading the terms
+  - Clean up the backlog: Checking the weather, Tidying the cables, Rewatching a trailer
+  - Meeting notes: Comparing chairs, Water refill, One more coffee
+- Both lists live in `src/data/ways-out.js`; the page is built from it.
+
+Layout (tablet and up), following Content sections: no visible title, so the main element is the whole group, with the same 80px edge gaps. Tasks on the left in small uppercase Inter, muted, each with a thin dotted line toward the right. Their suggestions on the right, three per row, as uppercase pills in the Outlined button style (Figma UI Kit). Row by row the task and its pills sit level. A block in the section color sits over both columns in the middle: the number (Imbue), the line (Inter), "and counting" (small, muted) and the Pause motion button. Rows slide under its soft edges; the stage's top and bottom fade to white.
+
+Motion: appears in place once the section reaches the top (center block first, the number counting up to 30, then the rows top to bottom, 70 ms apart, then the Pause button). Scrolling back up resets it, so it plays again. Then it loops: tasks and their rows drift slowly up together; each row of pills drifts sideways, alternating direction and speed. Seamless, transform only, paused off screen. Every few seconds one task lights up: its dotted line draws and one of its pills fills with Main Pink, then fades back. Hovering a task or its pills pauses the drift and keeps the pair lit. The Pause motion button stops all of it (motion longer than 5 s must be pausable, WCAG 2.2.2). Reduced motion and no JS: still, 30 shown, the first pair lit.
+
+Phone (under 768px): fits one screen (32px edge gaps). The center block on top as one compact row (number, line and "and counting", an icon Pause button). Then compact rows: the task, and its three pills in one line below that drifts sideways. No vertical drift. Short phones (700px tall and less) show the first 8 rows; the other two stay in the lists for screen readers.
+
+## Screen 6 · High score
 
 Scene: camera level, haze, hills enter at the bottom edge. Number counts up on arrival.
 
@@ -132,7 +159,7 @@ Scene: camera level, haze, hills enter at the bottom edge. Number counts up on a
 - Chips: 4h scrolling · 2h YouTube · 40m shopping
 - Note: A leaderboard of one. Nobody else needs to see it.
 
-## Screen 6 · Stealth
+## Screen 7 · Stealth
 
 Scene: camera drifts over the first hill. App screenshot slides in from the right.
 
@@ -141,7 +168,7 @@ Scene: camera drifts over the first hill. App screenshot slides in from the righ
 - Body: Your manager sees a plan. You see a score.
 - Image: app screenshot, Today's Not-to-do's
 
-## Screen 7 · Final
+## Screen 8 · Final
 
 Scene: camera settles low, hills fill the lower half, text sits in the sky.
 
