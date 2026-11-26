@@ -52,7 +52,7 @@
 }
 .nav__link[href]:hover, .nav__link[aria-current] { color: var(--color-nav-link-current); }
 .nav__link[aria-current] { text-decoration: underline; text-underline-offset: var(--space-1); }
-.nav__cta { padding-inline: var(--space-5); font-size: var(--text-small); white-space: nowrap; }
+.nav__cta { min-height: var(--size-button-compact-height); padding-inline: var(--padding-button-compact-x); } /* the Primary button, shorter to fit the header pill */
 /* Log in sits next to Start avoiding. Phones: it lives in the Menu panel instead. */
 .nav__actions { display: flex; align-items: center; gap: var(--space-2); }
 .nav__login { display: none; }

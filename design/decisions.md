@@ -423,3 +423,12 @@ The spacing and appearance rules worked out on Full day are now written into CLA
 
 ## 2026-11-25 · How to play is the exception to the section edge rule
 Tried: How to play with equal edge gaps (header to title = steps to the bottom of the screen). Its card is a fixed-shape picture, so the spare height became empty space around it (158px on tablet, 146px on phones, instead of 48px), and on 1280x800 the steps fell short of the 80px bottom gap. Undone. How to play keeps its compact centered group; CLAUDE.md records it as the one exception (it still follows the appearance rules).
+
+## 2026-11-26 · Buttons follow the Figma UI Kit
+Source: Design Assets, UI Kit (node 60:1435). The buttons did not match it. Changes:
+- Primary (`.button`, hero and header "Start avoiding"): fill `#F9A8F0` → Main Pink `#FF96EA`; label Semibold 16 `#141414` → Inter Medium 14/20 Main Black `#111827`; 44px tall with 12/24 padding → 56px tall with 32px sides; card shadow, hover lift and press shrink → no shadow, hover and pressed darken the fill with black at 10% and 20%. Disabled state added (Greyish fill, Text Grey label).
+- Secondary and Outlined variants added as `.button--secondary` and `.button--outlined` (not used on the page yet).
+- Header "Start avoiding": all of the above, but kept 44px tall so the 64px header pill does not grow.
+- App card "Start avoiding" (the Figma Timer button): padding 8/16 → 36px tall with 12px sides; fill `#ECECF6` → Greyish `#E9E9F4`; pressed `#DCDCEE` plus shrink → Main Black at 20% over the fill.
+- Tokens: Figma palette added as `--figma-*`; button tokens `--color-button-*`, `--text-button`, `--size-button-height`, `--padding-button-x`, `--gap-button`, timer button tokens. Removed `--color-cta-text`, `--color-card-button(-pressed)`, `--shift-button-hover`, `--scale-button-press`. `--color-cta-bg` stays `#F9A8F0` for How to play's progress bars (not a button; left unchanged on request).
+Contrast: Main Black on Main Pink 9.1:1, on pressed pink 5.9:1. Not changed: the rest of the page's colors and type, which differ from the Figma palette (see CLAUDE.md).

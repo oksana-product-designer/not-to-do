@@ -58,24 +58,41 @@ a { color: inherit; }
 main { position: relative; z-index: var(--z-content); }
 
 .button {
+  /* Button component, as in the Figma UI Kit (Primary by default; --secondary and --outlined variants below).
+     Pill, 56px tall, 32px sides, Inter Medium 14/20 in Main Black, an optional 24px icon 8px before the label.
+     Hover and pressed: a black overlay on the fill (10%, 20%), drawn as an inset shadow so it fades. Disabled: Greyish fill, Text Grey label. */
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: var(--size-touch-target);
-  padding: var(--space-3) var(--space-6);
-  background: var(--color-cta-bg);
-  color: var(--color-cta-text);
+  gap: var(--gap-button);
+  min-height: var(--size-button-height);
+  padding: 0 var(--padding-button-x);
+  border: 1px solid transparent;
   border-radius: var(--radius-button);
-  font-weight: var(--weight-strong);
+  background-color: var(--color-button-primary-bg);
+  color: var(--color-button-text);
+  font-size: var(--text-button);
+  line-height: var(--line-height-button);
+  font-weight: var(--weight-button);
   text-decoration: none;
-  box-shadow: var(--shadow-card);
-  transition: transform var(--duration-micro) var(--ease-enter), box-shadow var(--duration-micro) var(--ease-enter);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: box-shadow var(--duration-micro) var(--ease-enter);
 }
-/* Feedback: a small lift on hover, a small press on click */
+.button svg { width: var(--size-button-icon); height: var(--size-button-icon); fill: none; stroke: currentColor; stroke-width: var(--stroke-button-icon); }
+.button--secondary { background-color: var(--color-button-secondary-bg); }
+.button--outlined { background-color: transparent; border-color: var(--color-button-outline); }
 @media (hover: hover) {
-  .button:hover { transform: translateY(var(--shift-button-hover)); box-shadow: var(--shadow-float); }
+  .button:hover { box-shadow: inset 0 0 0 var(--size-button-height) var(--color-button-hover-overlay); }
 }
-.button:active { transform: scale(var(--scale-button-press)); box-shadow: var(--shadow-card); }
+.button:active { box-shadow: inset 0 0 0 var(--size-button-height) var(--color-button-pressed-overlay); }
+.button:disabled, .button[aria-disabled="true"] {
+  background-color: var(--color-button-disabled-bg);
+  box-shadow: none;
+  border-color: var(--color-button-disabled-bg);
+  color: var(--color-button-disabled-text);
+  cursor: default;
+}
 
 /* 3D scene layer: fixed behind everything. The image shows first, the canvas fades in over it. */
 .scene { position: fixed; inset: 0; z-index: var(--z-scene); overflow: hidden; pointer-events: none; }

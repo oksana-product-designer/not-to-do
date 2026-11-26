@@ -95,7 +95,7 @@ Pinned scroll: the section stays on screen for 3 screens of scroll, one per leve
 Demo card: a picture of the app's task card (title, project pill "Waffle Cone Project", When / Instead / Estimation, divider, time tracked, a light grey "Start avoiding" button). Hidden from screen readers, with one hidden sentence describing it. States follow the scroll and rewind when scrolling up:
 - Pick your quest: the title types itself in ("Prototype for usability testing"), then the estimate ticks up to 3h.
 - Choose a distraction: the Instead value spins like a slot machine (Online shopping, Scrolling, Watching Netflix) and lands on "Video gaming".
-- Start avoiding: the button looks pressed, "tracked" counts up from 0h 00m to 1h 32m, and the card gets a soft glow.
+- Start avoiding: the button looks pressed (the Figma Timer button's pressed state: darkened, not shrunk), "tracked" counts up from 0h 00m to 1h 32m, and the card gets a soft glow.
 
 Phone (under 768px): pinned like desktop, arranged for a narrow screen: title on top, the live card full width, then three short progress bars in a row with only the active step's title and text below them. Reduced motion and no JS: three stacked blocks, each with its text and a small card in that step's final state.
 
