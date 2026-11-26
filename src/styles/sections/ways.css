@@ -153,17 +153,19 @@
    without JS) the rows simply stack; on very short screens the section scrolls a little instead of clipping. */
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   .ways.is-ways-ready .ways__stage { grid-template-rows: minmax(0, 1fr); }
-  .ways.is-ways-ready .ways__window { overflow: hidden; align-self: stretch; }
-  .ways.is-ways-ready .ways__drift { padding-top: var(--size-ways-fade); } /* the first row starts below the top fade */
+  .ways.is-ways-ready .ways__window { overflow: visible clip; align-self: stretch; } /* clip the drift at the top and bottom only: pill rows still run on to the screen edge */
+  /* the drifting rows (and their copies) are taken out of the layout, so the stage keeps the screen's height */
+  .ways.is-ways-ready .ways__drift { position: absolute; top: 0; left: 0; right: 0; padding-top: var(--size-ways-fade); } /* the first row starts below the top fade */
   .ways.is-ways-ready .ways__window::before, .ways.is-ways-ready .ways__window::after {
     content: '';
     position: absolute;
     left: 0;
-    right: 0;
+    right: calc(-1 * var(--ways-bleed));
     z-index: 1;
     height: var(--size-ways-fade);
     pointer-events: none;
   }
+  .ways.is-ways-ready .ways__center::before, .ways.is-ways-ready .ways__center::after { top: var(--size-ways-fade); bottom: var(--size-ways-fade); } /* the band's soft sides stop where the top and bottom fades take over (overlapping gradients drew faint marks) */
   .ways.is-ways-ready .ways__window::before { top: 0; background: linear-gradient(to bottom, var(--color-section-plain), var(--color-section-plain-edge)); }
   .ways.is-ways-ready .ways__window::after { bottom: 0; background: linear-gradient(to top, var(--color-section-plain), var(--color-section-plain-edge)); }
 }
@@ -199,7 +201,7 @@
     grid-auto-rows: auto;
   }
   .ways__task { grid-column: 1; grid-row: var(--row-phone); }
-  .ways__row { grid-column: 1; grid-row: var(--row-phone); padding-left: 0; margin-top: var(--space-1); }
+  .ways__row { grid-column: 1; grid-row: var(--row-phone); margin: var(--space-1) calc(-1 * var(--ways-bleed)) 0; padding-left: var(--ways-bleed); } /* pills run on to both screen edges */
   .ways__pill { height: var(--size-ways-pill-height-phone); padding: 0 var(--padding-ways-pill-x-phone); }
 }
 /* Short phones (iPhone SE size and below): the first eight pairs; the last two stay in the lists for screen readers */

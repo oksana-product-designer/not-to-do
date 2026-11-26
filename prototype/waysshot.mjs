@@ -4,8 +4,9 @@ const [URL, mode = 'reduce', tag = 'static'] = process.argv.slice(2);
 const b = await chromium.launch();
 for (const [w, h] of [[1440, 900], [768, 1024], [390, 844], [375, 667]]) {
   const p = await b.newPage({ viewport: { width: w, height: h }, reducedMotion: mode === 'reduce' ? 'reduce' : 'no-preference' });
-  await p.goto(URL); await p.waitForTimeout(1200);
-  await p.evaluate(() => { const s = document.getElementById('ways-out'); window.scrollTo(0, s.getBoundingClientRect().top + scrollY); });
+  await p.goto(URL); await p.waitForTimeout(1500);
+  if (mode !== 'reduce') { await p.evaluate(() => document.querySelector('.skip-intro')?.click()); await p.waitForTimeout(4000); }
+  await p.evaluate(() => { const s = document.getElementById('ways-out'); window.scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: 'instant' }); });
   await p.waitForTimeout(mode === 'reduce' ? 600 : 3500);
   const m = await p.evaluate(() => {
     const nav = document.querySelector('.nav__inner, .nav'); const nb = nav.getBoundingClientRect().bottom;

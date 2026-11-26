@@ -1,0 +1,256 @@
+// Screen 5 · Ways out. ways.css holds the layout and the loops; this file:
+// 1. registers the section with cover.js, so the 3D scene stays paused while white fills the screen;
+// 2. entrance, the Content sections rules: once the section is in place at the top of the screen the center
+//    settles and the number counts up to the real total, then the rows follow top to bottom. Scrolling back up
+//    out of it resets it, so it plays again;
+// 3. builds the loop copies (aria-hidden) and measures how far one set is, so each loop is seamless;
+// 4. every few seconds lights one task and one of its pills; hovering a pair holds the drift and keeps it lit;
+// 5. the Pause motion button stops all of it (WCAG 2.2.2), and everything pauses while the section is off screen.
+// Reduced motion and no JS: none of this runs; the page shows the still state (total shown, first pair lit).
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { tokenMs } from './tokens.js';
+import { coverScreen } from './cover.js';
+
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+const px = (el, name) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
+
+export function initWays() {
+  const section = document.getElementById('ways-out');
+  if (!section) return;
+  coverScreen(section);
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const stage = section.querySelector('.ways__stage');
+  const win = section.querySelector('.ways__window');
+  const drift = section.querySelector('.ways__drift');
+  const rows = section.querySelector('.ways__rows');
+  const center = section.querySelector('.ways__center');
+  const number = section.querySelector('.ways__number');
+  const pause = section.querySelector('.ways__pause');
+  const pauseLabel = section.querySelector('.ways__pause-label');
+  if (!stage || !win || !drift || !rows || !number || !pause) return;
+
+  const total = Number(number.textContent.trim()) || 0;
+  const phone = window.matchMedia('(max-width: 767px)');
+  section.querySelectorAll('.is-lit').forEach((el) => el.classList.remove('is-lit')); // the still state's lit pair
+  number.textContent = '0';
+  pause.hidden = false;
+  section.classList.add('is-ways-ready');
+
+  // 3. Loop copies. Horizontal: each pill row repeats its set until one group is wider than the row, then
+  // doubles it, and drifts by exactly one group. Vertical (tablet and up): the rows block repeats until it
+  // covers the stage plus one block, and drifts up by exactly one block. Rebuilt when the size changes.
+  let rowsShown = 0;
+  const build = () => {
+    drift.querySelectorAll('.ways__rows[aria-hidden]').forEach((n) => n.remove());
+    rows.querySelectorAll('.ways__set[aria-hidden]').forEach((n) => n.remove());
+    rows.querySelectorAll('.ways__row').forEach((row) => {
+      const track = row.querySelector('.ways__track');
+      const set = track.querySelector('.ways__set');
+      const w = set.getBoundingClientRect().width;
+      if (!w) return;
+      const reps = Math.max(1, Math.ceil(row.clientWidth / w));
+      for (let i = 1; i < reps * 2; i++) {
+        const copy = set.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        track.append(copy);
+      }
+      track.style.setProperty('--ways-shift-x', `${-reps * w}px`);
+    });
+    const blocks = [rows];
+    if (!phone.matches) {
+      const h = rows.getBoundingClientRect().height;
+      const copies = h ? Math.ceil(win.clientHeight / h) : 0;
+      for (let i = 0; i < copies; i++) {
+        const copy = rows.cloneNode(true);
+        copy.setAttribute('aria-hidden', 'true');
+        copy.querySelectorAll('[aria-label]').forEach((n) => n.removeAttribute('aria-label'));
+        drift.append(copy);
+        blocks.push(copy);
+      }
+      drift.style.setProperty('--ways-shift-y', `${-h}px`);
+    }
+    // entrance order: rows top to bottom through every copy; the Pause button follows the last row on screen
+    const bottom = win.getBoundingClientRect().bottom;
+    let n = 0;
+    rowsShown = 0;
+    blocks.forEach((block) => {
+      const tasks = block.querySelectorAll('.ways__task');
+      const pills = block.querySelectorAll('.ways__row');
+      tasks.forEach((task, i) => {
+        task.style.setProperty('--n', n);
+        pills[i].style.setProperty('--n', n);
+        const r = task.getBoundingClientRect();
+        if (r.height > 2 && r.top < bottom) rowsShown = n + 1;
+        n++;
+      });
+    });
+    section.style.setProperty('--ways-rows-shown', rowsShown);
+  };
+  build();
+
+  // 4. Highlight: one task and one of its pills, both fully on screen and clear of the center band.
+  let lit = null;
+  let hovered = null;
+  let litTimer = 0;
+  let cycleTimer = 0;
+  let looping = false;
+  let paused = false;
+  let offscreen = false;
+  const unlight = () => {
+    if (!lit) return;
+    lit.task.classList.remove('is-lit');
+    lit.pill.classList.remove('is-lit');
+    lit = null;
+  };
+  const visibleBox = () => {
+    const w = win.getBoundingClientRect();
+    const fade = phone.matches ? 0 : px(section, '--ways-fade');
+    const left = phone.matches ? w.left : center.getBoundingClientRect().right + fade;
+    return { top: w.top + fade, bottom: w.bottom - fade, left, right: window.innerWidth };
+  };
+  const pairOf = (task) => {
+    const block = task.closest('.ways__rows');
+    const i = [...block.querySelectorAll('.ways__task')].indexOf(task);
+    return block.querySelectorAll('.ways__row')[i];
+  };
+  const pillIn = (row, box) => [...row.querySelectorAll('.ways__pill')].filter((p) => {
+    const r = p.getBoundingClientRect();
+    return r.left >= box.left && r.right <= box.right;
+  });
+  const light = (task, pill) => {
+    unlight();
+    task.classList.add('is-lit');
+    pill.classList.add('is-lit');
+    lit = { task, pill };
+  };
+  const canCycle = () => looping && !paused && !offscreen && !hovered;
+  const schedule = () => {
+    clearTimeout(cycleTimer);
+    if (canCycle()) cycleTimer = setTimeout(lightOne, tokenMs('--duration-ways-highlight-gap', 3200));
+  };
+  let lastTask = null;
+  function lightOne() {
+    if (!canCycle()) return;
+    const box = visibleBox();
+    const tasks = [...drift.querySelectorAll('.ways__task')].filter((t) => {
+      if (t === lastTask) return false;
+      const r = t.getBoundingClientRect();
+      return r.height > 2 && r.top >= box.top && r.bottom <= box.bottom;
+    });
+    for (let tries = 0; tries < tasks.length; tries++) {
+      const task = tasks[Math.floor(Math.random() * tasks.length)];
+      const pills = pillIn(pairOf(task), box);
+      if (!pills.length) continue;
+      light(task, pills[Math.floor(Math.random() * pills.length)]);
+      lastTask = task;
+      clearTimeout(litTimer);
+      litTimer = setTimeout(() => { unlight(); schedule(); }, tokenMs('--duration-ways-highlight-hold', 1800));
+      return;
+    }
+    schedule(); // nothing clear on screen right now: try again later
+  }
+
+  // Hover: the drift holds and the pair under the pointer stays lit until the pointer leaves it.
+  const hold = (task) => {
+    if (task === hovered) return;
+    clearTimeout(cycleTimer);
+    clearTimeout(litTimer);
+    hovered = task;
+    section.classList.add('is-ways-held');
+    const pills = pillIn(pairOf(task), visibleBox());
+    const pill = pills[0] || pairOf(task).querySelector('.ways__pill');
+    light(task, pill);
+  };
+  const release = () => {
+    if (!hovered) return;
+    hovered = null;
+    section.classList.remove('is-ways-held');
+    unlight();
+    schedule();
+  };
+  if (window.matchMedia('(hover: hover)').matches) {
+    drift.addEventListener('pointerover', (e) => {
+      if (!looping) return;
+      const task = e.target.closest('.ways__task');
+      const row = e.target.closest('.ways__row');
+      if (task) hold(task);
+      else if (row) {
+        const block = row.closest('.ways__rows');
+        const i = [...block.querySelectorAll('.ways__row')].indexOf(row);
+        hold(block.querySelectorAll('.ways__task')[i]);
+      } else release();
+    });
+    win.addEventListener('pointerleave', release);
+  }
+
+  // 5. Pause motion button, and everything paused while the section is off screen.
+  pause.addEventListener('click', () => {
+    paused = !paused;
+    section.classList.toggle('is-ways-paused', paused);
+    pauseLabel.textContent = paused ? 'Play motion' : 'Pause motion';
+    if (paused) { clearTimeout(cycleTimer); clearTimeout(litTimer); unlight(); } else schedule();
+  });
+  new IntersectionObserver(([entry]) => {
+    offscreen = !entry.isIntersecting;
+    section.classList.toggle('is-ways-offscreen', offscreen);
+    if (offscreen) { clearTimeout(cycleTimer); clearTimeout(litTimer); if (!hovered) unlight(); } else schedule();
+  }).observe(section);
+
+  // 2. Entrance, count and loop start. A new run cancels the previous one's timers and count.
+  let run = 0;
+  let loopTimer = 0;
+  const count = (id) => {
+    const ms = tokenMs('--duration-ways-count', 1400);
+    const start = performance.now();
+    const step = (now) => {
+      if (id !== run) return;
+      const t = Math.min(1, (now - start) / ms);
+      number.textContent = String(Math.round(total * easeOut(t)));
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    setTimeout(() => { if (id === run) number.textContent = String(total); }, ms + 50); // lands on the real total
+  };
+  const play = () => {
+    const id = ++run;
+    section.classList.add('is-ways-in');
+    count(id);
+    const arrive = tokenMs('--delay-section-main', 240) + rowsShown * tokenMs('--stagger-section-item', 70) + tokenMs('--duration-hero-item', 800);
+    clearTimeout(loopTimer);
+    loopTimer = setTimeout(() => {
+      if (id !== run) return;
+      looping = true;
+      section.classList.add('is-ways-looping');
+      schedule();
+    }, arrive);
+  };
+  const reset = () => {
+    run++;
+    looping = false;
+    clearTimeout(loopTimer);
+    clearTimeout(cycleTimer);
+    clearTimeout(litTimer);
+    hovered = null;
+    unlight();
+    section.classList.remove('is-ways-in', 'is-ways-looping', 'is-ways-held');
+    number.textContent = '0';
+  };
+
+  // Size changes: rebuild the copies so each loop still moves exactly one set.
+  let resizeTimer = 0;
+  const rebuild = () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { unlight(); build(); }, 200);
+  };
+  window.addEventListener('resize', rebuild);
+  phone.addEventListener('change', rebuild);
+
+  ScrollTrigger.create({
+    trigger: section,
+    start: 'clamp(top 2px)', // in place at the top; if the page ends before that (phones), at the end of the page
+    onEnter: play,
+    onLeaveBack: reset,
+    onRefresh: (self) => { if (self.progress > 0 && !section.classList.contains('is-ways-in')) play(); },
+  });
+}
