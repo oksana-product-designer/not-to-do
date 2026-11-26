@@ -42,8 +42,8 @@
 }
 .ways__stage > * { grid-area: 1 / 1; }
 
-/* Center: a white cloud bubble over the middle of both columns, holding the count. Fluffy lumps shaded from white
-   to pale blue at their edges, a soft blue shadow below, and it leans toward the cursor (ways.js sets
+/* Center: a round white cloud puff over the middle of both columns, holding the count. Solid in the middle, thinning
+   into soft wisps at its edge, a faint blue glow below, and it leans toward the cursor (ways.js sets
    --ways-follow-x / -y). Its width keeps at least --size-ways-side-min free on each side for the tasks and pills
    (the stage is the size container); its height follows the cloud's shape. */
 .ways__stage { container-type: inline-size; }
@@ -62,6 +62,7 @@
   justify-content: center;
   text-align: center;
   translate: var(--ways-follow-x, 0px) var(--ways-follow-y, 0px);
+  will-change: translate; /* its own layer: following the cursor moves it without redrawing the wisps */
 }
 .ways__bubble {
   position: absolute;
@@ -73,9 +74,9 @@
   filter: blur(var(--size-ways-bubble-soft)) drop-shadow(var(--shadow-ways-bubble));
   pointer-events: none;
 }
-.ways__puff-body { fill: var(--color-ways-bubble); }
-.ways__puff-light { stop-color: var(--color-ways-bubble); }
-.ways__puff-edge { stop-color: var(--color-ways-bubble-edge); }
+.ways__puff-core, .ways__puff-solid { stop-color: var(--color-ways-bubble); fill: var(--color-ways-bubble); }
+.ways__puff-mist { stop-color: var(--color-ways-bubble-mist); stop-opacity: var(--opacity-ways-bubble-mist); }
+.ways__puff-clear { stop-color: var(--color-ways-bubble-mist); stop-opacity: 0; }
 .ways__center > :not(.ways__bubble) { max-width: var(--size-ways-bubble-text); } /* the text stays inside the cloud's body */
 .ways__count { display: flex; flex-direction: column; align-items: center; }
 .ways__number {
@@ -151,7 +152,7 @@
   min-width: 0;
   overflow: hidden;
   margin-right: calc(-1 * var(--ways-bleed));
-  padding-left: calc(var(--ways-bubble) / 2); /* the first pill starts clear of the bubble */
+  padding-left: calc(var(--ways-bubble) / 2 + var(--space-5)); /* the first pill starts clear of the bubble's wisps */
   /* pills fade out toward the middle of the screen, where the row is cut off (the bubble only covers part of it) */
   mask-image: linear-gradient(to right, var(--color-mask-hide), var(--color-mask-show) calc(var(--ways-bubble) / 2));
 }
