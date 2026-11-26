@@ -493,3 +493,6 @@ Your feedback: not a cartoon cloud, a bubble close to a circle, like the referen
 
 ## 2026-11-26 · Ways out bubble: smoother edge
 Your request. The wisp filter is calmer: coarser noise (base frequency 0.026 → 0.014, 4 → 2 octaves), smaller distortion (46 → 34) and more blur (3 → 8). The edge is now a soft, gently uneven glow instead of ragged wisps; the middle stays solid white.
+
+## 2026-11-26 · Ways out bubble: softer still, 1.5x bigger
+Your request. Edge blur doubled (8 → 16) and the distortion lowered (34 → 28), so the edge is a wide soft blur. Size 1.5x: --size-ways-bubble 33rem → 49.5rem (792px). It still never leaves less than 176px per side (144px on tablets), so it is 792px at 1440 wide, 715px at 1131, 416px at 768. Taller than the stage at 1440x900: its top and bottom melt into the stage's soft top and bottom edges. Pills start 24px clear of it, so fewer of them show on the right.
