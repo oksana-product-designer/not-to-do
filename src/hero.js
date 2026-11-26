@@ -12,9 +12,13 @@
 import { tokenMs } from './tokens.js';
 
 let playFn = () => {};
+let unpeekFn = () => {};
 
-// Called by the idle dip in intro.js.
+// Called by the idle dip in intro.js: the headline rises into the peek...
 export function peekHero() { playFn(0); }
+// ...and when the peek is over and the headline is back below the screen, it resets, so the real entrance
+// still plays later (after the intro's last line and the hills), instead of showing early under the intro.
+export function unpeekHero() { unpeekFn(); }
 
 export function initHero() {
   const root = document.documentElement;
@@ -87,6 +91,8 @@ export function initHero() {
     hero.classList.remove('is-hero-in', 'is-hero-done');
     root.classList.add('is-hero-pending');
   };
+  // The peek is only 56px, so the visibility watch below never sees the headline come and go: reset here.
+  unpeekFn = () => { if (content.getBoundingClientRect().top >= window.innerHeight) reset(); };
 
   const check = () => {
     if (root.classList.contains('is-intro-lingering')) { handedOver = true; return; }
