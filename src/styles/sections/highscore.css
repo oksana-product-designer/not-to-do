@@ -1,0 +1,90 @@
+/* Screen 6 · High score. In the sky above the hills: the camera has come down out of the clouds (scroll.js), so the
+   section is see-through. One centered group, starting 80px under the header: the label, the big number, the sub,
+   then four stats in a row, each with a thin rule on top. Like How to play, the group keeps its natural height
+   (an exception to the edge rule), so the bottom of the screen stays free for the hills and the badge.
+   Motion (highscore.js): label, the number counting up, the sub, then the stats left to right, each counting up. */
+.hs {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100lvh; /* the screen with a phone's address bar hidden (see Full day) */
+  padding: var(--offset-section-top) var(--space-6) var(--gap-section-edge);
+  color: var(--color-text);
+  scroll-margin-top: 0; /* the header link lands with the section at the top; its padding leaves room for the header */
+}
+.hs__group {
+  width: min(100%, var(--content-max));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section-group);
+}
+.hs__head { text-align: center; }
+.hs__label {
+  font-size: var(--text-caption);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-ways-caps);
+  text-transform: uppercase;
+  color: var(--color-hs-muted);
+}
+.hs__number {
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-hs-number);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+.hs__sub { margin-top: var(--space-3); font-size: var(--text-body); }
+
+/* Four equal columns; each stat's rule belongs to the stat, so it appears with it */
+.hs__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+.hs__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-hs-rule);
+}
+.hs__stat-number {
+  font-family: var(--font-display);
+  font-size: var(--text-hs-stat);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+.hs__stat-caption { font-size: var(--text-small); color: var(--color-hs-muted); }
+
+/* Phone: the number 64px, the stats in a 2x2 grid */
+@media (max-width: 767px) {
+  .hs { padding-inline: var(--space-4); }
+  .hs__group { gap: var(--space-6); }
+  .hs__number { font-size: var(--text-hs-number-phone); }
+  .hs__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); row-gap: var(--space-5); }
+  .hs__stat-number { font-size: var(--text-hs-stat-phone); }
+}
+
+/* Entrance (highscore.js adds is-hs-ready, then is-hs-in when the section is in place, and takes it away when the
+   reader scrolls back up, so it plays again): the label, the number, the sub, then the stats left to right. */
+@media (prefers-reduced-motion: no-preference) {
+  .hs.is-hs-ready:not(.is-hs-in) :is(.hs__label, .hs__number, .hs__sub) { opacity: 0; translate: 0 var(--shift-hero-item); filter: blur(var(--blur-hero-item)); }
+  .hs.is-hs-ready:not(.is-hs-in) .hs__stat { opacity: 0; translate: 0 var(--shift-hero-item); }
+  .hs.is-hs-in :is(.hs__label, .hs__number, .hs__sub) {
+    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero), filter var(--duration-hero-item) var(--ease-hero);
+  }
+  .hs.is-hs-in .hs__number { transition-delay: var(--stagger-hero-step); }
+  .hs.is-hs-in .hs__sub { transition-delay: calc(var(--stagger-hero-step) * 2); }
+  .hs.is-hs-in .hs__stat {
+    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero);
+    transition-delay: calc(var(--delay-section-main) + var(--n, 0) * var(--stagger-section-item));
+  }
+  .hs__stat:nth-child(2) { --n: 1; }
+  .hs__stat:nth-child(3) { --n: 2; }
+  .hs__stat:nth-child(4) { --n: 3; }
+}

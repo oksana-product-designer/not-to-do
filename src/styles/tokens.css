@@ -286,6 +286,16 @@
   --duration-ways-highlight-hold: 1800ms;  /* and stays lit this long before fading back (read by ways.js) */
   --duration-ways-lit: 600ms;              /* the line drawing and the pill filling or fading back */
 
+  /* Screen 6 · High score */
+  --text-hs-number: 8rem;                  /* the high score, Imbue: 128px, the largest number on the page */
+  --text-hs-number-phone: 4rem;            /* 64px on phones */
+  --text-hs-stat: 2.5rem;                  /* each stat's number: 40px */
+  --text-hs-stat-phone: 2rem;              /* 32px on phones */
+  --color-hs-rule: rgb(17 24 39 / 0.25);   /* the thin rule on top of each stat, on the sky (decorative) */
+  --color-hs-muted: var(--color-htp-inactive); /* label and captions on the sky: dark slate (Text Grey fails AA on blue) */
+  --duration-hs-count: 1600ms;             /* the high score counts up over this long (read by highscore.js) */
+  --duration-hs-stat-count: 900ms;         /* each stat counts up over this long as it arrives (read by highscore.js) */
+
   /* Layers */
   --z-scene: 0;
   --z-content: 1;

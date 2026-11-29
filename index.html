@@ -36,7 +36,7 @@
         <a class="nav__wordmark" href="#hero">Not To Do</a>
         <ul class="nav__links" role="list">
           <li><a class="nav__link" href="#how-to-play">How to play</a></li>
-          <li><a class="nav__link" data-href="#high-score">High score</a></li>
+          <li><a class="nav__link" href="#high-score">High score</a></li>
           <li><a class="nav__link" data-href="#stealth">Stealth mode</a></li>
         </ul>
         <div class="nav__actions">
@@ -47,7 +47,7 @@
         <div class="nav__panel" id="nav-panel" hidden>
           <ul class="nav__panel-links" role="list">
             <li><a class="nav__link" href="#how-to-play">How to play</a></li>
-            <li><a class="nav__link" data-href="#high-score">High score</a></li>
+            <li><a class="nav__link" href="#high-score">High score</a></li>
             <li><a class="nav__link" data-href="#stealth">Stealth mode</a></li>
             <li><a class="nav__link" href="#login">Log in</a></li>
           </ul>
@@ -315,8 +315,21 @@
           </div>
         </div>
       </section>
-      <section class="placeholder" id="high-score" aria-labelledby="high-score-title">
-        <h2 class="visually-hidden" id="high-score-title">High score</h2>
+      <!-- Screen 6 · High score. In the sky, the hills back at the bottom (the camera comes down out of the clouds). -->
+      <section class="hs" id="high-score" aria-labelledby="high-score-title">
+        <div class="hs__group">
+          <div class="hs__head">
+            <p class="hs__label">High score · sample week</p>
+            <h2 class="hs__number" id="high-score-title"><span class="hs__digits" aria-hidden="true" data-minutes="2850">47h 30m</span><span class="visually-hidden">47 hours 30 minutes</span></h2>
+            <p class="hs__sub">15% more than last week. Personal best.</p>
+          </div>
+          <ul class="hs__stats" role="list">
+            <li class="hs__stat"><span class="hs__stat-number"><span class="hs__digits" aria-hidden="true" data-minutes="240">4h</span><span class="visually-hidden">4 hours</span></span> <span class="hs__stat-caption">scrolling the internet</span></li>
+            <li class="hs__stat"><span class="hs__stat-number"><span class="hs__digits" aria-hidden="true" data-minutes="120">2h</span><span class="visually-hidden">2 hours</span></span> <span class="hs__stat-caption">YouTube videos</span></li>
+            <li class="hs__stat"><span class="hs__stat-number"><span class="hs__digits" aria-hidden="true" data-minutes="40">40m</span><span class="visually-hidden">40 minutes</span></span> <span class="hs__stat-caption">online shopping</span></li>
+            <li class="hs__stat"><span class="hs__stat-number"><span class="hs__digits" aria-hidden="true">0</span><span class="visually-hidden">0</span></span> <span class="hs__stat-caption">tasks completed. Flawless.</span></li>
+          </ul>
+        </div>
       </section>
       <section class="placeholder" id="stealth" aria-labelledby="stealth-title">
         <h2 class="visually-hidden" id="stealth-title">Stealth mode</h2>
