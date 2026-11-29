@@ -332,8 +332,11 @@ export function initWays() {
   });
 
   // 7. Resting point (landing.js), like every section: a downward scroll stops when Ways out is in place.
+  // Where it rests: the start of its pin (below), which stays put; a pinned section always reports itself at the
+  // top of the screen, so its own position cannot be used.
+  let pin = null;
   addLanding({
-    at: () => Math.round(section.getBoundingClientRect().top + window.scrollY),
+    at: () => (pin ? Math.round(pin.start) : Math.round(section.getBoundingClientRect().top + window.scrollY)),
     range: () => section.offsetHeight,
   });
   // Leaving for High score: Ways out stays pinned while High score rises underneath it, and its content fades and
@@ -341,7 +344,7 @@ export function initWays() {
   // the static image. It has gone as High score reaches the top and appears in place. Reversible.
   const next = document.getElementById('high-score');
   if (next) {
-    ScrollTrigger.create({
+    pin = ScrollTrigger.create({
       trigger: section,
       start: 'top top',
       endTrigger: next,

@@ -8,7 +8,7 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   p.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
   await p.goto(URL); await p.waitForTimeout(1500);
   await p.evaluate(() => document.querySelector('.skip-intro')?.click()); await p.waitForTimeout(4500);
-  const stops = await p.evaluate(() => { const a = document.getElementById('act'); const top = (id) => Math.round(document.getElementById(id).getBoundingClientRect().top + scrollY); return { problem: Math.round(a.offsetTop + innerHeight * 2.2), htp: top('how-to-play'), fullDay: top('full-day') }; });
+  const stops = await p.evaluate(() => { const a = document.getElementById('act'); const top = (id) => Math.round(document.getElementById(id).getBoundingClientRect().top + scrollY); return { problem: Math.round(a.offsetTop + innerHeight * 2.2), htp: top('how-to-play'), fullDay: top('full-day'), waysOut: top('ways-out') }; });
   for (const [name, stop] of Object.entries(stops)) {
     for (const [key, from, presses] of [['PageDown', 300, 1], ['Space', 300, 1], ['ArrowDown', 150, 6]]) {
       await p.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), stop - from); await p.waitForTimeout(1500);

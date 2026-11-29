@@ -29,8 +29,11 @@ export function initDay() {
 
   // Landing (landing.js), like hero, Problem and How to play: a downward scroll stops when the section is in
   // place at the top of the screen, so it cannot be scrolled straight through into Ways out.
+  // Where it rests: the start of its pin (below), which stays put. Its own position cannot be used: once the
+  // pin takes hold, a pinned section always reports itself at the top of the screen, so a crossing went unseen.
+  let pin = null;
   addLanding({
-    at: () => Math.round(section.getBoundingClientRect().top + window.scrollY),
+    at: () => (pin ? Math.round(pin.start) : Math.round(section.getBoundingClientRect().top + window.scrollY)),
     range: () => section.offsetHeight,
   });
 
@@ -44,7 +47,7 @@ export function initDay() {
   if (next && inner) {
     // The pin lets go 1px before Ways out reaches the top: Ways out is the last screen, so the page can stop exactly
     // there, and Full day (white, on top while pinned) must not still cover it.
-    ScrollTrigger.create({
+    pin = ScrollTrigger.create({
       trigger: section,
       start: 'top top',
       endTrigger: next,

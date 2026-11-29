@@ -82,6 +82,8 @@ Every section after Problem (Full day and every new one) follows these rules. Fu
 
 Exception: How to play follows the appearance rules but not the edge rule. Its main element (the app card) is a fixed-shape picture that cannot fill the height, so its group stays compact and centered on the screen, 48px between parts, header room on top and `--space-9` at the bottom. Decided 2026-11-25.
 
+Exception: High score follows the appearance rules but not the bottom edge rule. Its group keeps its natural height, 80px under the header (32px on phones), so the bottom of the screen stays free for the hills and the "Built with Spline" badge. Decided 2026-11-29.
+
 Spacing
 - One centered group: title block (H2 + sub, centered), then the main element, then anything after it. The same gap between each part: `--gap-section-group` (48px).
 - The group fills the screen height. The gap from the bottom of the header to the title equals the gap from the bottom of the main element to the bottom of the screen: `--gap-section-edge` (80px; 32px on phones). Use `--offset-section-top` for the top padding and `--gap-section-edge` for the bottom. The main element takes the spare height (`flex: 1`); its contents stay centered inside it.

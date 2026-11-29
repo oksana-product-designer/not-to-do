@@ -13,13 +13,11 @@ import { setFallbackShift } from './scene.js';
 import { addLanding } from './landing.js';
 
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-// Minutes as the page writes them: 47h 30m, 4h, 40m (whole hours without minutes, under an hour without hours)
-const format = (minutes, full) => {
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  if (full) return `${h}h ${String(m).padStart(2, '0')}m`; // the big number keeps both parts while it counts
-  if (h && !m) return `${h}h`;
-  return h ? `${h}h ${m}m` : `${m}m`;
+// The big number counts in minutes and keeps both parts while it counts (0h 00m ... 47h 30m). Each stat counts in
+// its own unit: whole hours (0h ... 4h) or minutes (0m ... 40m).
+const format = (minutes, full, to) => {
+  if (full) return `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, '0')}m`;
+  return to % 60 === 0 ? `${Math.round(minutes / 60)}h` : `${minutes}m`;
 };
 
 export function initHighScore() {
@@ -38,7 +36,7 @@ export function initHighScore() {
   const stats = [...section.querySelectorAll('.hs__stat .hs__digits')];
   if (!big) return;
   const counters = [big, ...stats].map((el) => ({ el, to: Number(el.dataset.minutes || 0), final: el.textContent }));
-  const zero = (c, i) => { c.el.textContent = c.to ? format(0, i === 0) : c.final; };
+  const zero = (c, i) => { c.el.textContent = c.to ? format(0, i === 0, c.to) : c.final; };
   counters.forEach(zero);
   section.classList.add('is-hs-ready');
 
@@ -49,7 +47,7 @@ export function initHighScore() {
     const step = (now) => {
       if (id !== run) return;
       const t = Math.min(1, (now - start) / ms);
-      c.el.textContent = format(Math.round(c.to * easeOut(t)), full);
+      c.el.textContent = format(Math.round(c.to * easeOut(t)), full, c.to);
       if (t < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);

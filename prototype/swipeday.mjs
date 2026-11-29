@@ -10,7 +10,7 @@ await p.waitForFunction(() => document.getElementById('scene').classList.contain
 await p.waitForTimeout(4000); await p.mouse.move(700, 450);
 for (let i = 0; i < 64; i++) { await p.mouse.wheel(0, 70); await p.waitForTimeout(90); }
 await p.waitForTimeout(5000);
-const stops = await p.evaluate(() => { const a = document.getElementById('act'); const vh = innerHeight; return { hero: a.offsetTop, problem: a.offsetTop + vh * 2.2, htp: document.getElementById('how-to-play').getBoundingClientRect().top + scrollY, fullDay: Math.round(document.getElementById('full-day').getBoundingClientRect().top + scrollY), waysOut: Math.round(document.getElementById('ways-out').getBoundingClientRect().top + scrollY), pageEnd: document.documentElement.scrollHeight - innerHeight }; });
+const stops = await p.evaluate(() => { const a = document.getElementById('act'); const vh = innerHeight; return { hero: a.offsetTop, problem: a.offsetTop + vh * 2.2, htp: document.getElementById('how-to-play').getBoundingClientRect().top + scrollY, fullDay: Math.round(document.getElementById('full-day').getBoundingClientRect().top + scrollY), waysOut: Math.round(document.getElementById('ways-out').getBoundingClientRect().top + scrollY), highScore: Math.round(document.getElementById('high-score').getBoundingClientRect().top + scrollY), pageEnd: document.documentElement.scrollHeight - innerHeight }; });
 console.log('resting points', JSON.stringify(stops));
 const name = (y) => Object.entries(stops).find(([, v]) => Math.abs(v - y) <= 3)?.[0] || '';
 for (let n = 1; n <= 14; n++) {
