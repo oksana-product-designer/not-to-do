@@ -69,7 +69,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: var(--color-ways-bubble);
+  background: radial-gradient(closest-side, var(--stops-ways-bubble)); /* solid white in the middle, see-through toward the edge */
   filter: blur(calc(var(--ways-bubble) * var(--ratio-ways-bubble-blur)));
 }
 /* the blue spot, kept inside the circle (soft at the circle's edge), moved with a transform only */

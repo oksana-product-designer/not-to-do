@@ -9,6 +9,6 @@ await p.evaluate(() => document.querySelector('.skip-intro')?.click()); await p.
 await p.evaluate(() => scrollTo({ top: document.getElementById('ways-out').getBoundingClientRect().top + scrollY, behavior: 'instant' }));
 await p.waitForTimeout(4500);
 await p.evaluate(() => document.querySelector('.ways__pause').click()); await p.waitForTimeout(300);
-const r = await p.evaluate(() => { const r = document.querySelector('.ways__center').getBoundingClientRect(); return { x: r.left - 80, y: r.top - 60, width: r.width + 160, height: r.height + 120 }; });
+const r = await p.evaluate(() => { const r = document.querySelector('.ways__bubble').getBoundingClientRect(); return { x: Math.max(0, r.left - 60), y: Math.max(0, r.top), width: Math.min(innerWidth, r.width + 120), height: Math.min(innerHeight - Math.max(0, r.top), r.height) }; });
 await p.screenshot({ path: process.argv[3], clip: r });
 await b.close();

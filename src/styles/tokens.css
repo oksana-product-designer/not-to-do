@@ -271,6 +271,7 @@
   --color-ways-muted: var(--color-htp-inactive); /* tasks and "and counting" on the sky: dark slate (Text Grey fails AA on blue) */
   --color-ways-pill-border: rgb(17 24 39 / 0.35); /* pill outline on the sky */
   --color-ways-bubble: #ffffff;            /* the bubble: white */
+  --stops-ways-bubble: rgb(255 255 255 / 1) 0%, rgb(255 255 255 / 1) 45%, rgb(255 255 255 / 0.75) 65%, rgb(255 255 255 / 0.35) 85%, rgb(255 255 255 / 0) 100%; /* solid where the text is, see-through toward the edge */
   --length-ways-sky-above: 100vh;          /* without the 3D scene: Ways out's sky reaches this far up behind the fading Full day */
   --color-ways-dots-lit: var(--figma-main-black); /* the line that draws when a task lights up */
   --color-ways-lit: var(--figma-main-pink); /* the pill that lights up with its task */
