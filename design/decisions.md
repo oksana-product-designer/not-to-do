@@ -515,3 +515,6 @@ Your report from an iPhone: under Problem, a band of green hills at the bottom o
 
 ## 2026-11-29 · Ways out bubble: see-through toward its edge
 Your request. The bubble's white is no longer one solid fill: a radial fade (--stops-ways-bubble) keeps it fully white to 45% of its radius (where the text sits), then 75% at 65%, 35% at 85% and clear at the edge, still blurred as in Figma. The sky and clouds show through its outer part; the count's text stays on solid white.
+
+## 2026-11-29 · Fix: no pills on the phone layout after the window got narrow
+Your report: on a narrow window only the tasks showed. Opened wide, each pill row kept the sideways offset measured for the wide layout (about -1110px) after switching to the phone layout, so the pills sat off the left edge. Now the phone layout clears it (`ways.js` on rebuild) and its styles never offset the rows (`ways.css`). Checked: wide → 445px wide: 0 pills on screen before, 61 after; back to wide: the sliding rows return; a fresh phone load unchanged.

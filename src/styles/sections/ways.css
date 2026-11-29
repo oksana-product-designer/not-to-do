@@ -255,6 +255,7 @@
 /* Phone with motion: the list drifts up endlessly inside the stage (ways.js makes the copies) */
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   .ways.is-ways-ready .ways__stage { grid-template-rows: minmax(0, 1fr); }
+  .ways.is-ways-ready .ways__track { transform: none; } /* no sideways offset on phones, even after a wider layout */
   .ways.is-ways-ready .ways__window {
     align-self: stretch;
     overflow: clip;

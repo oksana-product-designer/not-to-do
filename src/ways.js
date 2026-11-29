@@ -60,6 +60,8 @@ export function initWays() {
   const build = () => {
     drift.querySelectorAll('.ways__rows[aria-hidden]').forEach((n) => n.remove());
     rows.querySelectorAll('.ways__set[aria-hidden]').forEach((n) => n.remove());
+    // phones show one pill per row and never slide it sideways: clear the offset a wider layout may have left
+    if (phone.matches) rows.querySelectorAll('.ways__track').forEach((t) => t.style.removeProperty('--ways-shift-x'));
     if (!phone.matches) rows.querySelectorAll('.ways__row').forEach((row) => {
       const track = row.querySelector('.ways__track');
       const set = track.querySelector('.ways__set');
