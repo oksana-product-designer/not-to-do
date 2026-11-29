@@ -149,17 +149,31 @@ Layout (tablet and up), following Content sections: no visible title, so the mai
 
 Motion: appears in place once the section reaches the top (center block first, the number counting up to 30, then the rows top to bottom, 70 ms apart, then the Pause button). Scrolling back up resets it, so it plays again. Then it loops: tasks and their rows drift slowly up together; each row of pills drifts sideways, alternating direction and speed. Seamless, transform only, paused off screen. Every few seconds one task lights up: its dotted line draws and one of its pills fills with Main Pink, then fades back. Hovering a task or its pills pauses the drift and keeps the pair lit. The Pause motion button stops all of it (motion longer than 5 s must be pausable, WCAG 2.2.2). Reduced motion and no JS: still, 30 shown, the first pair lit.
 
+Resting point: a downward scroll stops on it. Leaving for High score: it holds still while its content fades and drifts up (see Screen 6).
+
 Phone (under 768px), like the reference: fits one screen (32px edge gaps). One list: each row is a task, its dotted line and one of its ways out on the right; each repeat of the list shows the next of the task's three pills, so all of them come by. The list drifts up endlessly (no sideways drift). The count (number, line, "and counting", an icon Pause button) sits over the middle on a smaller, whiter bubble; the rows behind it are dimmed. A long task next to a long pill shortens with an ellipsis (the full name stays in the list for screen readers). Reduced motion and no JS: the list still, centered, the first pair lit.
 
 ## Screen 6 · High score
 
-Scene: camera level, haze, hills enter at the bottom edge. Number counts up on arrival.
+Scene: the camera comes down out of the cloud layer to eye level, with haze, and the hills enter at the bottom edge. Scroll-tied and reversible, from where Ways out leaves it. The text sits in the sky above the hills, clear of the hills and the "Built with Spline" badge. Without the 3D scene (phones, reduced motion, no JS): the static image at the hills position, as at the hero.
 
-- Label: High score
-- Number: 47h 30m
-- Sub: One sample week of procrastination. Your personal best is waiting.
-- Chips: 4h scrolling · 2h YouTube · 40m shopping
-- Note: A leaderboard of one. Nobody else needs to see it.
+- Label (small caps): High score · sample week
+- Number (H2, Imbue): 47h 30m (read as "47 hours 30 minutes")
+- Sub: 15% more than last week. Personal best.
+- Four stats (number / caption):
+  - 4h / scrolling the internet
+  - 2h / YouTube videos
+  - 40m / online shopping
+  - 0 / tasks completed. Flawless.
+- The values come from the app screenshot and are labelled as a sample, so they are not a claim about real users.
+
+Hand-over from Ways out: Ways out holds still while its content fades and drifts up with the scroll (the same exit as Full day), as the camera comes down; High score appears in place as Ways out finishes leaving. On phones Ways out's pale sky fades too, uncovering the static image.
+
+Layout (tablet and up): one centered group in the sky: the label, the number (128px, the largest number on the page), the sub, then 48px below the four stats in one row of equal columns. Each stat: a thin rule on top, the number (Imbue, 40px), the caption (Inter, muted). Light only, no cards. Like How to play, the group keeps its natural height (an exception to the edge rule) so the bottom of the screen stays free for the hills and the badge; 80px from the header to the label.
+
+Motion: appears in place once the section reaches the top: the label settles, the number counts up from 0h 00m to 47h 30m, the sub settles, then the four stats rise in left to right (70 ms apart), each number counting up from 0 as its stat arrives; the last stays at 0. Counts always land on the real value. Scrolling back up resets it, so it plays again. Reduced motion and no JS: everything final, no counting. Resting point: a downward scroll stops on it.
+
+Phone (under 768px): fits one screen (390x844 and 375x667), 32px from the header. Number 64px. The stats in a 2x2 grid, rules on top.
 
 ## Screen 7 · Stealth
 
