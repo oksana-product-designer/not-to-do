@@ -289,6 +289,7 @@
   /* Screen 6 · High score */
   --text-hs-number: 8rem;                  /* the high score, Imbue: 128px, the largest number on the page */
   --text-hs-number-phone: 4rem;            /* 64px on phones */
+  --text-hs-number-short: 3.5rem;          /* 56px on short phones (700px tall or less) */
   --text-hs-stat: 2.5rem;                  /* each stat's number: 40px */
   --text-hs-stat-phone: 2rem;              /* 32px on phones */
   --color-hs-rule: rgb(17 24 39 / 0.25);   /* the thin rule on top of each stat, on the sky (decorative) */
@@ -299,7 +300,7 @@
   /* Layers */
   --z-scene: 0;
   --z-content: 1;
-  --z-day-pinned: 2;                       /* Full day pinned over Ways out while its content leaves (day.js) */
+  --z-day-pinned: 2;                       /* a section pinned over the next one while its content leaves (Full day over Ways out, Ways out over High score) */
   --z-cloud-cover: 2;                      /* the wipe's clouds, above hero and Problem, inside the page layer (the header stays above) */
   --z-nav: 10;
   --z-skip: 20;

@@ -1,0 +1,89 @@
+// Screen 6 · High score. highscore.css holds the layout and the entrance; this file:
+// 1. without the scroll-linked scene (reduced motion), puts the static image at the hills while High score is in view;
+// 2. entrance, the Content sections rules: once the section is in place at the top of the screen the label settles,
+//    the number counts up from 0h 00m to 47h 30m, the sub settles, then the four stats rise in left to right, each
+//    number counting up from 0 as it arrives (the last stays at 0). Counts always land on the real value. Scrolling
+//    back up out of the section resets it, so it plays again;
+// 3. a resting point, like every section.
+// Screen readers read the visually hidden values ("47 hours 30 minutes"); the counting digits are aria-hidden.
+// Reduced motion and no JS: everything final, no counting.
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { tokenMs } from './tokens.js';
+import { setFallbackShift } from './scene.js';
+import { addLanding } from './landing.js';
+
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+// Minutes as the page writes them: 47h 30m, 4h, 40m (whole hours without minutes, under an hour without hours)
+const format = (minutes, full) => {
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  if (full) return `${h}h ${String(m).padStart(2, '0')}m`; // the big number keeps both parts while it counts
+  if (h && !m) return `${h}h`;
+  return h ? `${h}h ${m}m` : `${m}m`;
+};
+
+export function initHighScore() {
+  const section = document.getElementById('high-score');
+  if (!section) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Reduced motion: scroll.js does not move the static image, which stays on its sky. Show the hills behind
+  // High score instead (the sections above it cover the image, so nothing else changes).
+  if (reduced) {
+    new IntersectionObserver(([entry]) => setFallbackShift(entry.isIntersecting ? 1 : 0)).observe(section);
+    return;
+  }
+
+  const big = section.querySelector('.hs__number .hs__digits');
+  const stats = [...section.querySelectorAll('.hs__stat .hs__digits')];
+  if (!big) return;
+  const counters = [big, ...stats].map((el) => ({ el, to: Number(el.dataset.minutes || 0), final: el.textContent }));
+  const zero = (c, i) => { c.el.textContent = c.to ? format(0, i === 0) : c.final; };
+  counters.forEach(zero);
+  section.classList.add('is-hs-ready');
+
+  let run = 0; // a new run cancels the counts of the previous one
+  const count = (c, full, ms, id) => {
+    if (!c.to) return; // 0 stays 0
+    const start = performance.now();
+    const step = (now) => {
+      if (id !== run) return;
+      const t = Math.min(1, (now - start) / ms);
+      c.el.textContent = format(Math.round(c.to * easeOut(t)), full);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    setTimeout(() => { if (id === run) c.el.textContent = c.final; }, ms + 50); // lands on the real value
+  };
+
+  const play = () => {
+    const id = ++run;
+    section.classList.add('is-hs-in');
+    const stepMs = tokenMs('--stagger-hero-step', 120);
+    setTimeout(() => { if (id === run) count(counters[0], true, tokenMs('--duration-hs-count', 1600), id); }, stepMs);
+    const main = tokenMs('--delay-section-main', 240);
+    const stagger = tokenMs('--stagger-section-item', 70);
+    counters.slice(1).forEach((c, i) => {
+      setTimeout(() => { if (id === run) count(c, false, tokenMs('--duration-hs-stat-count', 900), id); }, main + i * stagger);
+    });
+  };
+  const reset = () => {
+    run++;
+    section.classList.remove('is-hs-in');
+    counters.forEach(zero);
+  };
+
+  ScrollTrigger.create({
+    trigger: section,
+    start: 'clamp(top 2px)', // in place at the top; if the page ends before that (phones), at the end of the page
+    onEnter: play,
+    onLeaveBack: reset,
+    onRefresh: (self) => { if (self.progress > 0 && !section.classList.contains('is-hs-in')) play(); },
+  });
+
+  // 3. Resting point (landing.js)
+  addLanding({
+    at: () => Math.round(section.getBoundingClientRect().top + window.scrollY),
+    range: () => section.offsetHeight,
+  });
+}

@@ -21,6 +21,7 @@ import { initProblem } from './problem.js';
 import { initHtp } from './htp.js';
 import { initDay } from './day.js';
 import { initWays } from './ways.js';
+import { initHighScore } from './highscore.js';
 
 initHero();
 initNav();
@@ -31,6 +32,7 @@ initProblem();
 initHtp();
 initDay();
 initWays();
+initHighScore();
 
 // The 3D scene starts loading only after the first paint, so text never waits for it.
 const sceneReady = new Promise((resolve) => {
