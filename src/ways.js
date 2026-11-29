@@ -6,10 +6,13 @@
 // 3. builds the loop copies (aria-hidden) and measures how far one set is, so each loop is seamless;
 // 4. every few seconds lights one task and one of its pills; hovering a pair holds the drift and keeps it lit;
 // 5. the Pause motion button stops all of it (WCAG 2.2.2), and everything pauses while the section is off screen;
-// 6. the blue spot in the bubble looks toward the cursor (mouse and trackpad, tablet size and up).
+// 6. the blue spot in the bubble looks toward the cursor (mouse and trackpad, tablet size and up);
+// 7. a resting point, and the way out to High score: the section holds still while its content fades and drifts
+//    up with the scroll (the camera comes down out of the clouds behind it, scroll.js), so High score appears in place.
 // Reduced motion and no JS: none of this runs; the page shows the still state (total shown, first pair lit).
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { tokenMs } from './tokens.js';
+import { tokenMs, tokenNumber } from './tokens.js';
+import { addLanding } from './landing.js';
 
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const px = (el, name) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
@@ -223,11 +226,17 @@ export function initWays() {
     pauseLabel.textContent = paused ? 'Play motion' : 'Pause motion';
     if (paused) { clearTimeout(cycleTimer); clearTimeout(litTimer); unlight(); aim(0, 0); } else schedule();
   });
-  new IntersectionObserver(([entry]) => {
-    offscreen = !entry.isIntersecting;
+  // Off screen, or faded away on the way to High score (7): everything pauses.
+  let outOfView = false;
+  let gone = false;
+  const updateOffscreen = () => {
+    const next = outOfView || gone;
+    if (next === offscreen) return;
+    offscreen = next;
     section.classList.toggle('is-ways-offscreen', offscreen);
     if (offscreen) { clearTimeout(cycleTimer); clearTimeout(litTimer); if (!hovered) unlight(); } else schedule();
-  }).observe(section);
+  };
+  new IntersectionObserver(([entry]) => { outOfView = !entry.isIntersecting; updateOffscreen(); }).observe(section);
 
   // 6. The blue spot inside the bubble looks toward the cursor: it moves from where it rests (Figma's position)
   // toward the pointer, at most --ratio-ways-spot-travel of the bubble's diameter from its center, eased (it catches
@@ -321,4 +330,39 @@ export function initWays() {
     onLeaveBack: reset,
     onRefresh: (self) => { if (self.progress > 0 && !section.classList.contains('is-ways-in')) play(); },
   });
+
+  // 7. Resting point (landing.js), like every section: a downward scroll stops when Ways out is in place.
+  addLanding({
+    at: () => Math.round(section.getBoundingClientRect().top + window.scrollY),
+    range: () => section.offsetHeight,
+  });
+  // Leaving for High score: Ways out stays pinned while High score rises underneath it, and its content fades and
+  // drifts up with the scroll (the same exit as Full day); on phones its pale sky fades too (ways.css), uncovering
+  // the static image. It has gone as High score reaches the top and appears in place. Reversible.
+  const next = document.getElementById('high-score');
+  if (next) {
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top top',
+      endTrigger: next,
+      end: 'top 1px', // lets go just before High score is at the top: on the last screen it must not cover it
+      pin: true,
+      pinSpacing: false,
+      onToggle: (self) => section.classList.toggle('is-ways-pinned', self.isActive),
+    });
+    ScrollTrigger.create({
+      trigger: next,
+      start: 'top bottom',
+      end: 'top top',
+      scrub: true,
+      onUpdate: (self) => {
+        const t = self.progress * self.progress; // power2.in: it accelerates away
+        stage.style.opacity = t ? (1 - t).toFixed(3) : '';
+        stage.style.translate = t ? `0 ${(-t * tokenNumber('--shift-problem-exit', 40)).toFixed(1)}px` : '';
+        stage.style.visibility = self.progress >= 1 ? 'hidden' : ''; // gone: out of reach of Tab and the pointer
+        section.style.setProperty('--ways-fade', t ? t.toFixed(3) : '0');
+        if (gone !== self.progress >= 1) { gone = self.progress >= 1; updateOffscreen(); }
+      },
+    });
+  }
 }

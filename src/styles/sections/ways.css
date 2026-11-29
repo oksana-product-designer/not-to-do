@@ -16,7 +16,8 @@
   flex-direction: column;
   padding: var(--offset-section-top) var(--space-6) var(--gap-section-edge); /* header to stage = stage to the bottom edge */
   padding-bottom: calc(var(--gap-section-edge) + 100lvh - 100svh); /* the content keeps to the always-visible part of a phone screen */
-  background: linear-gradient(to bottom, var(--color-sky-pale-top), var(--color-sky-pale-mid) 60%, var(--color-sky-pale-bottom));
+  /* (without the 3D scene) the pale sky; it thins out as Ways out fades away into High score (--ways-fade, ways.js) */
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-sky-pale-top) calc((1 - var(--ways-fade, 0)) * 100%), var(--color-section-plain-edge)), color-mix(in srgb, var(--color-sky-pale-mid) calc((1 - var(--ways-fade, 0)) * 100%), var(--color-section-plain-edge)) 60%, color-mix(in srgb, var(--color-sky-pale-bottom) calc((1 - var(--ways-fade, 0)) * 100%), var(--color-section-plain-edge)));
   color: var(--color-text);
 }
 /* With the 3D scene: no background of its own, the clouded sky shows through */
@@ -34,6 +35,8 @@
   pointer-events: none;
 }
 .scene.is-loaded ~ main .ways.is-ways-rising::before { content: none; }
+/* While pinned on its way to High score, it stays above High score rising underneath it */
+.ways.is-ways-pinned { z-index: var(--z-day-pinned); }
 
 /* Stage: the center band and the rows share one cell; the band sits on top. */
 .ways__stage {

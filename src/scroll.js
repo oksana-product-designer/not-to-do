@@ -101,6 +101,9 @@ const SEGMENTS = [
   // Full day to Ways out: while Full day (pinned) fades away, the camera rises out of the clouds to the top of the
   // cloud layer, so Ways out sits on a clouded sky. From when Ways out starts to rise until it is at the top.
   { trigger: '#ways-out', start: 'top bottom', end: 'top top', from: POSES.inClouds, to: POSES.ways, path: sink, smoothing: WIPE_SMOOTHING },
+  // Ways out to High score: while Ways out (pinned) fades away, the camera comes down out of the cloud layer to eye
+  // level, so the hills enter at the bottom edge. From when High score starts to rise until it is at the top.
+  { trigger: '#high-score', start: 'top bottom', end: 'top top', from: POSES.ways, to: POSES.highScore, path: sink, smoothing: WIPE_SMOOTHING },
 ];
 const progress = SEGMENTS.map(() => 0);
 let nudge = 0; // small extra progress used by the idle "dip" in intro.js

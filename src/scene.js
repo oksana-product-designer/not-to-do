@@ -21,6 +21,7 @@ export const POSES = {
   htp: { rotX: 0.02, y: 7200, z: -600 },      // How to play: sunk into the top of the cloud layer, clouds drifting behind the card
   inClouds: { rotX: 0, y: 5200, z: -5400 },   // How to play to Full day: buried in the clouds, the whole screen is cloud (same as the opening)
   ways: { rotX: 0.02, y: 7200, z: -600 },     // Ways out: back up at the top of the cloud layer, a clouded sky behind the lists (as How to play)
+  highScore: { rotX: 0.06, y: 1600, z: 3733 }, // High score: down out of the clouds to eye level, the hills entering at the bottom edge
 };
 
 let app = null;
