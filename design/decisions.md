@@ -518,3 +518,9 @@ Your request. The bubble's white is no longer one solid fill: a radial fade (--s
 
 ## 2026-11-29 · Fix: no pills on the phone layout after the window got narrow
 Your report: on a narrow window only the tasks showed. Opened wide, each pill row kept the sideways offset measured for the wide layout (about -1110px) after switching to the phone layout, so the pills sat off the left edge. Now the phone layout clears it (`ways.js` on rebuild) and its styles never offset the rows (`ways.css`). Checked: wide → 445px wide: 0 pills on screen before, 61 after; back to wide: the sliding rows return; a fresh phone load unchanged.
+
+## 2026-11-29 · Ways out bubble: halfway transparency, and on phones too
+Your feedback: the see-through edge went too far and hurt readability; on small screens the bubble was barely there (on phones it was not shown at all). Now:
+- Tablet and up (--stops-ways-bubble): solid white to 55% of its radius, then 90% at 70%, 68% at 85% and 40% at the edge (it was clear at the edge; before that, solid all the way). Still blurred as in Figma.
+- Phones: the bubble shows behind the count, 352px across (--size-ways-bubble-phone 22rem) with a whiter fade (--stops-ways-bubble-phone: solid to 62%, 94% at 78%, 78% at 92%, 60% at the edge), so the count reads over the list behind it. The blue spot stays at rest there (no cursor).
+- Checked at 1440x900, 768x1024, 390x844 and 375x667.

@@ -218,7 +218,9 @@
 @media (max-width: 767px) {
   .ways { padding-inline: var(--space-4); --ways-bleed: var(--space-4); }
   .ways__stage { container-type: normal; min-height: 0; }
-  .ways__bubble { display: none; }
+  /* the bubble comes along on phones too, smaller and whiter, so the count reads over the list behind it */
+  .ways__center { --ways-bubble: var(--size-ways-bubble-phone); }
+  .ways__bubble-glow { background: radial-gradient(closest-side, var(--stops-ways-bubble-phone)); }
   .ways__center { width: auto; justify-self: stretch; align-self: center; }
   .ways__center > :not(.ways__bubble) { max-width: none; }
   .ways__number { font-size: var(--text-ways-count-phone); }
