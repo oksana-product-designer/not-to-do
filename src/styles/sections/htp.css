@@ -57,7 +57,7 @@
 /* Appears in place: the section overlaps the last screen of the stage before it (the hero and Problem act),
    so its own stage is pinned at the top the moment Problem's stage starts to leave. Its content is still
    hidden then (entrance "before" state), and plays in place from there; nothing slides up from the bottom. */
-.htp.is-pinned { margin-top: -100vh; margin-top: -100svh; }
+.htp.is-pinned { margin-top: -100vh; margin-top: -100lvh; } /* one stage height: the act's stage is 100lvh tall (wipe.css) */
 .htp.is-pinned .htp__stage {
   position: sticky;
   top: 0;

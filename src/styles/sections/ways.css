@@ -11,10 +11,11 @@
   --ways-bleed: var(--space-6); /* pill rows run on to the screen edge, past the page margin */
   position: relative;
   min-height: 100vh;
-  min-height: 100svh;
+  min-height: 100lvh; /* the screen with the phone's address bar hidden: no strip below it when the bar slides away */
   display: flex;
   flex-direction: column;
   padding: var(--offset-section-top) var(--space-6) var(--gap-section-edge); /* header to stage = stage to the bottom edge */
+  padding-bottom: calc(var(--gap-section-edge) + 100lvh - 100svh); /* the content keeps to the always-visible part of a phone screen */
   background: linear-gradient(to bottom, var(--color-sky-pale-top), var(--color-sky-pale-mid) 60%, var(--color-sky-pale-bottom));
   color: var(--color-text);
 }
@@ -54,14 +55,15 @@
   justify-self: center;
   align-self: center;
   width: var(--ways-bubble);
-  aspect-ratio: var(--ratio-ways-bubble);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
 }
-.ways__bubble { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* the bubble is drawn around the text, centered on it, without taking up height: a bubble taller than the stage
+   must not push the section past the bottom of the screen (its top and bottom melt into the stage's soft edges) */
+.ways__bubble { position: absolute; left: 50%; top: 50%; width: var(--ways-bubble); aspect-ratio: var(--ratio-ways-bubble); translate: -50% -50%; z-index: -1; pointer-events: none; }
 /* the white circle; its edge blurred in the same proportion as in Figma (blur 26 on a 471px circle) */
 .ways__bubble-glow {
   position: absolute;
@@ -217,7 +219,7 @@
   .ways { padding-inline: var(--space-4); --ways-bleed: var(--space-4); }
   .ways__stage { container-type: normal; min-height: 0; }
   .ways__bubble { display: none; }
-  .ways__center { width: auto; aspect-ratio: auto; justify-self: stretch; align-self: center; }
+  .ways__center { width: auto; justify-self: stretch; align-self: center; }
   .ways__center > :not(.ways__bubble) { max-width: none; }
   .ways__number { font-size: var(--text-ways-count-phone); }
   .ways__line { margin-top: var(--space-2); }
