@@ -17,8 +17,8 @@
   padding: var(--offset-section-top) var(--space-6) var(--gap-section-edge); /* header to stage = stage to the bottom edge */
   padding-bottom: calc(var(--gap-section-edge) + 100lvh - 100svh); /* the content keeps to the always-visible part of a phone screen */
   /* (without the 3D scene) the pale sky; it thins out as Ways out fades away into High score (--ways-fade, ways.js) */
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-sky-pale-top) calc((1 - var(--ways-fade, 0)) * 100%), var(--color-section-plain-edge)), color-mix(in srgb, var(--color-sky-pale-mid) calc((1 - var(--ways-fade, 0)) * 100%), var(--color-section-plain-edge)) 60%, color-mix(in srgb, var(--color-sky-pale-bottom) calc((1 - var(--ways-fade, 0)) * 100%), var(--color-section-plain-edge)));
-  color: var(--color-text);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--sky-fallback-top) calc((1 - var(--ways-fade, 0)) * 100%), var(--color-surface-default-clear)), color-mix(in srgb, var(--sky-fallback-mid) calc((1 - var(--ways-fade, 0)) * 100%), var(--color-surface-default-clear)) 60%, color-mix(in srgb, var(--sky-fallback-bottom) calc((1 - var(--ways-fade, 0)) * 100%), var(--color-surface-default-clear)));
+  color: var(--color-text-primary);
 }
 /* With the 3D scene: no background of its own, the clouded sky shows through */
 .scene.is-loaded ~ main .ways { background: none; }
@@ -31,7 +31,7 @@
   right: 0;
   bottom: 100%;
   height: var(--length-ways-sky-above);
-  background: var(--color-sky-pale-top);
+  background: var(--sky-fallback-top);
   pointer-events: none;
 }
 .scene.is-loaded ~ main .ways.is-ways-rising::before { content: none; }
@@ -81,7 +81,7 @@
   inset: 0;
   border-radius: 50%;
   overflow: hidden;
-  mask-image: radial-gradient(closest-side, var(--color-mask-show) 75%, var(--color-mask-hide));
+  mask-image: radial-gradient(closest-side, var(--mask-show) 75%, var(--mask-hide));
 }
 .ways__spot {
   position: absolute;
@@ -106,7 +106,7 @@
   font-variant-numeric: tabular-nums;
 }
 .ways__line { margin-top: var(--space-3); font-size: var(--text-body); text-wrap: balance; }
-.ways__more { margin-top: var(--space-1); font-size: var(--text-small); color: var(--color-ways-muted); }
+.ways__more { margin-top: var(--space-1); font-size: var(--text-small); color: var(--color-text-secondary); }
 .ways__pause {
   margin-top: var(--space-5);
   min-height: var(--size-button-compact-height);
@@ -137,7 +137,7 @@
   letter-spacing: var(--tracking-ways-caps);
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--color-ways-muted);
+  color: var(--color-text-secondary);
   transition: color var(--duration-ways-lit) var(--ease-enter);
 }
 /* The dotted line belongs to its task (it appears with it). A darker line draws over it when the task lights up. */
@@ -145,8 +145,8 @@
   position: relative;
   flex: 1;
   min-width: var(--space-6);
-  border-top: 1px dotted var(--color-ways-dots);
-  mask-image: linear-gradient(to right, var(--color-mask-show) 50%, var(--color-mask-hide)); /* fades out toward the middle */
+  border-top: 1px dotted var(--color-overlay-decor-sky);
+  mask-image: linear-gradient(to right, var(--mask-show) 50%, var(--mask-hide)); /* fades out toward the middle */
 }
 .ways__dots::after {
   content: '';
@@ -154,12 +154,12 @@
   left: 0;
   right: 0;
   top: -1px;
-  border-top: 1px dotted var(--color-ways-dots-lit);
+  border-top: 1px dotted var(--color-text-primary);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform var(--duration-ways-lit) var(--ease-enter);
 }
-.ways__task.is-lit { color: var(--color-text); }
+.ways__task.is-lit { color: var(--color-text-primary); }
 .ways__task.is-lit .ways__dots::after { transform: scaleX(1); }
 
 /* Pill rows start at the band's edge; pills drifting left slide under the band. */
@@ -173,7 +173,7 @@
   margin-right: calc(-1 * var(--ways-bleed));
   padding-left: calc(var(--ways-bubble) / 2 + var(--space-5)); /* the first pill starts clear of the bubble's wisps */
   /* pills fade out toward the middle of the screen, where the row is cut off (the bubble only covers part of it) */
-  mask-image: linear-gradient(to right, var(--color-mask-hide), var(--color-mask-show) calc(var(--ways-bubble) / 2));
+  mask-image: linear-gradient(to right, var(--mask-hide), var(--mask-show) calc(var(--ways-bubble) / 2));
 }
 .ways__track { display: flex; width: max-content; }
 .ways__set { display: flex; gap: var(--space-2); padding-right: var(--space-2); } /* the gap after the last pill matches the gap between pills, so copies join seamlessly */
@@ -182,17 +182,17 @@
   align-items: center;
   height: var(--size-ways-pill-height);
   padding: 0 var(--padding-ways-pill-x);
-  border: 1px solid var(--color-ways-pill-border);
+  border: 1px solid var(--color-border-sky);
   border-radius: var(--radius-chip);
   font-size: var(--text-caption);
   font-weight: var(--weight-button);
   letter-spacing: var(--tracking-ways-caps);
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--color-button-text);
+  color: var(--button-text);
   transition: background-color var(--duration-ways-lit) var(--ease-enter), border-color var(--duration-ways-lit) var(--ease-enter);
 }
-.ways__pill.is-lit { background-color: var(--color-ways-lit); border-color: var(--color-ways-lit); }
+.ways__pill.is-lit { background-color: var(--color-accent-brand); border-color: var(--color-accent-brand); }
 
 @media (min-width: 768px) and (max-width: 1279px) {
   .ways { --ways-side-min: var(--size-ways-side-min-tablet); }
@@ -211,7 +211,7 @@
   .ways.is-ways-ready .ways__stage {
     margin-right: calc(-1 * var(--ways-bleed));
     padding-right: var(--ways-bleed);
-    mask-image: linear-gradient(to bottom, var(--color-mask-hide), var(--color-mask-show) var(--size-ways-fade), var(--color-mask-show) calc(100% - var(--size-ways-fade)), var(--color-mask-hide));
+    mask-image: linear-gradient(to bottom, var(--mask-hide), var(--mask-show) var(--size-ways-fade), var(--mask-show) calc(100% - var(--size-ways-fade)), var(--mask-hide));
   }
 }
 
@@ -233,7 +233,7 @@
   /* the rows, dimmed behind the count (still: the list centered in the stage) */
   .ways__window {
     align-self: center;
-    mask-image: linear-gradient(to bottom, var(--color-mask-show) 18%, var(--color-mask-dim) 32%, var(--color-mask-dim) 68%, var(--color-mask-show) 82%);
+    mask-image: linear-gradient(to bottom, var(--mask-show) 18%, var(--mask-dim) 32%, var(--mask-dim) 68%, var(--mask-show) 82%);
   }
   /* each row on its own: the pill sits on the right, the task and its line take the room the pill leaves (ways.js
      measures it; without JS, half the row) */
@@ -264,7 +264,7 @@
   .ways.is-ways-ready .ways__window {
     align-self: stretch;
     overflow: clip;
-    mask-image: linear-gradient(to bottom, var(--color-mask-hide), var(--color-mask-show) 6%, var(--color-mask-show) 18%, var(--color-mask-dim) 32%, var(--color-mask-dim) 68%, var(--color-mask-show) 82%, var(--color-mask-show) 94%, var(--color-mask-hide));
+    mask-image: linear-gradient(to bottom, var(--mask-hide), var(--mask-show) 6%, var(--mask-show) 18%, var(--mask-dim) 32%, var(--mask-dim) 68%, var(--mask-show) 82%, var(--mask-show) 94%, var(--mask-hide));
   }
   .ways.is-ways-ready .ways__drift { position: absolute; top: 0; left: 0; right: 0; transform: translate3d(0, var(--ways-shift-y, 0px), 0); }
 }
