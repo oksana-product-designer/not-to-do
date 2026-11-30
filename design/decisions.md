@@ -601,7 +601,10 @@ Your call: one muted text role for the whole page, no role kept for a single sec
   - 1440x900, on the 3D sky: 2.98:1 on the top row (darkest blue `#63a8e7`), rising to 6.23:1 on the lowest row. Six of ten rows are under 4.5:1.
   - 390x844, on the pale sky: 5.16:1 or better.
   - 390x844, over the hills of the static image (the four bottom rows at the resting point): 1.86:1 to 2.93:1. This was already failing with the slate (3.27:1 at the darkest grass) and fails with Main Black too (4.36:1).
-- Not committed: below 4.5:1, so waiting for your choice between darkening `--color-gray-500` once more (A) and Main Black for the task names (B).
+- Your choice between darkening `--color-gray-500` once more (A, `#333a44`, every muted label darker) and Main Black for the task names (B): B. The task names read `--color-text-primary`; `--color-text-secondary` stays the one muted role and keeps `#4b5563`.
+- Measured with B: 1440x900, 7.00:1 on the top row, up to 14.61:1. 390x844, 12.11:1 or better on the sky. Over the hills, 4.36:1 at the darkest grass on the bottom row (median 4.96:1), still just under 4.5:1; you accepted that. Passing there would need a change to the background, not the text.
+- Trade-off: the tasks lose their muted look, and a lit task no longer changes color (it was already Main Black when lit); the dotted line still draws and the pill still fills pink. Screenshots `design/screenshots/tokens-primary-ways-*`.
+- The removal of the role from `tokens.css` and this entry were committed in 12128a1 together with the hold-time change from another session; the rest lands in the next commit.
 
 ## 2026-11-30 · Every section holds by the hero's rule
 
