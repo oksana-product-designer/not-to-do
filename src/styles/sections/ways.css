@@ -137,7 +137,7 @@
   letter-spacing: var(--tracking-ways-caps);
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--color-text-secondary);
+  color: var(--color-text-secondary-sky);
   transition: color var(--duration-ways-lit) var(--ease-enter);
 }
 /* The dotted line belongs to its task (it appears with it). A darker line draws over it when the task lights up. */
