@@ -7,14 +7,14 @@
   position: relative;
   padding: var(--offset-nav) var(--space-4) var(--space-9);
   scroll-margin-top: 0; /* the stage itself leaves room for the header */
-  color: var(--color-text);
+  color: var(--color-text-primary);
 }
 /* Background. Without the 3D scene: a pale sky of its own (the static image would show hills here).
    It starts in Problem's cloud white so the two screens join without a line. */
 .htp__sky {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, var(--color-problem-bg), var(--color-sky-pale-top) var(--size-htp-fade), var(--color-sky-pale-mid) 60%, var(--color-sky-pale-bottom));
+  background: linear-gradient(to bottom, var(--color-surface-cloud), var(--sky-fallback-top) var(--size-htp-fade), var(--sky-fallback-mid) 60%, var(--sky-fallback-bottom));
 }
 /* With the 3D scene: no background of its own. Problem's white has already dissolved into the real sky. */
 .scene.is-loaded ~ main .htp__sky { display: none; }
@@ -99,7 +99,7 @@
 .htp.is-pinned .htp__level-button { gap: var(--space-1); min-height: 0; }
 /* Inactive steps: label and title only, muted. Their text keeps its place (only faded out), so the row never changes
    height, and screen readers still read all three. Active: the text fades in and rises (the hero item motion). */
-.htp.is-pinned .htp__level:not(.is-active) .htp__level-title { color: var(--color-htp-inactive); }
+.htp.is-pinned .htp__level:not(.is-active) .htp__level-title { color: var(--color-text-secondary); }
 .htp.is-pinned .htp__level:not(.is-active) .htp__level-title { font-weight: var(--weight-medium); }
 .htp.is-pinned .htp__level-text {
   opacity: 0;
@@ -119,13 +119,13 @@
   height: var(--size-htp-progress);
   margin-bottom: var(--space-3);
   border-radius: var(--radius-chip);
-  background: var(--color-htp-progress-track);
+  background: var(--htp-progress-track);
   overflow: hidden;
 }
 .htp.is-pinned .htp__progress-fill {
   display: block;
   height: 100%;
-  background: var(--color-htp-progress-fill);
+  background: var(--color-accent-brand);
   transform-origin: left center;
   transform: scaleX(0);
   will-change: transform;
@@ -135,7 +135,7 @@
 .htp-card {
   position: relative;
   padding: var(--space-5);
-  background: var(--color-surface-card);
+  background: var(--color-surface-default);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
   font-size: var(--text-small);
@@ -158,7 +158,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding-bottom: var(--space-4);
-  border-bottom: 1px solid var(--color-card-divider);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 .htp-card__title { min-height: calc(var(--text-body) * var(--line-height-text)); font-size: var(--text-body); font-weight: var(--weight-strong); }
 .htp-card__caret {
@@ -173,7 +173,7 @@
 .htp-card__pill {
   flex-shrink: 0;
   padding: 0 var(--space-2);
-  border: 1px solid var(--color-card-pill);
+  border: 1px solid var(--color-text-primary);
   border-radius: var(--radius-chip);
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
@@ -184,11 +184,11 @@
   grid-template-columns: repeat(3, minmax(0, 1fr)); /* three equal columns (Oksana) */
   gap: var(--space-3);
   padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--color-card-divider);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
-.htp-card__label { display: block; color: var(--color-card-label); }
+.htp-card__label { display: block; color: var(--color-text-secondary); }
 .htp-card__value { display: block; }
-.htp-card__empty { display: inline-block; width: 70%; height: var(--space-3); border-radius: var(--radius-chip); background: var(--color-card-empty); vertical-align: middle; }
+.htp-card__empty { display: inline-block; width: 70%; height: var(--space-3); border-radius: var(--radius-chip); background: var(--color-border-subtle); vertical-align: middle; }
 /* Instead reel (live card): one line tall window, the list slides up through it */
 .htp-card__reel-window { display: block; height: calc(1em * var(--line-height-text)); overflow: hidden; }
 .htp-card__reel { display: block; will-change: transform; }
@@ -201,7 +201,7 @@
   padding-top: var(--space-4);
 }
 .htp-card__tracked { font-size: var(--text-body); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
-.htp-card__tracked-label { margin-left: var(--space-1); color: var(--color-card-label); }
+.htp-card__tracked-label { margin-left: var(--space-1); color: var(--color-text-secondary); }
 .htp-card__button {
   /* The Timer button from the Figma UI Kit (Default type): pill, 36px tall, 12px sides, Inter Medium 14/20,
      Greyish fill; hover and pressed darken it with Main Black at 10% and 20%. */
@@ -211,8 +211,8 @@
   min-height: var(--size-timer-button-height);
   padding: 0 var(--padding-timer-button-x);
   border-radius: var(--radius-button);
-  background-color: var(--color-timer-button-bg);
-  color: var(--color-button-text);
+  background-color: var(--color-surface-neutral);
+  color: var(--button-text);
   font-size: var(--text-button);
   line-height: var(--line-height-button);
   font-weight: var(--weight-button);
@@ -221,7 +221,7 @@
 }
 .htp-card__play { width: var(--space-2); height: var(--space-3); fill: currentColor; }
 .htp-card--level-3 .htp-card__button, .htp-card.is-pressed .htp-card__button {
-  box-shadow: inset 0 0 0 var(--size-button-height) var(--color-timer-button-pressed-overlay);
+  box-shadow: inset 0 0 0 var(--size-button-height) var(--color-overlay-pressed);
 }
 
 /* Shorter screens (laptops): the card a little smaller so title, card and steps all fit */
