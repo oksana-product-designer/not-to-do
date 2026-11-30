@@ -28,8 +28,8 @@ body {
   font-size: var(--text-body);
   font-weight: var(--weight-regular);
   line-height: var(--line-height-text);
-  color: var(--color-text);
-  background: var(--color-page-bg);
+  color: var(--color-text-primary);
+  background: var(--color-surface-page);
   -webkit-font-smoothing: antialiased;
 }
 h1, h2 {
@@ -60,7 +60,7 @@ main { position: relative; z-index: var(--z-content); }
 .button {
   /* Button component, as in the Figma UI Kit (Primary by default; --secondary and --outlined variants below).
      Pill, 56px tall, 32px sides, Inter Medium 14/20 in Main Black, an optional 24px icon 8px before the label.
-     Hover and pressed: a black overlay on the fill (10%, 20%), drawn as an inset shadow so it fades. Disabled: Greyish fill, Text Grey label. */
+     Hover and pressed: a Main Black overlay on the fill (10%, 20%), drawn as an inset shadow so it fades. Disabled: Greyish fill, muted label (text-secondary). */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -69,8 +69,8 @@ main { position: relative; z-index: var(--z-content); }
   padding: 0 var(--padding-button-x);
   border: 1px solid transparent;
   border-radius: var(--radius-button);
-  background-color: var(--color-button-primary-bg);
-  color: var(--color-button-text);
+  background-color: var(--button-primary-bg);
+  color: var(--button-text);
   font-size: var(--text-button);
   line-height: var(--line-height-button);
   font-weight: var(--weight-button);
@@ -80,17 +80,17 @@ main { position: relative; z-index: var(--z-content); }
   transition: box-shadow var(--duration-micro) var(--ease-enter);
 }
 .button svg { width: var(--size-button-icon); height: var(--size-button-icon); fill: none; stroke: currentColor; stroke-width: var(--stroke-button-icon); }
-.button--secondary { background-color: var(--color-button-secondary-bg); }
-.button--outlined { background-color: transparent; border-color: var(--color-button-outline); }
+.button--secondary { background-color: var(--button-secondary-bg); }
+.button--outlined { background-color: transparent; border-color: var(--color-border-strong); }
 @media (hover: hover) {
-  .button:hover { box-shadow: inset 0 0 0 var(--size-button-height) var(--color-button-hover-overlay); }
+  .button:hover { box-shadow: inset 0 0 0 var(--size-button-height) var(--color-overlay-hover); }
 }
-.button:active { box-shadow: inset 0 0 0 var(--size-button-height) var(--color-button-pressed-overlay); }
+.button:active { box-shadow: inset 0 0 0 var(--size-button-height) var(--color-overlay-pressed); }
 .button:disabled, .button[aria-disabled="true"] {
-  background-color: var(--color-button-disabled-bg);
+  background-color: var(--color-surface-neutral);
   box-shadow: none;
-  border-color: var(--color-button-disabled-bg);
-  color: var(--color-button-disabled-text);
+  border-color: var(--color-surface-neutral);
+  color: var(--button-disabled-text);
   cursor: default;
 }
 
@@ -102,7 +102,7 @@ main { position: relative; z-index: var(--z-content); }
 .scene.is-loaded .scene__canvas { opacity: 1; }
 .scene iframe { pointer-events: none; }
 /* Opening veil: cloud-white over the scene at first paint. scroll.js fades it as the camera flies out. */
-.is-opening .scene::after { content: ''; position: absolute; inset: 0; background: var(--color-cloud-cover); opacity: var(--opening-veil, 1); }
+.is-opening .scene::after { content: ''; position: absolute; inset: 0; background: var(--color-surface-cloud); opacity: var(--opening-veil, 1); }
 .is-opening .intro__hint { opacity: 0; }
 
 /* Scroll cue: plain text with a down arrow, gently bobbing. Shared by the intro ("Scroll down")
@@ -130,8 +130,8 @@ main { position: relative; z-index: var(--z-content); }
    Used by the intro wisps; kept as a shared component for later cloud layers.
    Each user sizes and places it; this is only the shape and its color. */
 .cloud-puff {
-  --puff: var(--color-mist);
-  --puff-edge: var(--color-mist-edge);
+  --puff: var(--mist);
+  --puff-edge: var(--mist-edge);
   display: block;
   width: 100%;
   height: 100%;
