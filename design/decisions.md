@@ -545,3 +545,29 @@ Your brief: a sample week's high score after Ways out, its links switched on. Co
 - Ways out's fade into High score now does the same (one shared setting, exitGlide in landing.js, used by both).
 - Checked at 1440x900, 768x1024, 390x844, 375x667: a short scroll down from Full day lands on Ways out and from Ways out on High score; a short scroll up from each lands back; High score's count plays after the glide; swipe stops hero → High score unchanged.
 
+
+## 2026-11-30 · Color tokens: primitives, semantic roles, component tokens
+
+Your brief: the color tokens had grown three naming styles at once (Figma names `--figma-*`, roles like `--color-text`, and one-off section names like `--color-ways-muted`, `--color-hs-rule`), with near duplicate greys. They now follow one system, in three tiers, all in `tokens.css`:
+- Primitives, values only: `--color-white`, `--color-gray-100/200/400/500/900`, `--color-blue-50/100/200/300`, `--color-pink-400`, `--color-red-500`, `--color-yellow-400`, and `--alpha-10/20/25/35`. Only the next two tiers read them.
+- 18 semantic roles, `--color-{property}-{role}`: text primary, secondary, subtle, inverse; surface default, page, cloud, neutral; border subtle, strong, sky; accent brand, highlight; feedback active; overlay hover, pressed, decor-sky; focus ring. Alpha versions are `color-mix(in srgb, <color> <alpha>, transparent)`.
+- Component tokens, reading roles only: `--button-primary-bg`, `--button-secondary-bg`, `--button-text`, `--button-disabled-text`, `--timer-button-active-bg`, `--nav-link-current`, `--sky-fallback-top/-mid/-bottom`.
+- Four additions the code needs (not on your artboard): `--htp-progress-track`, `--color-surface-cloud-clear`, `--color-surface-default-clear`, `--mist` and `--mist-edge`. Masks are `--mask-show`, `--mask-hide`, `--mask-dim` (alpha only).
+- Section CSS reads roles and component tokens only. The `--figma-*` block and every old name are gone (59 old names mapped one to one, as in your table). Figma stays the source of truth for the components; the code palette names no longer mirror it (CLAUDE.md updated).
+
+Your choice on the sky question: A. `--color-gray-500` is `#4b5563`, not Figma's Text Grey `#6b7280`, so `--color-text-secondary` reads 7.56:1 on white and also serves the muted text on the sky (it replaces How to play's slate `#263040`).
+
+Every pixel difference, checked by comparing the computed color of every element before and after (hero, Problem, How to play, Full day, Ways out, High score, header; 1440x900 and 390x844), plus screenshots (`design/screenshots/tokens-before-*` and `tokens-after-*`):
+- Approved: card dividers, the card's empty bar and Full day's rules are all `#e6e6ea` (were `#e6e6ea`, `#ececf0`, `#e4e4e8`); pale sky bottom `#f3f7fc` (was `#f5f9fd`); progress track 10% (was 12%); phone Ways out rows behind the count masked at 10% (was black at 14%, so slightly fainter); button hover and pressed overlays Main Black at 10% and 20% (were black).
+- From choice A: nav links and Log in, card labels, Full day labels and lines, the disabled button label and the Outlined button border go from `#6b7280` to `#4b5563` (darker); How to play's inactive steps, Ways out's tasks and "and counting", High score's label and captions go from `#263040` to `#4b5563` (lighter).
+- Nothing else changed. The soft edges that fade to "clear" now fade to transparent black instead of transparent white or cloud; gradients and color-mix blend with premultiplied alpha, so they draw the same (confirmed in the comparison).
+
+Contrast of the muted text on the sky, measured against the real background pixels with the text hidden (1st percentile / median of each box; 3D scene on desktop):
+- How to play inactive steps (1440): 5.42 / 5.92 at step 2 (slate was 9.53 / 10.42). Passes.
+- High score label (1440): 4.60 / 6.47; captions 5.46 / 6.49. Phones: label 5.55 / 5.81, captions 6.76 / 7.07. Passes.
+- Ways out "and counting": 6.99 / 7.14 (1440), 6.86 / 7.19 (390). Passes.
+- Ways out task names (1440): 2.98 / 4.15, below AA for 14px text (slate was 5.25 / 7.30). The top rows, on the darkest blue, are the worst. Not fixed here: open question for you.
+- Phones, Ways out task names: median 6.30, but the lowest rows sat over the hills in this capture (1.1, the same with the old slate), so that is the background at that scroll point, not the token.
+- Scripts: `prototype/tokenshots.mjs` (screenshots and the computed color dump), `prototype/skycontrast.mjs` and `.py` (sky contrast).
+
+Not changed: type, spacing, radius, shadow, duration and easing tokens. The raw values inside `--stops-ways-spot`, `--stops-ways-bubble*` and the shadows stay as they are (tokens file only).

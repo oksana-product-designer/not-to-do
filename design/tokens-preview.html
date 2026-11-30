@@ -13,31 +13,73 @@
   /* Preview-only layout. Throwaway. */
   main { max-width: 1100px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-9); }
   section { margin-top: var(--space-8); }
-  h3 { font-size: var(--text-label); text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-muted); margin-bottom: var(--space-4); }
+  h3 { font-size: var(--text-label); text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-secondary); margin-bottom: var(--space-4); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-4); }
-  .swatch { background: var(--color-surface-card); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; font-size: var(--text-label); }
-  .swatch i { display: block; height: 80px; border-bottom: 1px solid rgba(0,0,0,.1); }
+  .swatch { background: var(--color-surface-default); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; font-size: var(--text-label); }
+  .swatch i { display: block; height: 80px; border-bottom: 1px solid var(--color-border-subtle); }
   .swatch span { display: block; padding: var(--space-3); }
-  .row { display: flex; align-items: baseline; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid rgba(0,0,0,.1); }
-  .row code { flex: 0 0 200px; font-size: var(--text-label); color: var(--color-text-muted); }
-  .bar { background: var(--color-activity); height: 24px; }
-  .btn { display: inline-block; padding: var(--space-3) var(--space-5); background: var(--color-cta-bg); color: var(--color-cta-text); border-radius: var(--radius-button); font-weight: var(--weight-strong); border: 0; }
-  .chip { display: inline-block; padding: var(--space-2) var(--space-4); background: var(--color-activity); border-radius: var(--radius-chip); font-weight: var(--weight-medium); }
-  .card { background: var(--color-surface-card); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: var(--space-5); }
+  .row { display: flex; align-items: baseline; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border-subtle); }
+  .row code { flex: 0 0 200px; font-size: var(--text-label); color: var(--color-text-secondary); }
+  .bar { background: var(--color-accent-highlight); height: 24px; }
+  .btn { display: inline-block; padding: var(--space-3) var(--space-5); background: var(--button-primary-bg); color: var(--button-text); border-radius: var(--radius-button); font-weight: var(--weight-strong); border: 0; }
+  .chip { display: inline-block; padding: var(--space-2) var(--space-4); background: var(--color-accent-highlight); border-radius: var(--radius-chip); font-weight: var(--weight-medium); }
+  .card { background: var(--color-surface-default); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: var(--space-5); }
 </style>
 </head>
 <body>
 <main>
   <h1>Token preview</h1>
-  <p>Starting values, to be confirmed. Fonts: Imbue for titles, Inter for text.</p>
+  <p>Colors follow the three-tier system of 2026-11-30. Fonts: Imbue for titles, Inter for text.</p>
 
-  <section><h3>Colors</h3><div class="grid">
-    <div class="swatch"><i style="background:var(--color-text)"></i><span>--color-text<br>#141414</span></div>
-    <div class="swatch"><i style="background:var(--color-text-muted)"></i><span>--color-text-muted<br>#5c5c5c</span></div>
-    <div class="swatch"><i style="background:var(--color-surface-card)"></i><span>--color-surface-card<br>#ffffff</span></div>
-    <div class="swatch"><i style="background:var(--color-page-bg)"></i><span>--color-page-bg<br>#eaf3ff</span></div>
-    <div class="swatch"><i style="background:var(--color-activity)"></i><span>--color-activity<br>#facc15</span></div>
-    <div class="swatch"><i style="background:var(--color-cta-bg)"></i><span>--color-cta-bg<br>#f9a8f0</span></div>
+  <section><h3>Colors · 1. Primitives (values only; section CSS never reads them)</h3><div class="grid">
+    <div class="swatch"><i style="background:var(--color-white)"></i><span>--color-white<br>#ffffff</span></div>
+    <div class="swatch"><i style="background:var(--color-gray-100)"></i><span>--color-gray-100<br>#e9e9f4</span></div>
+    <div class="swatch"><i style="background:var(--color-gray-200)"></i><span>--color-gray-200<br>#e6e6ea</span></div>
+    <div class="swatch"><i style="background:var(--color-gray-400)"></i><span>--color-gray-400<br>#888888</span></div>
+    <div class="swatch"><i style="background:var(--color-gray-500)"></i><span>--color-gray-500<br>#4b5563</span></div>
+    <div class="swatch"><i style="background:var(--color-gray-900)"></i><span>--color-gray-900<br>#111827</span></div>
+    <div class="swatch"><i style="background:var(--color-blue-50)"></i><span>--color-blue-50<br>#f3f7fc</span></div>
+    <div class="swatch"><i style="background:var(--color-blue-100)"></i><span>--color-blue-100<br>#eaf3ff</span></div>
+    <div class="swatch"><i style="background:var(--color-blue-200)"></i><span>--color-blue-200<br>#c9e0f4</span></div>
+    <div class="swatch"><i style="background:var(--color-blue-300)"></i><span>--color-blue-300<br>#9fc8ef</span></div>
+    <div class="swatch"><i style="background:var(--color-pink-400)"></i><span>--color-pink-400<br>#ff96ea</span></div>
+    <div class="swatch"><i style="background:var(--color-red-500)"></i><span>--color-red-500<br>#e33c58</span></div>
+    <div class="swatch"><i style="background:var(--color-yellow-400)"></i><span>--color-yellow-400<br>#facc15</span></div>
+  </div></section>
+
+  <section><h3>Colors · 2. Semantic roles</h3><div class="grid">
+    <div class="swatch"><i style="background:var(--color-text-primary)"></i><span>--color-text-primary<br>gray-900</span></div>
+    <div class="swatch"><i style="background:var(--color-text-secondary)"></i><span>--color-text-secondary<br>gray-500</span></div>
+    <div class="swatch"><i style="background:var(--color-text-subtle)"></i><span>--color-text-subtle<br>gray-400, large text only</span></div>
+    <div class="swatch"><i style="background:var(--color-text-inverse)"></i><span>--color-text-inverse<br>white</span></div>
+    <div class="swatch"><i style="background:var(--color-surface-default)"></i><span>--color-surface-default<br>white</span></div>
+    <div class="swatch"><i style="background:var(--color-surface-page)"></i><span>--color-surface-page<br>blue-100</span></div>
+    <div class="swatch"><i style="background:var(--color-surface-cloud)"></i><span>--color-surface-cloud<br>blue-50</span></div>
+    <div class="swatch"><i style="background:var(--color-surface-neutral)"></i><span>--color-surface-neutral<br>gray-100</span></div>
+    <div class="swatch"><i style="background:var(--color-border-subtle)"></i><span>--color-border-subtle<br>gray-200</span></div>
+    <div class="swatch"><i style="background:var(--color-border-strong)"></i><span>--color-border-strong<br>gray-500</span></div>
+    <div class="swatch"><i style="background:var(--color-border-sky)"></i><span>--color-border-sky<br>gray-900 at 35%</span></div>
+    <div class="swatch"><i style="background:var(--color-accent-brand)"></i><span>--color-accent-brand<br>pink-400</span></div>
+    <div class="swatch"><i style="background:var(--color-accent-highlight)"></i><span>--color-accent-highlight<br>yellow-400</span></div>
+    <div class="swatch"><i style="background:var(--color-feedback-active)"></i><span>--color-feedback-active<br>red-500</span></div>
+    <div class="swatch"><i style="background:var(--color-overlay-hover)"></i><span>--color-overlay-hover<br>gray-900 at 10%</span></div>
+    <div class="swatch"><i style="background:var(--color-overlay-pressed)"></i><span>--color-overlay-pressed<br>gray-900 at 20%</span></div>
+    <div class="swatch"><i style="background:var(--color-overlay-decor-sky)"></i><span>--color-overlay-decor-sky<br>gray-900 at 25%</span></div>
+    <div class="swatch"><i style="background:var(--color-focus-ring)"></i><span>--color-focus-ring<br>gray-900</span></div>
+  </div></section>
+
+  <section><h3>Colors · 3. Component tokens</h3><div class="grid">
+    <div class="swatch"><i style="background:var(--button-primary-bg)"></i><span>--button-primary-bg<br>accent-brand</span></div>
+    <div class="swatch"><i style="background:var(--button-secondary-bg)"></i><span>--button-secondary-bg<br>surface-neutral</span></div>
+    <div class="swatch"><i style="background:var(--button-text)"></i><span>--button-text<br>text-primary</span></div>
+    <div class="swatch"><i style="background:var(--button-disabled-text)"></i><span>--button-disabled-text<br>text-secondary</span></div>
+    <div class="swatch"><i style="background:var(--timer-button-active-bg)"></i><span>--timer-button-active-bg<br>feedback-active</span></div>
+    <div class="swatch"><i style="background:var(--nav-link-current)"></i><span>--nav-link-current<br>text-primary</span></div>
+    <div class="swatch"><i style="background:var(--sky-fallback-top)"></i><span>--sky-fallback-top<br>blue-300</span></div>
+    <div class="swatch"><i style="background:var(--sky-fallback-mid)"></i><span>--sky-fallback-mid<br>blue-200</span></div>
+    <div class="swatch"><i style="background:var(--sky-fallback-bottom)"></i><span>--sky-fallback-bottom<br>blue-50</span></div>
+    <div class="swatch"><i style="background:var(--htp-progress-track)"></i><span>--htp-progress-track<br>text-primary at 10%</span></div>
+    <div class="swatch"><i style="background:var(--mist)"></i><span>--mist<br>surface-default at 95%</span></div>
   </div></section>
 
   <section><h3>Type: Imbue (titles)</h3>
