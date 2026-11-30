@@ -6,7 +6,24 @@
    Motion (ways.js): the center settles, the rows follow top to bottom, then everything loops: tasks and
    their rows drift up together, each pill row drifts sideways, and every few seconds one pair lights up. */
 .ways {
-  --ways-side-min: var(--size-ways-side-min);
+  --ways-row-height: 64px; /* one task and its row of pills */
+  --ways-pill-height: 32px;
+  --ways-pill-padding-x: var(--space-4);
+  --ways-task-col: 50%; /* tasks fill the left half, pills the right half; the center block covers the middle */
+  --ways-bubble-max: 49.5rem; /* diameter of the bubble: 792px (narrower screens: as wide as the side room allows) */
+  --ways-bubble-ratio: 1; /* round */
+  --ways-bubble-blur: 0.055; /* its edge blur, as a share of its diameter (Figma: 26 on 471) */
+  --ways-spot-ratio: 0.98; /* the blue spot's size, as a share of the bubble (Figma: radius 231 on 471) */
+  --ways-bubble-in-scale: 0.92; /* the bubble swells in from this size as the section appears */
+  --ways-bubble-text: 66%; /* the count's text stays inside the bubble's solid middle */
+  --ways-stage-min: 420px; /* the stage never gets shorter than this; very short screens scroll a little */
+  --ways-sky-above: 100vh; /* without the 3D scene: Ways out's sky reaches this far up behind the fading Full day */
+  --ways-drift-y-duration: 60s; /* tasks and rows drift up one full set in this long */
+  --ways-drift-x-1-duration: 70s; /* pill rows drift sideways one full set in these, by row (1, 2, 3, 1, 2, 3...) */
+  --ways-drift-x-2-duration: 90s;
+  --ways-drift-x-3-duration: 80s;
+  --ways-lit-duration: 600ms; /* the line drawing and the pill filling or fading back */
+  --ways-side-min: 11rem; /* the bubble never leaves less than 176px on each side for the tasks and pills */
   --ways-bleed: var(--space-6); /* pill rows run on to the screen edge, past the page margin */
   position: relative;
   min-height: 100vh;
@@ -29,7 +46,7 @@
   left: 0;
   right: 0;
   bottom: 100%;
-  height: var(--length-ways-sky-above);
+  height: var(--ways-sky-above);
   background: var(--color-sky-top);
   pointer-events: none;
 }
@@ -41,7 +58,7 @@
 .ways__stage {
   flex: 1;
   display: grid;
-  min-height: var(--size-ways-stage-min);
+  min-height: var(--ways-stage-min);
 }
 .ways__stage > * { grid-area: 1 / 1; }
 
@@ -49,7 +66,7 @@
    circle with a very soft edge and a soft blue spot inside it that looks toward the cursor (ways.js moves the spot). Its width keeps at least --size-ways-side-min free on each side for the tasks and pills
    (the stage is the size container); its height follows the cloud's shape. */
 .ways__stage { container-type: inline-size; }
-.ways__center, .ways__row { --ways-bubble: min(var(--size-ways-bubble), 100cqw - 2 * var(--ways-side-min)); }
+.ways__center, .ways__row { --ways-bubble: min(var(--ways-bubble-max), 100cqw - 2 * var(--ways-side-min)); }
 .ways__center {
   position: relative;
   z-index: 1;
@@ -65,14 +82,14 @@
 }
 /* the bubble is drawn around the text, centered on it, without taking up height: a bubble taller than the stage
    must not push the section past the bottom of the screen (its top and bottom melt into the stage's soft edges) */
-.ways__bubble { position: absolute; left: 50%; top: 50%; width: var(--ways-bubble); aspect-ratio: var(--ratio-ways-bubble); translate: -50% -50%; z-index: -1; pointer-events: none; }
+.ways__bubble { position: absolute; left: 50%; top: 50%; width: var(--ways-bubble); aspect-ratio: var(--ways-bubble-ratio); translate: -50% -50%; z-index: -1; pointer-events: none; }
 /* the white circle; its edge blurred in the same proportion as in Figma (blur 26 on a 471px circle) */
 .ways__bubble-glow {
   position: absolute;
   inset: 0;
   border-radius: 50%;
   background: radial-gradient(closest-side, var(--stops-ways-bubble)); /* solid white in the middle, see-through toward the edge */
-  filter: blur(calc(var(--ways-bubble) * var(--ratio-ways-bubble-blur)));
+  filter: blur(calc(var(--ways-bubble) * var(--ways-bubble-blur)));
 }
 /* the blue spot, kept inside the circle (soft at the circle's edge), moved with a transform only */
 .ways__bubble-tint {
@@ -94,8 +111,8 @@
   translate: calc(var(--ways-bubble) * var(--ways-spot-rest-x) + var(--ways-spot-x, 0px)) calc(var(--ways-bubble) * var(--ways-spot-rest-y) + var(--ways-spot-y, 0px));
   will-change: translate;
 }
-.ways__center { --ways-spot-rest-x: var(--ratio-ways-spot-rest-x); --ways-spot-rest-y: var(--ratio-ways-spot-rest-y); --size-ways-spot: calc(var(--ways-bubble) * var(--ratio-ways-spot)); }
-.ways__center > :not(.ways__bubble) { max-width: var(--size-ways-bubble-text); } /* the text stays inside the cloud's body */
+.ways__center { --ways-spot-rest-x: var(--ratio-ways-spot-rest-x); --ways-spot-rest-y: var(--ratio-ways-spot-rest-y); --size-ways-spot: calc(var(--ways-bubble) * var(--ways-spot-ratio)); }
+.ways__center > :not(.ways__bubble) { max-width: var(--ways-bubble-text); } /* the text stays inside the cloud's body */
 .ways__count { display: flex; flex-direction: column; align-items: center; }
 .ways__number {
   font-family: var(--font-display);
@@ -120,8 +137,8 @@
 .ways__window { position: relative; min-width: 0; align-self: center; } /* still rows sit centered in the stage */
 .ways__rows {
   display: grid;
-  grid-template-columns: var(--size-ways-task-col) minmax(0, 1fr);
-  grid-auto-rows: var(--size-ways-row);
+  grid-template-columns: var(--ways-task-col) minmax(0, 1fr);
+  grid-auto-rows: var(--ways-row-height);
 }
 .ways__tasks, .ways__instead { display: contents; }
 .ways__task {
@@ -137,7 +154,7 @@
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--color-text-primary); /* not muted: --color-text-secondary is under AA on the darkest sky behind the top rows */
-  transition: color var(--duration-ways-lit) var(--ease-enter);
+  transition: color var(--ways-lit-duration) var(--ease-enter);
 }
 /* The dotted line belongs to its task (it appears with it). A darker line draws over it when the task lights up. */
 .ways__dots {
@@ -156,7 +173,7 @@
   border-top: 1px dotted var(--color-text-primary);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform var(--duration-ways-lit) var(--ease-enter);
+  transition: transform var(--ways-lit-duration) var(--ease-enter);
 }
 .ways__task.is-lit { color: var(--color-text-primary); }
 .ways__task.is-lit .ways__dots::after { transform: scaleX(1); }
@@ -179,8 +196,8 @@
 .ways__pill {
   display: inline-flex;
   align-items: center;
-  height: var(--size-ways-pill-height);
-  padding: 0 var(--padding-ways-pill-x);
+  height: var(--ways-pill-height);
+  padding: 0 var(--ways-pill-padding-x);
   border: 1px solid var(--color-border-sky);
   border-radius: var(--radius-pill);
   font-size: var(--text-caption);
@@ -189,12 +206,12 @@
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--color-text-primary);
-  transition: background-color var(--duration-ways-lit) var(--ease-enter), border-color var(--duration-ways-lit) var(--ease-enter);
+  transition: background-color var(--ways-lit-duration) var(--ease-enter), border-color var(--ways-lit-duration) var(--ease-enter);
 }
 .ways__pill.is-lit { background-color: var(--color-accent-brand); border-color: var(--color-accent-brand); }
 
 @media (min-width: 768px) and (max-width: 1279px) {
-  .ways { --ways-side-min: var(--size-ways-side-min-tablet); }
+  .ways { --ways-side-min: 9rem; } /* 144px, so the bubble still fits its text */
 }
 
 /* With motion: the stage clips the drifting rows and fades them at its top and bottom. Without motion (and
@@ -217,11 +234,10 @@
    Each repeat of the list shows the next of the task's three pills, so all of them come by as it drifts up.
    The count sits over the middle; the rows behind it are dimmed. No sideways drift. */
 @media (max-width: 767px) {
-  .ways { padding-inline: var(--space-4); --ways-bleed: var(--space-4); }
+  .ways { padding-inline: var(--space-4); --ways-bleed: var(--space-4); --ways-row-height: 44px; --ways-pill-height: 24px; --ways-pill-padding-x: var(--space-3); --ways-bubble-max: 22rem; }
   .ways__stage { container-type: normal; min-height: 0; }
   /* the bubble comes along on phones too, smaller and whiter, so the count reads over the list behind it */
-  .ways__center { --ways-bubble: var(--size-ways-bubble-phone); }
-  .ways__bubble-glow { background: radial-gradient(closest-side, var(--stops-ways-bubble-phone)); }
+  .ways__center { --ways-bubble: var(--ways-bubble-max); }
   .ways__center { width: auto; justify-self: stretch; align-self: center; }
   .ways__center > :not(.ways__bubble) { max-width: none; }
   .ways__line { margin-top: var(--space-2); }
@@ -234,7 +250,7 @@
   }
   /* each row on its own: the pill sits on the right, the task and its line take the room the pill leaves (ways.js
      measures it; without JS, half the row) */
-  .ways__rows { grid-template-columns: minmax(0, 1fr); grid-auto-rows: var(--size-ways-row-phone); }
+  .ways__rows { grid-template-columns: minmax(0, 1fr); }
   .ways__task { grid-column: 1; grid-row: var(--row); padding-right: calc(var(--ways-pill-room, 50%) + var(--space-3)); letter-spacing: var(--tracking-caps); }
   .ways__task-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; } /* long names shorten with … (the full name stays in the list) */
   .ways__dots { min-width: var(--space-3); mask-image: none; }
@@ -252,7 +268,7 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .ways__pill { height: var(--size-ways-pill-height-phone); padding: 0 var(--padding-ways-pill-x-phone); letter-spacing: var(--tracking-caps); }
+  .ways__pill { letter-spacing: var(--tracking-caps); }
 }
 /* Phone with motion: the list drifts up endlessly inside the stage (ways.js makes the copies) */
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
@@ -274,7 +290,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .ways.is-ways-ready:not(.is-ways-in) :is(.ways__number, .ways__line, .ways__more, .ways__pause) { opacity: 0; translate: 0 var(--reveal-item-shift); filter: blur(var(--reveal-item-blur)); }
   .ways.is-ways-ready:not(.is-ways-in) :is(.ways__task, .ways__row) { opacity: 0; translate: 0 var(--reveal-item-shift); }
-  .ways.is-ways-ready:not(.is-ways-in) .ways__bubble { opacity: 0; scale: var(--scale-ways-bubble-in); } /* the cloud swells in with the count */
+  .ways.is-ways-ready:not(.is-ways-in) .ways__bubble { opacity: 0; scale: var(--ways-bubble-in-scale); } /* the cloud swells in with the count */
   .ways.is-ways-in .ways__bubble { transition: opacity var(--reveal-item-duration) var(--reveal-ease), scale var(--reveal-item-duration) var(--reveal-ease); }
   .ways.is-ways-in :is(.ways__number, .ways__line, .ways__more, .ways__pause) {
     transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease), filter var(--reveal-item-duration) var(--reveal-ease);
@@ -282,17 +298,17 @@
   .ways.is-ways-in .ways__more { transition-delay: var(--reveal-step-stagger); }
   .ways.is-ways-in .ways__pause { transition-delay: calc(var(--reveal-main-delay) + var(--ways-rows-shown, 10) * var(--reveal-item-stagger)); }
   .ways.is-ways-in :is(.ways__task, .ways__row) {
-    transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease), color var(--duration-ways-lit) var(--ease-enter);
+    transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease), color var(--ways-lit-duration) var(--ease-enter);
     transition-delay: calc(var(--reveal-main-delay) + var(--n, 0) * var(--reveal-item-stagger)), calc(var(--reveal-main-delay) + var(--n, 0) * var(--reveal-item-stagger)), 0s;
   }
 
   .ways.is-ways-ready .ways__track { transform: translate3d(var(--ways-shift-x, 0px), 0, 0); } /* one group sits before what is on screen (ways.js) */
   .ways.is-ways-looping .ways__track { animation: ways-drift-x var(--ways-drift-x) linear infinite; }
-  .ways__row:nth-child(3n + 1) .ways__track { --ways-drift-x: var(--duration-ways-drift-x-1); }
-  .ways__row:nth-child(3n + 2) .ways__track { --ways-drift-x: var(--duration-ways-drift-x-2); }
-  .ways__row:nth-child(3n) .ways__track { --ways-drift-x: var(--duration-ways-drift-x-3); }
+  .ways__row:nth-child(3n + 1) .ways__track { --ways-drift-x: var(--ways-drift-x-1-duration); }
+  .ways__row:nth-child(3n + 2) .ways__track { --ways-drift-x: var(--ways-drift-x-2-duration); }
+  .ways__row:nth-child(3n) .ways__track { --ways-drift-x: var(--ways-drift-x-3-duration); }
   .ways__row:nth-child(even) .ways__track { animation-direction: reverse; } /* every other row drifts to the right */
-  .ways.is-ways-looping .ways__drift { animation: ways-drift-y calc(var(--duration-ways-drift-y) * var(--ways-drift-period, 1)) linear infinite; }
+  .ways.is-ways-looping .ways__drift { animation: ways-drift-y calc(var(--ways-drift-y-duration) * var(--ways-drift-period, 1)) linear infinite; }
   /* Held: off screen, paused with the button, or a pair under the pointer */
   .ways:is(.is-ways-offscreen, .is-ways-paused, .is-ways-held) :is(.ways__drift, .ways__track) { animation-play-state: paused; }
 }

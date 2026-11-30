@@ -54,17 +54,11 @@
   --color-surface-default-clear: color-mix(in srgb, var(--color-surface-default) 0%, transparent);
 
   /* Tier 3 · Component tokens */
-  --button-primary-bg: var(--color-accent-brand);
-  --button-secondary-bg: var(--color-surface-neutral);
-  --button-disabled-text: var(--color-text-secondary);
   --timer-button-active-bg: var(--color-feedback-active);
-  --nav-link-current: var(--color-text-primary);
   --color-sky-top: var(--color-blue-300);    /* pale sky without the 3D scene (phones, reduced motion, no JS) */
   --color-sky-mid: var(--color-blue-200);
   --color-sky-bottom: var(--color-blue-50);
   --htp-progress-track: color-mix(in srgb, var(--color-text-primary) var(--alpha-10), transparent);
-  --mist: color-mix(in srgb, var(--color-surface-default) 95%, transparent);  /* cloud wisps in front of the intro text */
-  --mist-edge: color-mix(in srgb, var(--color-surface-default) 0%, transparent);
 
   /* Masks (tier 2, not colors): only their alpha counts (shown, hidden, faint) */
   --mask-show: #000;
@@ -75,13 +69,10 @@
      12 · 14 · 16 · 20 · 24 · 32 · 40 · 48 · 64 · 80 · 96.
      Fixed sizes (they do not scale with the screen); phones step down once, below 768px (see the end of this file).
      Only the intro keeps its fluid sizes (finished section). */
-  --text-display: clamp(3.5rem, 1rem + 11vw, 12rem);     /* intro parts (fluid, intro only) */
-  --text-intro: clamp(2.75rem, 1.5rem + 5vw, 6rem);      /* intro lines without JS or with reduced motion (fluid, intro only) */
   --text-hero-title: 6rem;                 /* hero H1, Imbue: 96px from 768 up */
   --text-statement: 5rem;                  /* Problem statement, Imbue: 80px from 768 up */
   --text-h2: 4rem;                         /* section titles (H2), Imbue: 64px; 40px on phones */
   --text-h3: 1.5rem;                       /* sub-headings (H3), Inter: 24px; 20px on phones */
-  --text-wordmark: 1.5rem;                 /* header wordmark, Imbue: 24px */
   --text-body-l: 1.25rem;                  /* larger body text: 20px; 18px on phones (not in use: section subs match the hero sub at 16px) */
   --text-body: 1rem;                       /* body text: 16px */
   --text-small: 0.875rem;                  /* nav links, small UI text, card fields: 14px */
@@ -92,8 +83,6 @@
   --line-height-text: 1.5;                 /* body text */
   --tracking-display: -0.02em;             /* Imbue titles */
   --tracking-heading: -0.01em;
-  --size-word-room-x: 0.06em;              /* word window (.word-window): side room for the tilt */
-  --size-word-room-y: 0.14em;              /* word window: room below for descenders (g, p, y) */             /* Inter headings */
 
   /* Display numbers, Imbue (phones and tablets: see the blocks at the end of this file) */
   --text-number-s: 2.5rem;                 /* 40px: High score's stats */
@@ -130,15 +119,9 @@
      Hover and pressed darken the fill with --color-overlay-hover and -pressed; no shadow, no lift, no shrink. */
   --line-height-button: 1.25rem;
   --size-button-height: 56px;
-  --padding-button-x: var(--space-6);      /* 32px */
-  --gap-button: var(--space-2);            /* 8px between icon and label */
-  --size-button-icon: 24px;
-  --stroke-button-icon: 1.5px;
   --size-button-compact-height: var(--size-touch-target); /* header only: the 64px header pill fits a 44px button, not 56 */
   --padding-button-compact-x: var(--space-5);
   /* Timer button (the "Start avoiding" button inside the app card) */
-  --size-timer-button-height: 36px;
-  --padding-timer-button-x: var(--space-3); /* 12px */
 
   /* Durations and easing */
   --duration-micro: 100ms;                 /* button hover and press */
@@ -147,10 +130,7 @@
   --duration-slow: 600ms;
   --duration-part-in: 800ms;               /* an intro part being revealed */
   --delay-part-in: 250ms;                  /* waits for the old part to fade */
-  --duration-part-out: 200ms;              /* the old part giving way */
   --duration-crossfade: 400ms;             /* static image to live scene */
-  --duration-intro-hint-fade: 250ms;
-  --duration-intro-hint-delay: 300ms;      /* Scroll label appears just after load */
   --duration-hint-float: 3000ms;           /* one bob of the Scroll label */
   --duration-part-hold: 150ms;             /* a line rests this long after its reveal before the next may replace it (read by intro.js) */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -158,11 +138,6 @@
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);          /* soft start, quick leave */
 
   /* Cloud wisps in front of the intro text */
-  --opacity-mist: 0.8;                     /* translucent, so covered letters still read */
-  --size-wisp-w: 80vw;
-  --size-wisp-h: 30vh;
-  --duration-wisp-drift: 16s;              /* slow sideways sway, on top of the scroll motion */
-  --shift-wisp-drift: 3vw;
 
   /* Opening: the page starts inside the clouds */
   --duration-opening: 2000ms;              /* fly-out from the clouds to the first view (read by scroll.js) */
@@ -178,7 +153,6 @@
   --reveal-step-stagger: 120ms;              /* after the headline: sub, buttons, header, scroll cue each start this much after the previous */
   --reveal-item-duration: 800ms;             /* sub, buttons, scroll cue settling in */
   --reveal-item-shift: 16px;                 /* they rise this much */
-  --scale-hero-item: 0.94;                 /* the button row grows from this size */
   --reveal-item-blur: 6px;                   /* blur that clears as they land */
   --duration-nav: 700ms;                   /* header sliding down (and back up) */
   --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);  /* long, silky deceleration for the headline */
@@ -210,75 +184,32 @@
   --size-wipe-edge: 60vh;                  /* height of the veil's soft gradient edge */
 
   /* Screen 2 · Problem */
-  --measure-problem: 16em;                 /* statement line length: each sentence is one line group */
 
   /* Screen 3 · How to play (htp.js reads the numbers) */
-  --length-htp-scroll: 300vh;              /* pinned scroll: one screen per level */
-  --size-htp-fade: 40vh;                   /* top edge: Problem's cloud white fading into the sky */
-  --scale-htp-enter: 0.92;                 /* the card grows from this size as How to play arrives */
-  --shift-htp-card: 56px;                  /* the card rises this far as it arrives */
-  --rotate-htp-card: 12deg;                /* the card starts tipped back (3D) and flattens as it lands */
-  --perspective-htp: 1400px;               /* depth for that tip */
-  --duration-htp-card: 1200ms;             /* the card's arrival (a dramatic reveal, the section's main visual) */
   --reveal-main-delay: 240ms;             /* content sections: the main element starts this long after the title words, while they are still rising */
   --reveal-item-stagger: 70ms;            /* content sections: repeated items (steps, columns, rows) arrive this far apart, in reading order */
-  --delay-htp-card-content: 420ms;         /* its contents start this long after the card */
-  --delay-htp-steps: 800ms;                /* the steps start as the card is landing */
-  --size-htp-progress: 3px;                /* progress bar height (horizontal, on top of each step) */
-  --size-htp-card: 480px;                  /* demo card width (before scaling) */
-  --scale-htp-card: 1.45;                  /* the live card is the main visual: shown 1.45x larger (about 700px wide) */
-  --scale-htp-card-short: 1.25;            /* screens under 860px tall */
-  --scale-htp-card-tablet: 1.1;            /* tablet: a little smaller so it fits with the steps row */
   --gap-section-group: var(--space-7);     /* content sections: title block, main element and the rest, the same 48px between each */
   --htp-type-share: 0.55;                  /* share of level 1 used to type the title; the estimate ticks up in the rest */
   --htp-shuffle-turns: 3;                  /* times the Instead reel spins through the options before landing */
   --htp-count-share: 0.8;                  /* share of level 3 used to count the tracked time up */
 
   /* How to play to Full day: the clouds fill the screen in between */
-  --length-cloud-bridge: 80vh;             /* scroll between the two sections where the camera sinks into the clouds (3D scene only) */
-  --size-day-fade: 40vh;                   /* soft cloud-white edge above Full day: it rises out of the clouds */
 
   /* Screen 4 · Full day */
-  --size-day-time-col: 4rem;               /* phones: width of the time column, so the events line up */
-  --size-day-height: 420px;                /* height of the five columns */
   --duration-day-tick: 1200ms;             /* each time ticks up from the previous one over this long (read by day.js) */
 
   /* Screen 5 · Ways out */
   --tracking-caps: 0.04em;            /* uppercase tasks and pills: a little air between capitals */
-  --size-ways-row: 64px;                   /* one task and its row of pills */
-  --size-ways-row-phone: 44px;             /* phones: one task and its pill */
-  --size-ways-pill-height: 32px;
-  --size-ways-pill-height-phone: 24px;
-  --padding-ways-pill-x: var(--space-4);
-  --padding-ways-pill-x-phone: var(--space-3);
-  --size-ways-task-col: 50%;               /* tasks fill the left half, pills the right half; the center block covers the middle */
-  --size-ways-bubble: 49.5rem;             /* diameter of the bubble: 792px (narrower screens: as wide as the side room allows) */
-  --ratio-ways-bubble: 1;                  /* round */
-  --ratio-ways-bubble-blur: 0.055;         /* its edge blur, as a share of its diameter (Figma: 26 on 471) */
-  --ratio-ways-spot: 0.98;                 /* the blue spot's size, as a share of the bubble (Figma: radius 231 on 471) */
   --ratio-ways-spot-rest-x: 0.091;         /* where the spot rests, from the bubble's center, as a share of its diameter (Figma: 43 right, */
   --ratio-ways-spot-rest-y: -0.146;        /* 69 up) */
   --ratio-ways-spot-travel: 0.22;          /* how far the spot moves toward the cursor, as a share of the diameter (read by ways.js) */
   --stops-ways-spot: rgb(117 181 236 / 0.3) 0%, rgb(128 187 238 / 0.276) 20%, rgb(163 206 242 / 0.2) 40%, rgb(209 230 249 / 0.1) 60%, rgb(244 249 253 / 0.024) 80%, rgb(255 255 255 / 0) 100%; /* Figma's spot: #75B5EC at 30%, eased out */
-  --scale-ways-bubble-in: 0.92;            /* the bubble swells in from this size as the section appears */
-  --size-ways-bubble-text: 66%;            /* the count's text stays inside the bubble's solid middle */
   --duration-ways-follow: 250ms;           /* the spot catches up with the cursor over about this long (read by ways.js) */
-  --size-ways-side-min: 11rem;             /* the bubble never leaves less than 176px on each side for the tasks and pills */
-  --size-ways-side-min-tablet: 9rem;       /* 144px on tablets, so the bubble still fits its text */
   --size-ways-fade: 64px;                  /* soft white edges at the top and bottom of the stage */
-  --size-ways-stage-min: 420px;            /* the stage never gets shorter than this; very short screens scroll a little */
   --stops-ways-bubble: rgb(255 255 255 / 1) 0%, rgb(255 255 255 / 1) 55%, rgb(255 255 255 / 0.9) 70%, rgb(255 255 255 / 0.68) 85%, rgb(255 255 255 / 0.4) 100%; /* solid where the text is, half see-through at the edge */
-  --stops-ways-bubble-phone: rgb(255 255 255 / 1) 0%, rgb(255 255 255 / 1) 62%, rgb(255 255 255 / 0.94) 78%, rgb(255 255 255 / 0.78) 92%, rgb(255 255 255 / 0.6) 100%; /* phones: smaller, so it keeps more of its white to stay visible */
-  --size-ways-bubble-phone: 22rem;         /* phones: the bubble behind the count, 352px across */
-  --length-ways-sky-above: 100vh;          /* without the 3D scene: Ways out's sky reaches this far up behind the fading Full day */
   --duration-ways-count: 1400ms;           /* the number counts up from 0 over this long (read by ways.js) */
-  --duration-ways-drift-y: 60s;            /* tasks and rows drift up one full set in this long */
-  --duration-ways-drift-x-1: 70s;          /* pill rows drift sideways one full set in these, by row (1, 2, 3, 1, 2, 3...) */
-  --duration-ways-drift-x-2: 90s;
-  --duration-ways-drift-x-3: 80s;
   --duration-ways-highlight-gap: 3200ms;   /* a new task lights up this often (read by ways.js) */
   --duration-ways-highlight-hold: 1800ms;  /* and stays lit this long before fading back (read by ways.js) */
-  --duration-ways-lit: 600ms;              /* the line drawing and the pill filling or fading back */
 
   /* Screen 6 · High score */
   --duration-hs-count: 1600ms;             /* the high score counts up over this long (read by highscore.js) */
@@ -292,8 +223,6 @@
   --z-skip: 20;
 
   /* Sizes */
-  --size-hint-icon: 16px;                  /* arrow next to "Scroll down" */
-  --shift-hint-float: 6px;                 /* how far the Scroll label bobs */
   --size-stroke: 2px;
   --size-touch-target: 44px;
   --size-visually-hidden: 1px;             /* skip link: present for screen readers, invisible until focused */
@@ -306,12 +235,6 @@
   --gap-section-edge: calc(var(--space-8) + var(--space-4)); /* content sections: header to title = main element to the bottom of the screen (80px, 32px on phones) */
   --offset-section-top: calc(var(--nav-inset-top) + var(--size-nav-height) + var(--gap-section-edge)); /* content sections: title this far from the top of the screen (160px; 112px on phones) */
   --offset-hero-top: calc(var(--header-bottom) + var(--space-6));  /* hero text starts below the header */
-  --offset-hero-cue: 40px;                 /* hero scroll cue distance from the bottom edge of the screen (set by Oksana; between the 32 and 48 steps) */
-  --offset-hero-cue-tablet: 96px;          /* tablet (768 to 1279): lifted above the "Built with Spline" badge in the bottom right */
-  --length-intro-scroll: 440vh;            /* scroll distance while the intro is pinned (4 parts x 110vh) */
-  --shift-intro-part: 30px;                /* how far a part rises as it is revealed */
-  --blur-intro-part: 8px;                  /* blur that clears during the reveal */
-  --size-scene-fallback: 200%;             /* image is taller than the screen so it can slide with scroll */
 
   /* Breakpoints (documentation only: CSS variables cannot be used inside @media) */
   --bp-phone: 390px;
@@ -331,6 +254,7 @@
     --text-number-m: 2rem;                 /* 32px, beside the event */
     --text-number-l: 4rem;                 /* 64px */
     --text-number-xl: 5rem;                /* 80px, over the middle of the list */
+    --stops-ways-bubble: rgb(255 255 255 / 1) 0%, rgb(255 255 255 / 1) 62%, rgb(255 255 255 / 0.94) 78%, rgb(255 255 255 / 0.78) 92%, rgb(255 255 255 / 0.6) 100%; /* smaller, so it keeps more of its white to stay visible */
     --tracking-caps: 0.02em;               /* tighter caps: Ways out (a task and its pill share one row) and High score's label */
     --text-body-l: 1.125rem;               /* 18px */
     --gap-section-edge: var(--space-6);    /* 32px: a section fits one phone screen */

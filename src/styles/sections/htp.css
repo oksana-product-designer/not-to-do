@@ -4,6 +4,20 @@
    Pinned (tablet and up, motion welcome, JS: .is-pinned from htp.js): the stage sticks for three screens
    of scroll. Levels on the left, one live app card on the right that htp.js moves through the levels. */
 .htp {
+  --htp-timer-height: 36px;
+  --htp-timer-padding-x: var(--space-3); /* 12px */
+  --htp-scroll-length: 300vh; /* pinned scroll: one screen per level */
+  --htp-fade-height: 40vh; /* top edge: Problem's cloud white fading into the sky */
+  --htp-enter-scale: 0.92; /* the card grows from this size as How to play arrives */
+  --htp-card-shift: 56px; /* the card rises this far as it arrives */
+  --htp-card-rotate: 12deg; /* the card starts tipped back (3D) and flattens as it lands */
+  --htp-perspective: 1400px; /* depth for that tip */
+  --htp-card-duration: 1200ms; /* the card's arrival (a dramatic reveal, the section's main visual) */
+  --htp-card-content-delay: 420ms; /* its contents start this long after the card */
+  --htp-steps-delay: 800ms; /* the steps start as the card is landing */
+  --htp-progress-height: 3px; /* progress bar height (horizontal, on top of each step) */
+  --htp-card-width: 480px; /* demo card width (before scaling) */
+  --htp-card-scale: 1.45; /* the live card is the main visual: shown 1.45x larger (about 700px wide) */
   position: relative;
   padding: var(--header-bottom) var(--space-4) var(--space-9);
   scroll-margin-top: 0; /* the stage itself leaves room for the header */
@@ -14,7 +28,7 @@
 .htp__sky {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, var(--color-surface-cloud), var(--color-sky-top) var(--size-htp-fade), var(--color-sky-mid) 60%, var(--color-sky-bottom));
+  background: linear-gradient(to bottom, var(--color-surface-cloud), var(--color-sky-top) var(--htp-fade-height), var(--color-sky-mid) 60%, var(--color-sky-bottom));
 }
 /* With the 3D scene: no background of its own. Problem's white has already dissolved into the real sky. */
 .scene.is-loaded ~ main .htp__sky { display: none; }
@@ -26,7 +40,7 @@
 .htp__levels {
   display: grid;
   gap: var(--space-9);
-  max-width: var(--size-htp-card);
+  max-width: var(--htp-card-width);
   margin-inline: auto;
   padding: 0;
   list-style: none;
@@ -53,7 +67,7 @@
 /* ---------- Pinned layout ----------
    Title and sub at the top, the live app card big in the middle (the main visual), and the three steps
    in a row along the bottom, each with a horizontal progress bar that fills with the scroll. */
-.htp.is-pinned { height: calc(100vh + var(--length-htp-scroll)); height: calc(100svh + var(--length-htp-scroll)); padding: 0; }
+.htp.is-pinned { height: calc(100vh + var(--htp-scroll-length)); height: calc(100svh + var(--htp-scroll-length)); padding: 0; }
 /* Appears in place: the section overlaps the last screen of the stage before it (the hero and Problem act),
    so its own stage is pinned at the top the moment Problem's stage starts to leave. Its content is still
    hidden then (entrance "before" state), and plays in place from there; nothing slides up from the bottom. */
@@ -80,11 +94,11 @@
   width: min(100%, var(--content-max));
   margin-inline: auto;
   /* the card's shown width: the steps row matches it */
-  --htp-card-shown: calc(var(--size-htp-card) * var(--scale-htp-card));
+  --htp-card-shown: calc(var(--htp-card-width) * var(--htp-card-scale));
 }
 /* The card first on screen (the steps come first in the page, so they are read first; the card is a picture) */
 .htp.is-pinned .htp__demo { display: block; order: -1; }
-.htp.is-pinned .htp-card--live { width: var(--size-htp-card); zoom: var(--scale-htp-card); }
+.htp.is-pinned .htp-card--live { width: var(--htp-card-width); zoom: var(--htp-card-scale); }
 .htp.is-pinned .htp-card--mini { display: none; }
 
 /* Steps row: three equal columns under the card, as wide as the card. Small: they support the card, not compete with it. */
@@ -116,7 +130,7 @@
    inside that step (transform only); finished steps stay full, later ones empty. */
 .htp.is-pinned .htp__progress {
   display: block;
-  height: var(--size-htp-progress);
+  height: var(--htp-progress-height);
   margin-bottom: var(--space-3);
   border-radius: var(--radius-pill);
   background: var(--htp-progress-track);
@@ -208,8 +222,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: var(--size-timer-button-height);
-  padding: 0 var(--padding-timer-button-x);
+  min-height: var(--htp-timer-height);
+  padding: 0 var(--htp-timer-padding-x);
   border-radius: var(--radius-pill);
   background-color: var(--color-surface-neutral);
   color: var(--color-text-primary);
@@ -226,14 +240,12 @@
 
 /* Shorter screens (laptops): the card a little smaller so title, card and steps all fit */
 @media (max-height: 860px) {
-  .htp.is-pinned .htp-card--live { zoom: var(--scale-htp-card-short); }
-  .htp.is-pinned .htp__body { --htp-card-shown: calc(var(--size-htp-card) * var(--scale-htp-card-short)); }
+  .htp { --htp-card-scale: 1.25; }
 }
 
 /* Narrow tablets (768 to 1023): the card a little smaller, closer steps (still as wide as the card) */
 @media (max-width: 1023px) {
-  .htp.is-pinned .htp-card--live { zoom: var(--scale-htp-card-tablet); }
-  .htp.is-pinned .htp__body { --htp-card-shown: calc(var(--size-htp-card) * var(--scale-htp-card-tablet)); }
+  .htp { --htp-card-scale: 1.1; }
   .htp.is-pinned .htp__levels { gap: var(--space-4); }
   .htp.is-pinned .htp__stage { padding-inline: var(--space-5); }
 }
@@ -248,7 +260,7 @@
    3. Steps (secondary): their bars draw in from the left, then the titles follow, one after another.
    The sky and the camera are the ambient layer. Transform and opacity only (the sub also clears a small blur). */
 /* Title words are .word-window (base.css), added by htp.js. */
-.htp.is-pinned .htp__body { perspective: var(--perspective-htp); }
+.htp.is-pinned .htp__body { perspective: var(--htp-perspective); }
 .htp.is-pinned .htp__demo { transform-origin: center bottom; }
 .htp.is-pinned .htp__progress { transform-origin: left center; }
 
@@ -258,9 +270,9 @@
   .htp.is-pinned.is-entrance-ready:not(.is-entered) .htp__sub { opacity: 0; translate: 0 var(--reveal-item-shift); filter: blur(var(--reveal-item-blur)); }
   .htp.is-pinned.is-entrance-ready:not(.is-entered) .htp__demo {
     opacity: 0;
-    translate: 0 var(--shift-htp-card);
-    rotate: x var(--rotate-htp-card);
-    scale: var(--scale-htp-enter);
+    translate: 0 var(--htp-card-shift);
+    rotate: x var(--htp-card-rotate);
+    scale: var(--htp-enter-scale);
   }
   .htp.is-pinned.is-entrance-ready:not(.is-entered) .htp-card--live > * { opacity: 0; translate: 0 var(--space-2); }
   .htp.is-pinned.is-entrance-ready:not(.is-entered) .htp__progress { scale: 0 1; }
@@ -277,24 +289,24 @@
     transition-delay: calc(var(--reveal-step-stagger) * 2);
   }
   .htp.is-pinned.is-entered .htp__demo {
-    transition: opacity var(--duration-htp-card) var(--reveal-ease), translate var(--duration-htp-card) var(--reveal-ease),
-      rotate var(--duration-htp-card) var(--reveal-ease), scale var(--duration-htp-card) var(--reveal-ease);
+    transition: opacity var(--htp-card-duration) var(--reveal-ease), translate var(--htp-card-duration) var(--reveal-ease),
+      rotate var(--htp-card-duration) var(--reveal-ease), scale var(--htp-card-duration) var(--reveal-ease);
     transition-delay: var(--reveal-main-delay);
   }
   .htp.is-pinned.is-entered .htp-card--live > * {
     transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease);
-    transition-delay: calc(var(--reveal-main-delay) + var(--delay-htp-card-content) + var(--n, 0) * var(--reveal-item-stagger));
+    transition-delay: calc(var(--reveal-main-delay) + var(--htp-card-content-delay) + var(--n, 0) * var(--reveal-item-stagger));
   }
   .htp.is-pinned.is-entered .htp-card--live > :nth-child(2) { --n: 1; }
   .htp.is-pinned.is-entered .htp-card--live > :nth-child(3) { --n: 2; }
   .htp.is-pinned.is-entered .htp__progress {
     transition: scale var(--reveal-item-duration) var(--reveal-ease);
-    transition-delay: calc(var(--delay-htp-steps) + var(--n, 0) * var(--reveal-item-stagger));
+    transition-delay: calc(var(--htp-steps-delay) + var(--n, 0) * var(--reveal-item-stagger));
   }
   .htp.is-pinned.is-entered .htp__level-heading,
   .htp.is-pinned.is-entered .htp__level-more {
     transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease);
-    transition-delay: calc(var(--delay-htp-steps) + var(--reveal-item-stagger) * 2 + var(--n, 0) * var(--reveal-item-stagger));
+    transition-delay: calc(var(--htp-steps-delay) + var(--reveal-item-stagger) * 2 + var(--n, 0) * var(--reveal-item-stagger));
   }
   .htp.is-pinned .htp__level:nth-child(2) { --n: 1; }
   .htp.is-pinned .htp__level:nth-child(3) { --n: 2; }
@@ -318,7 +330,7 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
     width: 100%;
-    padding-top: calc(var(--size-htp-progress) + var(--space-4));
+    padding-top: calc(var(--htp-progress-height) + var(--space-4));
   }
   .htp.is-pinned .htp__level { grid-area: 1 / 1; }
   .htp.is-pinned .htp__level .htp__level-heading { transition: opacity var(--duration-fast) var(--ease-exit); }

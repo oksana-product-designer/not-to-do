@@ -1,6 +1,8 @@
 /* Screen 1 · Hero. Headline, sub, buttons, and the scroll cue at the bottom.
    The text block is centered in the screen; the cue sits near the bottom edge. */
 .hero {
+  --hero-actions-scale: 0.94; /* the button row grows from this size */
+  --hero-cue-offset: 40px; /* hero scroll cue distance from the bottom edge of the screen (set by Oksana; between the 32 and 48 steps) */
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
@@ -35,13 +37,13 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: var(--offset-hero-cue);
+  bottom: var(--hero-cue-offset);
   width: fit-content;
   margin-inline: auto;
 }
 /* Tablet: the Spline badge (bottom right) would cover the arrow, so the cue sits higher */
 @media (min-width: 768px) and (max-width: 1279px) {
-  .hero__cue { bottom: var(--offset-hero-cue-tablet); }
+  .hero { --hero-cue-offset: 96px; } /* lifted above the "Built with Spline" badge in the bottom right */
 }
 
 /* Entrance. hero.js splits the headline into words and puts the state classes on .hero:
@@ -67,7 +69,7 @@
     translate: 0 var(--reveal-item-shift);
     filter: blur(var(--reveal-item-blur));
   }
-  .hero.is-hero-ready:not(.is-hero-in) .hero__actions { scale: var(--scale-hero-item); }
+  .hero.is-hero-ready:not(.is-hero-in) .hero__actions { scale: var(--hero-actions-scale); }
   .js .hero__word > span { transform-origin: left bottom; }
 
   /* During */

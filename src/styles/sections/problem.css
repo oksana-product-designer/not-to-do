@@ -3,6 +3,7 @@
    Entrance: the hero headline's word-by-word rise, triggered by scroll (problem.js).
    Without JS or with reduced motion everything is fully shown. */
 .problem {
+  --problem-measure: 16em; /* statement line length: each sentence is one line group */
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
@@ -28,7 +29,7 @@
   font-size: var(--text-statement);
   letter-spacing: var(--tracking-display);
 }
-.problem__line { display: block; max-width: var(--measure-problem); margin-inline: auto; text-wrap: balance; }
+.problem__line { display: block; max-width: var(--problem-measure); margin-inline: auto; text-wrap: balance; }
 /* Second line group ("We did some research. You don't.") lands grey, not black (Oksana). */
 .problem__line--muted { color: var(--color-text-subtle); }
 

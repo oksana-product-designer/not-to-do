@@ -60,15 +60,22 @@ a { color: inherit; }
 main { position: relative; z-index: var(--z-content); }
 
 .button {
+  --button-primary-bg: var(--color-accent-brand);
+  --button-secondary-bg: var(--color-surface-neutral);
+  --button-disabled-text: var(--color-text-secondary);
+  --button-padding-x: var(--space-6); /* 32px */
+  --button-gap: var(--space-2); /* 8px between icon and label */
+  --button-icon-size: 24px;
+  --button-icon-stroke: 1.5px;
   /* Button component, as in the Figma UI Kit (Primary by default; --secondary and --outlined variants below).
      Pill, 56px tall, 32px sides, Inter Medium 14/20 in Main Black, an optional 24px icon 8px before the label.
      Hover and pressed: a Main Black overlay on the fill (10%, 20%), drawn as an inset shadow so it fades. Disabled: Greyish fill, muted label (text-secondary). */
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--gap-button);
+  gap: var(--button-gap);
   min-height: var(--size-button-height);
-  padding: 0 var(--padding-button-x);
+  padding: 0 var(--button-padding-x);
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   background-color: var(--button-primary-bg);
@@ -81,7 +88,7 @@ main { position: relative; z-index: var(--z-content); }
   cursor: pointer;
   transition: box-shadow var(--duration-micro) var(--ease-enter);
 }
-.button svg { width: var(--size-button-icon); height: var(--size-button-icon); fill: none; stroke: currentColor; stroke-width: var(--stroke-button-icon); }
+.button svg { width: var(--button-icon-size); height: var(--button-icon-size); fill: none; stroke: currentColor; stroke-width: var(--button-icon-stroke); }
 .button--secondary { background-color: var(--button-secondary-bg); }
 .button--outlined { background-color: transparent; border-color: var(--color-border-strong); }
 @media (hover: hover) {
@@ -99,7 +106,9 @@ main { position: relative; z-index: var(--z-content); }
 /* 3D scene layer: fixed behind everything. The image shows first, the canvas fades in over it. */
 .scene { position: fixed; inset: 0; z-index: var(--z-scene); overflow: hidden; pointer-events: none; }
 .scene__fallback, .scene__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.scene__fallback { height: var(--size-scene-fallback); object-fit: cover; object-position: center top; will-change: transform; }
+.scene__fallback {
+  --scene-fallback-height: 200%; /* image is taller than the screen so it can slide with scroll */
+  height: var(--scene-fallback-height); object-fit: cover; object-position: center top; will-change: transform; }
 .scene__canvas { opacity: 0; transition: opacity var(--duration-crossfade) var(--ease-standard); }
 .scene.is-loaded .scene__canvas { opacity: 1; }
 .scene iframe { pointer-events: none; }
@@ -110,6 +119,8 @@ main { position: relative; z-index: var(--z-content); }
 /* Scroll cue: plain text with a down arrow, gently bobbing. Shared by the intro ("Scroll down")
    and the hero ("Scroll down. Slowly is fine."). Each section places it; this is how it looks. */
 .scroll-cue {
+  --cue-icon-size: 16px; /* arrow next to "Scroll down" */
+  --cue-float-shift: 6px; /* how far the Scroll label bobs */
   color: inherit;
   font-size: var(--text-small);
   font-weight: var(--weight-medium);
@@ -122,8 +133,8 @@ main { position: relative; z-index: var(--z-content); }
   min-height: var(--size-touch-target);
   padding: var(--space-2) var(--space-5);
 }
-.scroll-cue svg { width: var(--size-hint-icon); height: var(--size-hint-icon); fill: none; stroke: currentColor; stroke-width: var(--size-stroke); stroke-linecap: round; stroke-linejoin: round; }
-@keyframes scroll-cue-float { from { transform: translateY(calc(var(--shift-hint-float) * -1)); } to { transform: translateY(var(--shift-hint-float)); } }
+.scroll-cue svg { width: var(--cue-icon-size); height: var(--cue-icon-size); fill: none; stroke: currentColor; stroke-width: var(--size-stroke); stroke-linecap: round; stroke-linejoin: round; }
+@keyframes scroll-cue-float { from { transform: translateY(calc(var(--cue-float-shift) * -1)); } to { transform: translateY(var(--cue-float-shift)); } }
 @media (prefers-reduced-motion: no-preference) {
   .js .scroll-cue__inner { animation: scroll-cue-float var(--duration-hint-float) ease-in-out infinite alternate; }
 }
@@ -132,8 +143,8 @@ main { position: relative; z-index: var(--z-content); }
    Used by the intro wisps; kept as a shared component for later cloud layers.
    Each user sizes and places it; this is only the shape and its color. */
 .cloud-puff {
-  --puff: var(--mist);
-  --puff-edge: var(--mist-edge);
+  --puff: color-mix(in srgb, var(--color-surface-default) 95%, transparent); /* cloud wisps in front of the intro text */
+  --puff-edge: color-mix(in srgb, var(--color-surface-default) 0%, transparent);
   display: block;
   width: 100%;
   height: 100%;
@@ -147,12 +158,14 @@ main { position: relative; z-index: var(--z-content); }
 /* Word window: one word of a title that rises through its own invisible window (hero, Problem, How to play).
    The outer span is the window; the inner span is the part that moves. Each section adds the motion. */
 .word-window {
+  --word-room-x: 0.06em; /* word window (.word-window): side room for the tilt */
+  --word-room-y: 0.14em; /* word window: room below for descenders (g, p, y) */
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
   /* room for descenders and the tilt, so the window does not cut them */
-  padding: 0 var(--size-word-room-x) var(--size-word-room-y);
-  margin: 0 calc(var(--size-word-room-x) * -1) calc(var(--size-word-room-y) * -1);
+  padding: 0 var(--word-room-x) var(--word-room-y);
+  margin: 0 calc(var(--word-room-x) * -1) calc(var(--word-room-y) * -1);
 }
 .word-window > span { display: inline-block; transform-origin: left bottom; }
 

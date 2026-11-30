@@ -2,7 +2,21 @@
    Default (no JS, or reduced motion): all four parts are plain stacked text on one screen.
    Staged (JS + motion welcome): the section is tall, the stage is pinned, and the
    parts share one spot and swap as the reader scrolls. */
-.intro { position: relative; color: var(--color-text-primary); text-align: center; }
+.intro {
+  --intro-display-size: clamp(3.5rem, 1rem + 11vw, 12rem); /* intro parts (fluid, intro only) */
+  --intro-static-size: clamp(2.75rem, 1.5rem + 5vw, 6rem); /* intro lines without JS or with reduced motion (fluid, intro only) */
+  --intro-part-out-duration: 200ms; /* the old part giving way */
+  --intro-hint-fade-duration: 250ms;
+  --intro-hint-delay: 300ms; /* Scroll label appears just after load */
+  --intro-mist-opacity: 0.8; /* translucent, so covered letters still read */
+  --intro-wisp-width: 80vw;
+  --intro-wisp-height: 30vh;
+  --intro-wisp-drift-duration: 16s; /* slow sideways sway, on top of the scroll motion */
+  --intro-wisp-drift-shift: 3vw;
+  --intro-scroll-length: 440vh; /* scroll distance while the intro is pinned (4 parts x 110vh) */
+  --intro-part-shift: 30px; /* how far a part rises as it is revealed */
+  --intro-part-blur: 8px; /* blur that clears during the reveal */
+  position: relative; color: var(--color-text-primary); text-align: center; }
 
 .intro__stage {
   position: relative;
@@ -17,7 +31,7 @@
 
 .intro__lines {
   font-family: var(--font-display);
-  font-size: var(--text-intro);
+  font-size: var(--intro-static-size);
   line-height: var(--line-height-display);
   letter-spacing: var(--tracking-display);
 }
@@ -67,24 +81,24 @@
 
 @keyframes intro-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes intro-part-in {
-  from { opacity: 0; transform: translateY(var(--shift-intro-part)); filter: blur(var(--blur-intro-part)); }
+  from { opacity: 0; transform: translateY(var(--intro-part-shift)); filter: blur(var(--intro-part-blur)); }
   to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 @keyframes intro-part-out { from { opacity: 1; } to { opacity: 0; } }
-@keyframes wisp-drift { from { transform: translateX(calc(var(--shift-wisp-drift) * -1)); } to { transform: translateX(var(--shift-wisp-drift)); } }
+@keyframes wisp-drift { from { transform: translateX(calc(var(--intro-wisp-drift-shift) * -1)); } to { transform: translateX(var(--intro-wisp-drift-shift)); } }
 
 /* Staged mode */
 @media (prefers-reduced-motion: no-preference) {
-  .js .intro { height: calc(100vh + var(--length-intro-scroll)); height: calc(100svh + var(--length-intro-scroll)); }
+  .js .intro { height: calc(100vh + var(--intro-scroll-length)); height: calc(100svh + var(--intro-scroll-length)); }
   .js .intro__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 
-  .js .intro__lines { display: grid; width: 100%; font-size: var(--text-display); }
+  .js .intro__lines { display: grid; width: 100%; font-size: var(--intro-display-size); }
 
   /* Every part sits in the same spot and is hidden until intro.js marks it.
      is-in: the reveal (fade, rise, blur clearing). is-out: a quick fade as it gives way. */
   .js .intro__part { grid-area: 1 / 1; align-self: center; opacity: 0; will-change: transform, opacity, filter; }
   .js .intro__part.is-in { animation: intro-part-in var(--duration-part-in) var(--ease-enter) var(--delay-part-in) both; }
-  .js .intro__part.is-out { animation: intro-part-out var(--duration-part-out) var(--ease-exit) both; }
+  .js .intro__part.is-out { animation: intro-part-out var(--intro-part-out-duration) var(--ease-exit) both; }
 
   /* Lingering: the reader has scrolled past the intro but the last lines are still playing.
      The text stays on screen while the page and the camera move on; the hero headline waits.
@@ -97,23 +111,23 @@
   /* Cloud wisps in front of the text, so the lines look like they float among clouds.
      scroll.js moves each wisp up with the intro scroll (the outer span);
      the inner span sways sideways on its own. */
-  .js .intro__mist { display: block; position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: var(--opacity-mist); }
-  .js .intro__wisp { position: absolute; top: 50%; width: var(--size-wisp-w); height: var(--size-wisp-h); margin-top: calc(var(--size-wisp-h) / -2); will-change: transform; }
+  .js .intro__mist { display: block; position: absolute; inset: 0; pointer-events: none; overflow: hidden; opacity: var(--intro-mist-opacity); }
+  .js .intro__wisp { position: absolute; top: 50%; width: var(--intro-wisp-width); height: var(--intro-wisp-height); margin-top: calc(var(--intro-wisp-height) / -2); will-change: transform; }
   /* The cloud shape itself is the shared .cloud-puff (base.css); here it only sways. */
-  .js .intro__wisp > span { animation: wisp-drift var(--duration-wisp-drift) ease-in-out infinite alternate; }
+  .js .intro__wisp > span { animation: wisp-drift var(--intro-wisp-drift-duration) ease-in-out infinite alternate; }
   .js .intro__wisp--1 { left: -22vw; }
   .js .intro__wisp--2 { right: -26vw; }
-  .js .intro__wisp--2 > span { animation-delay: calc(var(--duration-wisp-drift) / -3); }
+  .js .intro__wisp--2 > span { animation-delay: calc(var(--intro-wisp-drift-duration) / -3); }
   .js .intro__wisp--3 { left: -8vw; }
   .js .intro__wisp--3 > span { animation-direction: alternate-reverse; }
   .js .intro__wisp--4 { right: -18vw; }
-  .js .intro__wisp--4 > span { animation-delay: calc(var(--duration-wisp-drift) / -2); }
+  .js .intro__wisp--4 > span { animation-delay: calc(var(--intro-wisp-drift-duration) / -2); }
 
   /* Scroll label: floats in the middle of the empty sky until the first scroll */
   .js .intro__hint { bottom: auto; top: 50%; transform: translate(-50%, -50%); }
   .js .intro__hint .scroll-cue__inner {
     animation:
-      intro-fade-in var(--duration-intro-hint-fade) var(--ease-standard) var(--duration-intro-hint-delay) backwards,
+      intro-fade-in var(--intro-hint-fade-duration) var(--ease-standard) var(--intro-hint-delay) backwards,
       scroll-cue-float var(--duration-hint-float) ease-in-out infinite alternate;
   }
 }

@@ -4,6 +4,10 @@
    gap between parts (--gap-section-group), and the content appears in place once the section is at the top
    (day.js): title words rise, the sub settles, the columns follow left to right while their times tick. */
 .day {
+  --day-cloud-bridge: 80vh; /* scroll between the two sections where the camera sinks into the clouds (3D scene only) */
+  --day-fade-height: 40vh; /* soft cloud-white edge above Full day: it rises out of the clouds */
+  --day-time-col: 4rem; /* phones: width of the time column, so the events line up */
+  --day-columns-height: 420px; /* height of the five columns */
   position: relative;
   min-height: 100vh; /* at least a full screen, so it can cover the whole scene (and the scene can pause) */
   min-height: 100lvh; /* the screen with the phone's address bar hidden: no strip below it when the bar slides away */
@@ -41,15 +45,15 @@
   left: 0;
   right: 0;
   bottom: 100%;
-  height: var(--size-day-fade);
+  height: var(--day-fade-height);
   background: linear-gradient(to bottom, var(--color-surface-cloud-clear), var(--color-surface-default));
   pointer-events: none;
 }
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
-  .js .day { margin-top: var(--length-cloud-bridge); }
+  .js .day { margin-top: var(--day-cloud-bridge); }
   /* the 3D scene did not load (or not yet): fill the stretch with cloud white instead of the static image */
   .js .scene:not(.is-loaded) ~ main .day::before {
-    height: calc(var(--length-cloud-bridge) + var(--size-day-fade));
+    height: calc(var(--day-cloud-bridge) + var(--day-fade-height));
     background: linear-gradient(to bottom, var(--color-surface-cloud), var(--color-surface-default));
   }
 }
@@ -61,7 +65,7 @@
   /* one shared set of rows for all five columns (each column is a subgrid), so labels, times, events,
      and lines line up across the row whatever their length */
   grid-template-rows: auto 1fr auto auto;
-  min-height: var(--size-day-height);
+  min-height: var(--day-columns-height);
   padding: 0;
   list-style: none;
 }
@@ -98,7 +102,7 @@
   .day__moments { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(5, 1fr); min-height: 0; }
   .day__moment {
     grid-row: auto;
-    grid-template-columns: var(--size-day-time-col) minmax(0, 1fr);
+    grid-template-columns: var(--day-time-col) minmax(0, 1fr);
     grid-template-rows: none;
     grid-template-areas: "time label" "time event" "time line";
     align-content: center;

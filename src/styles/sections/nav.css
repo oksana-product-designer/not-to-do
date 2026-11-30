@@ -3,6 +3,8 @@
    Phone (under 768px): wordmark · Start avoiding · Menu; the menu opens a panel under the pill.
    When it shows: intro.js (class is-shown, after the intro). How it shows: this file. */
 .nav {
+  --nav-link-current: var(--color-text-primary);
+  --nav-wordmark-size: 1.5rem; /* header wordmark, Imbue: 24px */
   position: fixed;
   top: var(--nav-inset-top);
   left: 0;
@@ -29,7 +31,7 @@
   margin-right: auto;
   padding-left: var(--space-4); /* even padding on the pill keeps the centered links truly centered */
   font-family: var(--font-display);
-  font-size: var(--text-wordmark);
+  font-size: var(--nav-wordmark-size);
   line-height: var(--line-height-tight);
   color: var(--color-text-primary);
   text-decoration: none;
