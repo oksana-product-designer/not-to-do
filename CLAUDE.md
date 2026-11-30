@@ -41,9 +41,10 @@ src/
   scroll.js                 GSAP ScrollTrigger: maps scroll progress to camera poses
   intro.js                  intro screen: line reveal, scroll hint, skip
   cover.js                  pauses the 3D scene while white sections (Full day) cover the screen
+  config.js                 values only JavaScript reads (timings, shares), as plain constants
   data/ways-out.js          Ways out copy: tasks and suggestions (vite.config.js builds the lists into index.html)
   styles/
-    tokens.css              design tokens (CSS custom properties). Only place raw values live
+    tokens.css              design tokens: scales, shared values, colors (CSS custom properties)
     base.css                reset, typography, layout primitives
     sections/*.css          one file per section, named after the section id
 public/
@@ -56,8 +57,12 @@ design/
 
 ## Design system
 
-- All colors, type sizes, spacing, radii, shadows and durations come from `tokens.css`. Never hard-code a value in a section file.
-- Need a new value? Add a token, name it by role (`--color-accent-brand`), and tell me.
+- Where a value lives (decided 2026-11-30):
+  - `tokens.css`: the scales (type, space, radius, motion, z), every color, and any value read by two or more files. A value read by CSS and JavaScript also stays here; JavaScript reads it through `tokenMs` / `tokenNumber` in `tokens.js`.
+  - A value only one section reads: a custom property at the top of that section's CSS file, on the section's root selector, named after the section (`--ways-row-height`) or its role. Screen-size differences are media-query overrides of the same property, never `-phone` / `-tablet` names.
+  - A value only JavaScript reads: a constant in `src/config.js`.
+  - Colors always come from `tokens.css`; never write a raw color in a section file. Every property has a reader.
+- Need a new value? Put it where its readers are (above), name it by role (`--color-accent-brand`), and tell me.
 - Starting tokens are approximate, sampled from the app screenshot. Confirm with me before treating them as final:
   - Card surface white, radius 24px, soft shadow
   - Activity yellow `#FACC15`
@@ -71,8 +76,8 @@ design/
   - Inter: everything else (paragraphs, subtitles, labels, buttons, nav, chips). Tokens `--font-text`.
   - Load only the weights in use, with `display=swap`, and preconnect to fonts.gstatic.com.
   - Set fallback stacks with similar metrics so text doesn't jump when the fonts load.
-- Spacing on a 4px base: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
-- Type scale (tokens in `tokens.css`): base 16px, ratio 1.25, fixed sizes, one step down on phones. Hero H1 96/44, Problem statement 80/44, H2 64/40 (Imbue); H3 24/20, body large 20/18, body 16, small 14, caption 12 (Inter). Only the intro text stays fluid.
+- Spacing on a 4px base: 4, 8, 12, 16, 24, 32, 48, 64, 96.
+- Type scale (tokens in `tokens.css`): base 16px, ratio 1.25, fixed sizes, one step down on phones. Hero H1 96/44, Problem statement 80/44, H2 64/40 (Imbue); H3 24/20, body 16, small 14, caption 12 (Inter). Display numbers (Imbue, desktop / tablet / phone): `--text-number-s` 40/40/32, `-m` 64/48/32, `-l` 128/128/64, `-xl` 160/120/80. Only the intro text stays fluid.
 - Breakpoints: 390 (phone), 768 (tablet), 1280 (desktop), 1440 (wide). Build mobile first.
 - Log any design decision that changes tokens, layout or copy in `design/decisions.md`.
 
@@ -93,7 +98,7 @@ Spacing
 
 Appearance
 - Content appears in place, once the section has arrived at the top of the screen (ScrollTrigger `start: 'top 2px'`), never while it is still rising or sliding in.
-- Order: 1. title words rise through their windows (`.word-window`, `--stagger-hero-word`); 2. the sub settles (fade, `--shift-hero-item` rise, `--blur-hero-item` clearing) two `--stagger-hero-step` later; 3. the main element starts at `--delay-section-main`, while the words are still rising; 4. repeated items (steps, columns, rows) follow in reading order, `--stagger-section-item` apart. Durations and easing: the hero tokens (`--duration-hero-word`, `--duration-hero-item`, `--ease-hero`).
+- Order: 1. title words rise through their windows (`.word-window`, `--reveal-word-stagger`); 2. the sub settles (fade, `--reveal-item-shift` rise, `--reveal-item-blur` clearing) two `--reveal-step-stagger` later; 3. the main element starts at `--reveal-main-delay`, while the words are still rising; 4. repeated items (steps, columns, rows) follow in reading order, `--reveal-item-stagger` apart. Durations and easing: the reveal tokens (`--reveal-word-duration`, `--reveal-item-duration`, `--reveal-ease`).
 - Scrolling back up out of the section resets it, so it plays again. Any JS motion (ticking numbers, counters) restarts cleanly and always lands on the real final value.
 - Nothing shows before its item: every rule, border, background or decoration belongs to the element that animates in, never to a wrapper that stays visible.
 - The hidden "before" state only applies once the section's JS runs with motion allowed (a ready class such as `is-day-ready`). No JS or `prefers-reduced-motion`: everything final, no motion.
