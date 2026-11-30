@@ -18,7 +18,7 @@
   gap: var(--space-2);
   min-height: var(--size-nav-height);
   padding: var(--space-2);
-  background: var(--color-nav-surface);
+  background: var(--color-surface-default);
   border-radius: var(--radius-button);
   box-shadow: var(--shadow-card);
 }
@@ -31,7 +31,7 @@
   font-family: var(--font-display);
   font-size: var(--text-wordmark);
   line-height: var(--line-height-tight);
-  color: var(--color-text);
+  color: var(--color-text-primary);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -43,14 +43,14 @@
   min-height: var(--size-touch-target);
   padding-inline: var(--space-3);
   border-radius: var(--radius-button);
-  color: var(--color-nav-link);
+  color: var(--color-text-secondary);
   font-size: var(--text-small);
   font-weight: var(--weight-medium);
   text-decoration: none;
   white-space: nowrap;
   transition: color var(--duration-fast) var(--ease-standard);
 }
-.nav__link[href]:hover, .nav__link[aria-current] { color: var(--color-nav-link-current); }
+.nav__link[href]:hover, .nav__link[aria-current] { color: var(--nav-link-current); }
 .nav__link[aria-current] { text-decoration: underline; text-underline-offset: var(--space-1); }
 .nav__cta { min-height: var(--size-button-compact-height); padding-inline: var(--padding-button-compact-x); } /* the Primary button, shorter to fit the header pill */
 /* Log in sits next to Start avoiding. Phones: it lives in the Menu panel instead. */
@@ -64,7 +64,7 @@
   border: 0;
   border-radius: var(--radius-button);
   background: transparent;
-  color: var(--color-text);
+  color: var(--color-text-primary);
   font-size: var(--text-small);
   font-weight: var(--weight-medium);
   cursor: pointer;
@@ -75,7 +75,7 @@
   left: 0;
   right: 0;
   padding: var(--space-2);
-  background: var(--color-nav-surface);
+  background: var(--color-surface-default);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
