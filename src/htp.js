@@ -7,7 +7,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenNumber } from './tokens.js';
 import { WIPE_SMOOTHING } from './wipe.js';
-import { addLanding } from './landing.js';
+import { addLanding, entranceDone } from './landing.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -135,6 +135,8 @@ export function initHtp() {
     at: () => trigger.start,
     range: () => trigger.end - trigger.start,
     active: () => section.classList.contains('is-pinned'),
+    ready: entranceDone(section, { started: 'is-entered' }), // the hero's rule: the hold counts from when it has fully appeared
+    minToken: '--duration-landing-min-hero',
   });
 
   // Leaving (on the way to Full day): the stage fades and drifts up as the clouds thicken. Scrubbed and

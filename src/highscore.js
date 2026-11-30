@@ -10,7 +10,7 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenMs } from './tokens.js';
 import { setFallbackShift } from './scene.js';
-import { addLanding } from './landing.js';
+import { addLanding, entranceDone } from './landing.js';
 
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 // The big number counts in minutes and keeps both parts while it counts (0h 00m ... 47h 30m). Each stat counts in
@@ -56,8 +56,10 @@ export function initHighScore() {
 
   const play = () => {
     const id = ++run;
-    section.classList.add('is-hs-in');
+    section.classList.add('is-hs-in', 'is-counting');
     const stepMs = tokenMs('--stagger-hero-step', 120);
+    const countsEnd = Math.max(stepMs + tokenMs('--duration-hs-count', 1600), tokenMs('--delay-section-main', 240) + (counters.length - 2) * tokenMs('--stagger-section-item', 70) + tokenMs('--duration-hs-stat-count', 900));
+    setTimeout(() => { if (id === run) section.classList.remove('is-counting'); }, countsEnd + 50); // every count has landed
     setTimeout(() => { if (id === run) count(counters[0], true, tokenMs('--duration-hs-count', 1600), id); }, stepMs);
     const main = tokenMs('--delay-section-main', 240);
     const stagger = tokenMs('--stagger-section-item', 70);
@@ -67,7 +69,7 @@ export function initHighScore() {
   };
   const reset = () => {
     run++;
-    section.classList.remove('is-hs-in');
+    section.classList.remove('is-hs-in', 'is-counting');
     counters.forEach(zero);
   };
 
@@ -83,5 +85,7 @@ export function initHighScore() {
   addLanding({
     at: () => Math.round(section.getBoundingClientRect().top + window.scrollY),
     range: () => section.offsetHeight,
+    ready: entranceDone(section, { started: 'is-hs-in' }), // the hero's rule: the hold counts from when it has fully appeared
+    minToken: '--duration-landing-min-hero',
   });
 }

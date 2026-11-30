@@ -593,3 +593,19 @@ Your choice, after the token migration measured Ways out's task names on desktop
 - Also: a scroll that stopped exactly on a resting point and then went on was not counted as crossing it (seen in the log). It is now.
 - Checked (test browser, 1440x900 and 1050x987): swipe stops hero to High score; scrolling switches off at the crossing and back on after the hold; a swipe up during the hold scrolls up; Page Down stops and holds; the glide out of Full day and Ways out unchanged; production build. Not checked by me: a real trackpad (only the reader can).
 
+
+## 2026-11-30 · One muted text role: the sky role is removed
+
+Your call: one muted text role for the whole page, no role kept for a single section. `--color-text-secondary-sky` and its primitive `--color-gray-800` (`#263040`) are removed; Ways out's task names read `--color-text-secondary` (`#4b5563`) again. The entry above stays as history.
+- Measured again (task names only, text hidden, darkest 1% of the pixels behind each name; screenshots `design/screenshots/ways-taskcontrast-1440x900.png` and `-390x844.png`):
+  - 1440x900, on the 3D sky: 2.98:1 on the top row (darkest blue `#63a8e7`), rising to 6.23:1 on the lowest row. Six of ten rows are under 4.5:1.
+  - 390x844, on the pale sky: 5.16:1 or better.
+  - 390x844, over the hills of the static image (the four bottom rows at the resting point): 1.86:1 to 2.93:1. This was already failing with the slate (3.27:1 at the darkest grass) and fails with Main Black too (4.36:1).
+- Not committed: below 4.5:1, so waiting for your choice between darkening `--color-gray-500` once more (A) and Main Black for the task names (B).
+
+## 2026-11-30 · Every section holds by the hero's rule
+
+- Log from the browser pane (real trackpad), after the hold switched scrolling off: the hold now stopped the swipe's momentum on Full day and Ways out, but let go after exactly 1 s, and the next swipe came 70 ms later. A 1 s hold counted from arrival was too short to feel like a hold, while the section was still appearing.
+- The hero's rule: its hold lasts until it has fully appeared, then --duration-landing-min-hero (500 ms). Every section with an entrance now does the same (entranceDone in landing.js): How to play, Full day, Ways out, High score. Fully appeared = none of its entrance animations still runs; Full day's clock and High score's numbers flag is-counting until they land; Ways out's entrance ends as its loop starts (its bubble and lit rows are not part of it). Problem has no timed entrance (it appears with the scroll) and keeps its 1 s.
+- Measured holds after a swipe arrives (1050x987 / 1440x900): How to play 2.5 s, Full day 2.4 s, Ways out 2.6 / 2.4 s, High score 2.3 s; hero 1.4 / 1.6 s, Problem 1.1 / 1.2 s.
+

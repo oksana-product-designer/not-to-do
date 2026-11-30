@@ -16,8 +16,7 @@
   --color-gray-100: #e9e9f4;
   --color-gray-200: #e6e6ea;
   --color-gray-400: #888888;
-  --color-gray-500: #4b5563;               
-  --color-gray-800: #263040;               /* dark slate, for small muted text on the darkest blues of the sky */
+  --color-gray-500: #4b5563;               /* darkened from #6b7280 so muted text passes AA on white and on most of the sky (Oksana, 2026-11-30) */
   --color-gray-900: #111827;
   --color-blue-50: #f3f7fc;
   --color-blue-100: #eaf3ff;
@@ -33,8 +32,7 @@
 
   /* Tier 2 · Semantic roles */
   --color-text-primary: var(--color-gray-900);
-  --color-text-secondary: var(--color-gray-500);  /* muted text, on white and on most of the sky */
-  --color-text-secondary-sky: var(--color-gray-800); /* muted text where the sky is darkest: Ways out's task names (text-secondary measured 3:1 there) */
+  --color-text-secondary: var(--color-gray-500);  /* the one muted text role, on white and on the sky */
   --color-text-subtle: var(--color-gray-400);     /* large text only: about 3.2:1 on cloud white (AA large needs 3:1) */
   --color-text-inverse: var(--color-white);
   --color-surface-default: var(--color-white);
@@ -187,7 +185,7 @@
 
   /* Landings (landing.js): every section's resting point holds a downward scroll this long */
   --duration-landing-min: 1000ms;          /* at least this long, even if the reader scrolls again */
-  --duration-landing-min-hero: 500ms;      /* the hero's own rest, counted from when its headline starts appearing */
+  --duration-landing-min-hero: 500ms;      /* the hero's rule, used by every section with an entrance: the hold lasts until it has fully appeared, then this long */
   --duration-landing-max: 3000ms;          /* never longer, even if the same gesture keeps coming */
   --duration-landing-wait: 8000ms;         /* a section that is not ready yet (the hero still arriving) is waited for at most this long */
   --duration-landing-quiet: 220ms;         /* no scroll input for this long = the gesture has ended */

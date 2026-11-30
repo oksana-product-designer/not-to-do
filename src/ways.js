@@ -12,7 +12,7 @@
 // Reduced motion and no JS: none of this runs; the page shows the still state (total shown, first pair lit).
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenMs, tokenNumber } from './tokens.js';
-import { addLanding, exitGlide } from './landing.js';
+import { addLanding, exitGlide, entranceDone } from './landing.js';
 
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const px = (el, name) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
@@ -338,6 +338,10 @@ export function initWays() {
   addLanding({
     at: () => (pin ? Math.round(pin.start) : Math.round(section.getBoundingClientRect().top + window.scrollY)),
     range: () => section.offsetHeight,
+    // The hero's rule: the rows' entrance ends as the loop starts (is-ways-looping); after that only the count may
+    // still run. The bubble follows the pointer and the rows light up on their own: neither is part of the entrance.
+    ready: entranceDone(section, { started: 'is-ways-looping', ignore: '.ways__bubble, .ways__window' }),
+    minToken: '--duration-landing-min-hero',
   });
   // Leaving for High score: Ways out stays pinned while High score rises underneath it, and its content fades and
   // drifts up with the scroll (the same exit as Full day); on phones its pale sky fades too (ways.css), uncovering

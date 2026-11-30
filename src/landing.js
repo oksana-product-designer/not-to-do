@@ -174,3 +174,20 @@ export function exitGlide() {
   };
 }
 
+// The hero's rule for every section with an entrance: the hold counts from when the section has fully appeared.
+// Pass as a landing's ready, with minToken '--duration-landing-min-hero'. Appeared = its entrance has started
+// (the started class is on) and none of its entrance animations is still running; a section that counts up in JS
+// (Full day's clock, High score's numbers) carries is-counting until the count lands. Endless motion (Ways out's
+// loops) and the parts in ignore (motion that follows the pointer) do not count.
+export function entranceDone(section, { started, ignore = null }) {
+  return () => {
+    if (!section.classList.contains(started) || section.classList.contains('is-counting')) return false;
+    return !section.getAnimations({ subtree: true }).some((a) => {
+      const timing = a.effect && a.effect.getComputedTiming();
+      if (!timing || !Number.isFinite(timing.endTime)) return false;
+      if (ignore && a.effect.target && a.effect.target.closest && a.effect.target.closest(ignore)) return false;
+      return (a.playState === 'running' || a.pending) && (a.currentTime ?? 0) < timing.endTime;
+    });
+  };
+}
+

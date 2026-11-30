@@ -11,7 +11,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenMs, tokenNumber } from './tokens.js';
 import { coverScreen, recheckCover } from './cover.js';
-import { addLanding, exitGlide } from './landing.js';
+import { addLanding, exitGlide, entranceDone } from './landing.js';
 
 const toMinutes = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 const toClock = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
@@ -35,6 +35,8 @@ export function initDay() {
   addLanding({
     at: () => (pin ? Math.round(pin.start) : Math.round(section.getBoundingClientRect().top + window.scrollY)),
     range: () => section.offsetHeight,
+    ready: entranceDone(section, { started: 'is-day-in' }), // the hero's rule: the hold counts from when it has fully appeared
+    minToken: '--duration-landing-min-hero',
   });
 
   // Leaving (on the way to Ways out): Full day stays pinned in place while Ways out rises underneath it, and the
@@ -108,7 +110,7 @@ export function initDay() {
 
   const play = () => {
     const id = ++run;
-    section.classList.add('is-day-in');
+    section.classList.add('is-day-in', 'is-counting');
     const start = tokenMs('--delay-day-columns', 240);
     const stagger = tokenMs('--stagger-day', 70);
     const ms = tokenMs('--duration-day-tick', 1200);
@@ -116,10 +118,11 @@ export function initDay() {
       if (i === 0) return; // 09:00 does not tick
       setTimeout(() => { if (id === run) tick(el, toMinutes(finals[i - 1]), toMinutes(finals[i]), ms, id); }, start + i * stagger);
     });
+    setTimeout(() => { if (id === run) section.classList.remove('is-counting'); }, start + (times.length - 1) * stagger + ms + 50); // the last time has landed
   };
   const reset = () => {
     run++;
-    section.classList.remove('is-day-in');
+    section.classList.remove('is-day-in', 'is-counting');
     rewind();
   };
 
