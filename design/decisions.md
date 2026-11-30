@@ -578,3 +578,10 @@ Your choice, after the token migration measured Ways out's task names on desktop
 - New primitive `--color-gray-800` `#263040` (the slate How to play and Ways out used before) and a new role `--color-text-secondary-sky` that reads it. Only `.ways__task` uses it; "and counting", How to play's inactive steps and High score's label and captions keep `--color-text-secondary` (they measured 4.6:1 or better).
 - Measured again on the real sky: task names 5.25:1 lowest, 7.32:1 median at 1440x900. Passes. Phones: median 11.09:1; the lowest rows sat over the hills in that capture, as before.
 - Computed color diff against the previous build: only the task names' color changed (360 elements, every copy of the list). Screenshots `design/screenshots/tokens-skyrole-ways-*`.
+
+## 2026-11-30 · Leaving Full day or Ways out takes a deliberate scroll
+
+- Problem (seen on the page): Full day was still easy to scroll past. Its resting point holds for 1 s, and after that the glide added earlier today carried even a tiny nudge all the way to Ways out.
+- Now: when a scroll stops inside the fade, the page glides on only if the scroll carried the fade past --ratio-exit-commit (0.35, about a third of the screen); a quick swipe counts its momentum. A smaller nudge glides back. The same on the way back up. Shared by Full day and Ways out (exitGlide in landing.js).
+- Checked at 1050x987: a 100px or 250px nudge down from Full day or Ways out glides back; a 450px scroll or a swipe moves on; the same going up. Three swipes from above Full day stop on Full day, Ways out and High score at 1050x987, 390x844 and 375x667; swipe stops hero to High score unchanged at 1440x900.
+

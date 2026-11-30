@@ -9,7 +9,7 @@
 //   long as that same gesture (trackpad momentum) keeps arriving, but never longer than --duration-landing-max;
 // - after that, the next scroll moves on. It lands again once the page has moved away from the point.
 // Scrolling up is never blocked. Not used with reduced motion (nothing is pinned then).
-import { tokenMs } from './tokens.js';
+import { tokenMs, tokenNumber } from './tokens.js';
 
 const SCROLL_KEYS = [' ', 'PageDown', 'ArrowDown', 'End'];
 const INPUT_KEYS = [...SCROLL_KEYS, 'PageUp', 'ArrowUp', 'Home'];
@@ -128,13 +128,17 @@ export function addLanding({ at, range, sitOn = () => true, active = () => true,
 }
 
 // The fade of a pinned section on its way out (Full day, Ways out) is tied to the scroll, so a short scroll could
-// leave it half faded. Pass this as that ScrollTrigger's snap: if the scroll stops part way, the page glides on in
-// the direction it was going (down: on to the next section; up: back to the pinned one).
+// leave it half faded. Pass this as that ScrollTrigger's snap: when the scroll stops part way, the page glides to
+// one end. Leaving takes a deliberate scroll: it glides on only once the scroll has carried the fade past
+// --ratio-exit-commit of the way (a quick swipe counts its momentum); a smaller nudge glides back. The same on
+// the way back up, so neither section is left by accident.
 export function exitGlide() {
   const root = document.documentElement;
   return {
-    snapTo: [0, 1],
-    directional: true,
+    snapTo: (progress, self) => {
+      const commit = tokenNumber('--ratio-exit-commit', 0.35);
+      return self.direction > 0 ? (progress >= commit ? 1 : 0) : (progress <= 1 - commit ? 0 : 1);
+    },
     duration: { min: tokenMs('--duration-exit-snap-min', 400) / 1000, max: tokenMs('--duration-exit-snap-max', 900) / 1000 },
     delay: tokenMs('--delay-exit-snap', 120) / 1000,
     ease: 'power2.inOut',
