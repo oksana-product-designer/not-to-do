@@ -79,7 +79,7 @@
 .day__time {
   align-self: center;
   font-family: var(--font-display);
-  font-size: var(--text-day-time);
+  font-size: var(--text-number-m);
   line-height: var(--line-height-display);
   letter-spacing: var(--tracking-display);
   font-variant-numeric: tabular-nums;
@@ -88,7 +88,6 @@
 .day__line { margin-top: var(--space-1); }
 
 @media (min-width: 768px) and (max-width: 1279px) {
-  .day__time { font-size: var(--text-day-time-tablet); }
   .day__moment { padding: var(--space-4); }
 }
 
@@ -110,7 +109,7 @@
   }
   .day__moment:first-child { border-left: 0; border-top: 1px solid var(--color-border-subtle); } /* the top rule appears with the first row */
   .day__label { grid-area: label; }
-  .day__time { grid-area: time; font-size: var(--text-day-time-phone); }
+  .day__time { grid-area: time; }
   .day__event { grid-area: event; }
   .day__line { grid-area: line; margin-top: 0; }
 }

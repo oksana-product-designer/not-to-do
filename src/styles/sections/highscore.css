@@ -4,6 +4,7 @@
    (an exception to the edge rule), so the bottom of the screen stays free for the hills and the badge.
    Motion (highscore.js): label, the number counting up, the sub, then the stats left to right, each counting up. */
 .hs {
+  --hs-number-short: 3.5rem; /* the high score on short phones (700px tall or less): 56px */
   position: relative;
   min-height: 100vh;
   min-height: 100lvh; /* the screen with a phone's address bar hidden (see Full day) */
@@ -29,7 +30,7 @@
 .hs__number {
   margin-top: var(--space-3);
   font-family: var(--font-display);
-  font-size: var(--text-hs-number);
+  font-size: var(--text-number-l);
   font-weight: var(--weight-regular);
   line-height: var(--line-height-tight);
   letter-spacing: var(--tracking-display);
@@ -54,7 +55,7 @@
 }
 .hs__stat-number {
   font-family: var(--font-display);
-  font-size: var(--text-hs-stat);
+  font-size: var(--text-number-s);
   line-height: var(--line-height-tight);
   letter-spacing: var(--tracking-display);
   font-variant-numeric: tabular-nums;
@@ -65,14 +66,12 @@
 @media (max-width: 767px) {
   .hs { padding-inline: var(--space-4); }
   .hs__group { gap: var(--space-6); }
-  .hs__number { font-size: var(--text-hs-number-phone); }
   .hs__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); row-gap: var(--space-5); }
-  .hs__stat-number { font-size: var(--text-hs-stat-phone); }
 }
 /* Short phones (700px tall or less): a tighter group, so it stays above the hills of the static image */
 @media (max-width: 767px) and (max-height: 700px) {
   .hs__group { gap: var(--space-4); }
-  .hs__number { margin-top: var(--space-2); font-size: var(--text-hs-number-short); }
+  .hs__number { margin-top: var(--space-2); font-size: var(--hs-number-short); }
   .hs__sub { margin-top: var(--space-2); }
   .hs__stats { row-gap: var(--space-3); }
   .hs__stat { gap: var(--space-1); padding-top: var(--space-2); }

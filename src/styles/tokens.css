@@ -95,6 +95,12 @@
   --size-word-room-x: 0.06em;              /* word window (.word-window): side room for the tilt */
   --size-word-room-y: 0.14em;              /* word window: room below for descenders (g, p, y) */             /* Inter headings */
 
+  /* Display numbers, Imbue (phones and tablets: see the blocks at the end of this file) */
+  --text-number-s: 2.5rem;                 /* 40px: High score's stats */
+  --text-number-m: 4rem;                   /* 64px: Full day's times */
+  --text-number-l: 8rem;                   /* 128px: the high score, the largest number on the page */
+  --text-number-xl: 10rem;                 /* 160px: Ways out's count */
+
   /* Font weights in use */
   --weight-regular: 400;
   --weight-medium: 500;
@@ -233,17 +239,11 @@
   --size-day-fade: 40vh;                   /* soft cloud-white edge above Full day: it rises out of the clouds */
 
   /* Screen 4 · Full day */
-  --text-day-time: 4rem;                   /* the big time in each column: 64px on desktop */
-  --text-day-time-tablet: 3rem;            /* 48px from 768 to 1279, so "11:30" fits a column */
-  --text-day-time-phone: 2rem;             /* 32px on phones, beside the event */
   --size-day-time-col: 4rem;               /* phones: width of the time column, so the events line up */
   --size-day-height: 420px;                /* height of the five columns */
   --duration-day-tick: 1200ms;             /* each time ticks up from the previous one over this long (read by day.js) */
 
   /* Screen 5 · Ways out */
-  --text-ways-count: 10rem;                /* the big count in the center, Imbue: 160px on desktop */
-  --text-ways-count-tablet: 7.5rem;        /* 120px from 768 to 1279 */
-  --text-ways-count-phone: 5rem;           /* 80px on phones, over the middle of the list */
   --tracking-caps: 0.04em;            /* uppercase tasks and pills: a little air between capitals */
   --tracking-ways-caps-phone: 0.02em;      /* tighter on phones, where a task and its pill share one row */
   --size-ways-row: 64px;                   /* one task and its row of pills */
@@ -282,11 +282,6 @@
   --duration-ways-lit: 600ms;              /* the line drawing and the pill filling or fading back */
 
   /* Screen 6 · High score */
-  --text-hs-number: 8rem;                  /* the high score, Imbue: 128px, the largest number on the page */
-  --text-hs-number-phone: 4rem;            /* 64px on phones */
-  --text-hs-number-short: 3.5rem;          /* 56px on short phones (700px tall or less) */
-  --text-hs-stat: 2.5rem;                  /* each stat's number: 40px */
-  --text-hs-stat-phone: 2rem;              /* 32px on phones */
   --duration-hs-count: 1600ms;             /* the high score counts up over this long (read by highscore.js) */
   --duration-hs-stat-count: 900ms;         /* each stat counts up over this long as it arrives (read by highscore.js) */
 
@@ -333,7 +328,19 @@
     --text-h3: 1.25rem;                    /* 20px */
     --text-hero-title: 2.75rem;            /* 44px (Oksana's choice, kept) */
     --text-statement: 2.75rem;             /* 44px */
+    --text-number-s: 2rem;                 /* 32px */
+    --text-number-m: 2rem;                 /* 32px, beside the event */
+    --text-number-l: 4rem;                 /* 64px */
+    --text-number-xl: 5rem;                /* 80px, over the middle of the list */
     --text-body-l: 1.125rem;               /* 18px */
     --gap-section-edge: var(--space-6);    /* 32px: a section fits one phone screen */
+  }
+}
+
+/* Tablets (768 to 1279px) */
+@media (min-width: 768px) and (max-width: 1279px) {
+  :root {
+    --text-number-m: 3rem;                 /* 48px, so "11:30" fits a column */
+    --text-number-xl: 7.5rem;              /* 120px */
   }
 }
