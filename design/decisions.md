@@ -585,3 +585,11 @@ Your choice, after the token migration measured Ways out's task names on desktop
 - Now: when a scroll stops inside the fade, the page glides on only if the scroll carried the fade past --ratio-exit-commit (0.35, about a third of the screen); a quick swipe counts its momentum. A smaller nudge glides back. The same on the way back up. Shared by Full day and Ways out (exitGlide in landing.js).
 - Checked at 1050x987: a 100px or 250px nudge down from Full day or Ways out glides back; a 450px scroll or a swipe moves on; the same going up. Three swipes from above Full day stop on Full day, Ways out and High score at 1050x987, 390x844 and 375x667; swipe stops hero to High score unchanged at 1440x900.
 
+## 2026-11-30 · Every resting point holds the page the way the intro does
+
+- Problem (seen on the page, logged in the browser pane with a real trackpad): Full day and Ways out did not hold. A trackpad swipe only lets the page cancel its first scroll event; every later event of the swipe, its momentum included, arrives marked as not cancelable. The resting points only cancelled scroll events, so the momentum carried the page on past the section. The synthetic test swipes never showed this, because each of their events can be cancelled.
+- The intro already holds the page before the hero by switching the page's scrolling off (overflow hidden), which also stops a swipe's momentum. Every resting point now does the same while it holds (html.is-landing-held in base.css, landing.js): hero, Problem, How to play, Full day, Ways out, High score. No layout shift: the page already reserves the scrollbar's space (scrollbar-gutter: stable).
+- Scrolling up is never blocked: an upward wheel, swipe or key lets go of the hold at once.
+- Also: a scroll that stopped exactly on a resting point and then went on was not counted as crossing it (seen in the log). It is now.
+- Checked (test browser, 1440x900 and 1050x987): swipe stops hero to High score; scrolling switches off at the crossing and back on after the hold; a swipe up during the hold scrolls up; Page Down stops and holds; the glide out of Full day and Ways out unchanged; production build. Not checked by me: a real trackpad (only the reader can).
+

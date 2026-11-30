@@ -8,7 +8,11 @@
 //   entrance has played; at most --duration-landing-wait), then for at least --duration-landing-min, and for as
 //   long as that same gesture (trackpad momentum) keeps arriving, but never longer than --duration-landing-max;
 // - after that, the next scroll moves on. It lands again once the page has moved away from the point.
-// Scrolling up is never blocked. Not used with reduced motion (nothing is pinned then).
+// While a section holds, the page's scrolling is switched off (html.is-landing-held, base.css), the same way the
+// intro holds the page before the hero. Blocking the scroll events alone is not enough: a trackpad swipe only lets
+// the page cancel its first event, and the rest of its momentum would carry the page on past the section.
+// Scrolling up is never blocked: an upward scroll lets go of the hold at once. Not used with reduced motion
+// (nothing is pinned then).
 import { tokenMs, tokenNumber } from './tokens.js';
 
 const SCROLL_KEYS = [' ', 'PageDown', 'ArrowDown', 'End'];
@@ -22,6 +26,14 @@ const ownsKey = (event) => {
   if (el.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return true;
   return event.key === ' ' && !!el.closest('button, [role="button"], summary');
 };
+
+// The holds of all resting points share one switch on the page.
+const holders = new Set();
+const setHeld = (who, on) => {
+  if (on) holders.add(who); else holders.delete(who);
+  document.documentElement.classList.toggle('is-landing-held', holders.size > 0);
+};
+const UP_KEYS = ['PageUp', 'ArrowUp', 'Home'];
 
 export function addLanding({ at, range, sitOn = () => true, active = () => true, ready = () => true, minToken = '--duration-landing-min' }) {
   const minMs = () => tokenMs(minToken, 1000);
@@ -37,7 +49,10 @@ export function addLanding({ at, range, sitOn = () => true, active = () => true,
   let readyAt = 0; // when the section became ready during this landing (the hold counts from then)
   let quiet = null;
 
-  const release = () => { landed = false; settled = true; };
+  const me = {};
+  const release = () => { landed = false; settled = true; setHeld(me, false); };
+  // Scrolling up: let go at once (the hold only ever stops the page going down).
+  const letGoUp = () => { if (!landed) return; clearTimeout(quiet); landed = false; setHeld(me, false); };
   // Has the section become ready? Starts the hold's clock the first time it is (or gives up waiting).
   const isReady = (now) => {
     if (!readyAt && (ready() || now - landedAt >= waitMs())) readyAt = now;
@@ -51,7 +66,13 @@ export function addLanding({ at, range, sitOn = () => true, active = () => true,
     if (left <= 0) { release(); return; }
     quiet = setTimeout(tryRelease, left);
   };
-  const land = () => { landed = true; landedAt = performance.now(); readyAt = 0; tryRelease(); };
+  const land = () => {
+    landed = true; landedAt = performance.now(); readyAt = 0;
+    // Switch scrolling off (this also stops a swipe's momentum) and sit exactly on the resting point.
+    setHeld(me, true);
+    if (Math.abs(window.scrollY - at()) > 0) window.scrollTo({ top: at(), behavior: 'instant' });
+    tryRelease();
+  };
   // More scroll input: wait for it to pause before letting go. A fresh swipe (fresh = true: a jump in strength,
   // not a fading momentum tail) lets go at once when the rest is over, so quick swipes are not mistaken for
   // one long gesture.
@@ -66,7 +87,7 @@ export function addLanding({ at, range, sitOn = () => true, active = () => true,
     const y = window.scrollY;
     const stop = at();
     const byReader = performance.now() - lastInput < takeoverMs();
-    if (byReader && active() && sitOn() && !landed && !settled && lastY < stop - 1 && y > stop + 1 && y < stop + range()) {
+    if (byReader && active() && sitOn() && !landed && !settled && lastY <= stop + 1 && y > stop + 1 && y < stop + range()) {
       window.scrollTo({ top: stop, behavior: 'instant' });
       land();
     }
@@ -92,6 +113,7 @@ export function addLanding({ at, range, sitOn = () => true, active = () => true,
     lastDelta = delta;
     lastWheel = now;
     lastInput = now;
+    if (event.deltaY < 0) letGoUp();
     if (event.deltaY > 0 && wantsDown(fresh)) event.preventDefault();
   }, { passive: false });
   let touchY = null;
@@ -100,6 +122,7 @@ export function addLanding({ at, range, sitOn = () => true, active = () => true,
     lastInput = performance.now();
     if (touchY === null) return;
     const down = touchY - event.touches[0].clientY > 0; // finger moving up = page scrolling down
+    if (!down) letGoUp();
     if (down && wantsDown()) event.preventDefault();
   }, { passive: false });
   // Keys. A key press scrolls smoothly, and that smooth scroll kept going after the page was put back on the
@@ -107,6 +130,7 @@ export function addLanding({ at, range, sitOn = () => true, active = () => true,
   // the resting point scrolls to it and lands there. Keys meant for a form field or a button are left alone.
   window.addEventListener('keydown', (event) => {
     if (INPUT_KEYS.includes(event.key)) lastInput = performance.now();
+    if ((UP_KEYS.includes(event.key) || (event.key === ' ' && event.shiftKey)) && !ownsKey(event)) letGoUp();
     if (!SCROLL_KEYS.includes(event.key) || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === ' ' && event.shiftKey) return; // Shift+Space scrolls up
     if (ownsKey(event)) return;

@@ -23,6 +23,8 @@
 html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 /* Set by intro.js only if the reader reaches the end of the intro before the last line has played */
 html.is-scroll-held { overflow: hidden; }
+/* Set by landing.js while a section's resting point holds the page (the same hold, for every section) */
+html.is-landing-held { overflow: hidden; }
 body {
   font-family: var(--font-text);
   font-size: var(--text-body);
