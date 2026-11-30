@@ -13,15 +13,14 @@
   /* Preview-only layout. Throwaway. */
   main { max-width: 1100px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-9); }
   section { margin-top: var(--space-8); }
-  h3 { font-size: var(--text-label); text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-secondary); margin-bottom: var(--space-4); }
+  h3 { font-size: var(--text-caption); text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-secondary); margin-bottom: var(--space-4); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-4); }
-  .swatch { background: var(--color-surface-default); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; font-size: var(--text-label); }
+  .swatch { background: var(--color-surface-default); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; font-size: var(--text-caption); }
   .swatch i { display: block; height: 80px; border-bottom: 1px solid var(--color-border-subtle); }
   .swatch span { display: block; padding: var(--space-3); }
   .row { display: flex; align-items: baseline; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border-subtle); }
-  .row code { flex: 0 0 200px; font-size: var(--text-label); color: var(--color-text-secondary); }
+  .row code { flex: 0 0 200px; font-size: var(--text-caption); color: var(--color-text-secondary); }
   .bar { background: var(--color-accent-highlight); height: 24px; }
-  .btn { display: inline-block; padding: var(--space-3) var(--space-5); background: var(--button-primary-bg); color: var(--color-text-primary); border-radius: var(--radius-pill); font-weight: var(--weight-strong); border: 0; }
   .chip { display: inline-block; padding: var(--space-2) var(--space-4); background: var(--color-accent-highlight); border-radius: var(--radius-pill); font-weight: var(--weight-medium); }
   .card { background: var(--color-surface-default); border-radius: var(--radius-card); box-shadow: var(--shadow-card); padding: var(--space-5); }
 </style>
@@ -29,7 +28,7 @@
 <body>
 <main>
   <h1>Token preview</h1>
-  <p>Colors follow the three-tier system of 2026-11-30. Fonts: Imbue for titles, Inter for text.</p>
+  <p>Global tokens only (src/styles/tokens.css), as reorganised on 2026-11-30. Section values live at the top of each section's CSS file; JavaScript-only values in src/config.js. Fonts: Imbue for titles, Inter for text.</p>
 
   <section><h3>Colors · 1. Primitives (values only; section CSS never reads them)</h3><div class="grid">
     <div class="swatch"><i style="background:var(--color-white)"></i><span>--color-white<br>#ffffff</span></div>
@@ -68,34 +67,35 @@
     <div class="swatch"><i style="background:var(--color-focus-ring)"></i><span>--color-focus-ring<br>gray-900</span></div>
   </div></section>
 
-  <section><h3>Colors · 3. Component tokens</h3><div class="grid">
-    <div class="swatch"><i style="background:var(--button-primary-bg)"></i><span>--button-primary-bg<br>accent-brand</span></div>
-    <div class="swatch"><i style="background:var(--button-secondary-bg)"></i><span>--button-secondary-bg<br>surface-neutral</span></div>
-    <div class="swatch"><i style="background:var(--color-text-primary)"></i><span>--color-text-primary<br>text-primary</span></div>
-    <div class="swatch"><i style="background:var(--button-disabled-text)"></i><span>--button-disabled-text<br>text-secondary</span></div>
-    <div class="swatch"><i style="background:var(--timer-button-active-bg)"></i><span>--timer-button-active-bg<br>feedback-active</span></div>
-    <div class="swatch"><i style="background:var(--nav-link-current)"></i><span>--nav-link-current<br>text-primary</span></div>
+  <section><h3>Colors · 3. Component tokens (the button colors now live on .button in base.css)</h3><div class="grid">
     <div class="swatch"><i style="background:var(--color-sky-top)"></i><span>--color-sky-top<br>blue-300</span></div>
     <div class="swatch"><i style="background:var(--color-sky-mid)"></i><span>--color-sky-mid<br>blue-200</span></div>
     <div class="swatch"><i style="background:var(--color-sky-bottom)"></i><span>--color-sky-bottom<br>blue-50</span></div>
     <div class="swatch"><i style="background:var(--htp-progress-track)"></i><span>--htp-progress-track<br>text-primary at 10%</span></div>
-    <div class="swatch"><i style="background:var(--mist)"></i><span>--mist<br>surface-default at 95%</span></div>
   </div></section>
 
-  <section><h3>Type: Imbue (titles)</h3>
-    <div class="row"><code>--text-title-xl</code><span style="font-family:var(--font-display);font-size:var(--text-title-xl);line-height:var(--line-height-title)">Climb nothing</span></div>
-    <div class="row"><code>--text-title-l</code><span style="font-family:var(--font-display);font-size:var(--text-title-l);line-height:var(--line-height-title)">How to play</span></div>
-    <div class="row"><code>--text-title-s</code><span style="font-family:var(--font-display);font-size:var(--text-title-s);line-height:var(--line-height-title)">In a world of career ladders</span></div>
+  <section><h3>Text sizes: Imbue (titles)</h3>
+    <div class="row"><code>--text-hero-title · 96 / 44</code><span style="font-family:var(--font-display);line-height:var(--line-height-display);letter-spacing:var(--tracking-display);font-size:var(--text-hero-title)">Climb nothing.</span></div>
+    <div class="row"><code>--text-statement · 80 / 44</code><span style="font-family:var(--font-display);line-height:var(--line-height-display);letter-spacing:var(--tracking-display);font-size:var(--text-statement)">We did some research.</span></div>
+    <div class="row"><code>--text-h2 · 64 / 40</code><span style="font-family:var(--font-display);line-height:var(--line-height-display);letter-spacing:var(--tracking-display);font-size:var(--text-h2)">How to play</span></div>
   </section>
 
-  <section><h3>Type: Inter (everything else)</h3>
-    <div class="row"><code>--text-body-l</code><span style="font-size:var(--text-body-l)">Not To Do logs the work you dodge.</span></div>
-    <div class="row"><code>--text-body</code><span style="font-size:var(--text-body)">Choose a task you have no plans to finish.</span></div>
-    <div class="row"><code>--text-label</code><span style="font-size:var(--text-label)">4h scrolling</span></div>
-    <div class="row"><code>weights 400 / 500 / 600</code><span><span style="font-weight:400">Regular</span> · <span style="font-weight:500">Medium</span> · <span style="font-weight:600">Strong</span></span></div>
+  <section><h3>Display numbers: Imbue (desktop / tablet / phone)</h3>
+    <div class="row"><code>--text-number-xl · 160 / 120 / 80</code><span style="font-family:var(--font-display);line-height:var(--line-height-display);letter-spacing:var(--tracking-display);font-size:var(--text-number-xl)">30</span></div>
+    <div class="row"><code>--text-number-l · 128 / 128 / 64</code><span style="font-family:var(--font-display);line-height:var(--line-height-display);letter-spacing:var(--tracking-display);font-size:var(--text-number-l)">47h 30m</span></div>
+    <div class="row"><code>--text-number-m · 64 / 48 / 32</code><span style="font-family:var(--font-display);line-height:var(--line-height-display);letter-spacing:var(--tracking-display);font-size:var(--text-number-m)">11:30</span></div>
+    <div class="row"><code>--text-number-s · 40 / 40 / 32</code><span style="font-family:var(--font-display);line-height:var(--line-height-display);letter-spacing:var(--tracking-display);font-size:var(--text-number-s)">40m</span></div>
   </section>
 
-  <section><h3>Spacing (4px base)</h3>
+  <section><h3>Text sizes: Inter (everything else)</h3>
+    <div class="row"><code>--text-h3 · 24 / 20</code><span style="font-size:var(--text-h3);line-height:var(--line-height-heading);letter-spacing:var(--tracking-heading);font-weight:var(--weight-medium)">Pick your quest</span></div>
+    <div class="row"><code>--text-body · 16</code><span style="font-size:var(--text-body);line-height:var(--line-height-text)">Choose a task you have no plans to finish.</span></div>
+    <div class="row"><code>--text-small · 14</code><span style="font-size:var(--text-small)">How to play · High score · Stealth mode</span></div>
+    <div class="row"><code>--text-caption · 12</code><span style="font-size:var(--text-caption);text-transform:uppercase;letter-spacing:var(--tracking-caps)">Quarterly report</span></div>
+    <div class="row"><code>--weight-regular / medium / strong</code><span><span style="font-weight:var(--weight-regular)">Regular</span> · <span style="font-weight:var(--weight-medium)">Medium</span> · <span style="font-weight:var(--weight-strong)">Strong</span></span></div>
+  </section>
+
+  <section><h3>Space (4px base)</h3>
     <div class="row"><code>--space-1 · 4</code><div class="bar" style="width:var(--space-1)"></div></div>
     <div class="row"><code>--space-2 · 8</code><div class="bar" style="width:var(--space-2)"></div></div>
     <div class="row"><code>--space-3 · 12</code><div class="bar" style="width:var(--space-3)"></div></div>
@@ -105,24 +105,25 @@
     <div class="row"><code>--space-7 · 48</code><div class="bar" style="width:var(--space-7)"></div></div>
     <div class="row"><code>--space-8 · 64</code><div class="bar" style="width:var(--space-8)"></div></div>
     <div class="row"><code>--space-9 · 96</code><div class="bar" style="width:var(--space-9)"></div></div>
-    <div class="row"><code>--space-10 · 128</code><div class="bar" style="width:var(--space-10)"></div></div>
   </section>
 
-  <section><h3>Radii, shadows, components</h3>
+  <section><h3>Shape, size and the button component</h3>
     <div class="grid">
       <div class="card">--radius-card 24px<br>--shadow-card</div>
       <div class="card" style="box-shadow:var(--shadow-float)">--shadow-float</div>
-      <div><button class="btn">Start avoiding</button></div>
-      <div><span class="chip">4h scrolling</span></div>
+      <div><button class="button" type="button">Start avoiding</button></div>
+      <div><button class="button button--secondary" type="button">Secondary</button></div>
+      <div><button class="button button--outlined" type="button">Outlined</button></div>
+      <div><span class="chip">--radius-pill</span></div>
     </div>
   </section>
 
-  <section><h3>Durations and breakpoints</h3>
+  <section><h3>Motion scale and breakpoints</h3>
+    <div class="row"><code>--duration-micro</code>100ms · button hover and press</div>
     <div class="row"><code>--duration-fast</code>150ms</div>
-    <div class="row"><code>--duration-base</code>300ms</div>
-    <div class="row"><code>--duration-slow</code>600ms</div>
-    <div class="row"><code>--duration-intro-line2-delay</code>1200ms</div>
-    <div class="row"><code>breakpoints</code>390 phone · 768 tablet · 1280 desktop · 1440 wide</div>
+    <div class="row"><code>--reveal-word-duration</code>1100ms · one title word rising (--reveal-word-stagger 80ms apart)</div>
+    <div class="row"><code>--reveal-item-duration</code>800ms · sub, buttons, items settling (--reveal-item-stagger 70ms apart)</div>
+    <div class="row"><code>breakpoints</code>390 phone · 768 tablet · 1280 desktop · 1440 wide (overrides at the end of tokens.css)</div>
   </section>
 </main>
 </body>

@@ -612,3 +612,48 @@ Your call: one muted text role for the whole page, no role kept for a single sec
 - The hero's rule: its hold lasts until it has fully appeared, then --duration-landing-min-hero (500 ms). Every section with an entrance now does the same (entranceDone in landing.js): How to play, Full day, Ways out, High score. Fully appeared = none of its entrance animations still runs; Full day's clock and High score's numbers flag is-counting until they land; Ways out's entrance ends as its loop starts (its bubble and lit rows are not part of it). Problem has no timed entrance (it appears with the scroll) and keeps its 1 s.
 - Measured holds after a swipe arrives (1050x987 / 1440x900): How to play 2.5 s, Full day 2.4 s, Ways out 2.6 / 2.4 s, High score 2.3 s; hero 1.4 / 1.6 s, Problem 1.1 / 1.2 s.
 
+
+## 2026-11-30 · Token system reorganised: scales and shared values in tokens.css, section values local, JS-only values in config.js
+
+Your brief: `tokens.css` had grown to 273 custom properties, many read by one file only, by JavaScript only, or duplicating another. Now:
+- `tokens.css` keeps the scales (type, display numbers, space, radius, motion, z), the values two or more files read, the values CSS and JavaScript both read, and the colors. 129 properties on `:root` (44 in the color block, 85 others, of which 2 are Ways out's raw color gradients) plus 13 breakpoint overrides at the end (phones under 768px, tablets 768 to 1279px).
+- A value one section reads is a custom property at the top of that section's file, on its root (`.intro`, `.htp`, `.day`, `.ways`, `.nav`, `.hero`, `.problem`; in base.css on `.button`, `.scroll-cue`, `.word-window`, `.scene__fallback`, `.cloud-puff`). Screen-size variants are media-query overrides of the same property.
+- 35 values only JavaScript reads are constants in `src/config.js` (same numbers; checked one by one against the old tokens). `addLanding` takes `minMs` instead of a token name.
+- 11 dead tokens deleted: `--timer-button-active-bg`, `--text-body-l`, `--space-10`, `--duration-base`, `--duration-slow`, `--measure-title`, `--offset-hero-top`, `--bp-phone/-tablet/-desktop/-wide`.
+- Old names in older entries of this log stay as written. Renames and merges:
+
+| Old | New |
+|---|---|
+| `--button-text` | `--color-text-primary` |
+| `--text-hero-title-phone`, `--text-statement-phone` | phone overrides of `--text-hero-title`, `--text-statement` |
+| `--radius-button`, `--radius-chip` | `--radius-pill` |
+| `--text-button` | `--text-small` |
+| `--weight-button` | `--weight-medium` |
+| `--delay-section-main`, `--delay-htp-card`, `--delay-day-columns` | `--reveal-main-delay` |
+| `--stagger-section-item`, `--stagger-htp-step`, `--stagger-day` | `--reveal-item-stagger` |
+| `--duration-hero-word`, `--stagger-hero-word`, `--rotate-hero-word` | `--reveal-word-duration`, `--reveal-word-stagger`, `--reveal-word-rotate` |
+| `--stagger-hero-step`, `--duration-hero-item`, `--shift-hero-item`, `--blur-hero-item`, `--ease-hero` | `--reveal-step-stagger`, `--reveal-item-duration`, `--reveal-item-shift`, `--reveal-item-blur`, `--reveal-ease` |
+| `--gap-htp-group` | `--gap-section-group` |
+| `--shadow-htp-lift` | `--shadow-float` |
+| `--z-cloud-cover`, `--z-day-pinned` | `--z-raised` |
+| `--tracking-ways-caps`, `--tracking-ways-caps-phone` | `--tracking-caps` (0.04em, 0.02em on phones) |
+| `--sky-fallback-top/-mid/-bottom` | `--color-sky-top/-mid/-bottom` |
+| `--offset-nav-top`, `--offset-nav` | `--nav-inset-top`, `--header-bottom` |
+| `--text-hs-stat(-phone)`, `--text-day-time(-tablet, -phone)`, `--text-hs-number(-phone)`, `--text-ways-count(-tablet, -phone)` | `--text-number-s`, `-m`, `-l`, `-xl` |
+| `--text-hs-number-short` | `--hs-number-short` (local, highscore.css) |
+| section-only values (button, cue, word window, intro, How to play, Full day, Ways out, nav, hero, Problem) | local properties, for example `--size-ways-row` to `--ways-row-height`, `--scale-htp-card(-short, -tablet)` to `--htp-card-scale` with media overrides |
+| JavaScript-only values (`--duration-landing-*`, `--wipe-*`, `--htp-*-share`, `--duration-ways-*`, ...) | `src/config.js` constants (`LANDING_MIN_MS`, `WIPE_FADE_START`, `HTP_TYPE_SHARE`, `WAYS_COUNT_MS`, ...) |
+
+Where the verified readers differed from your list:
+- `--duration-hint-float` is read by base.css and intro.css: stays global (motion scale).
+- `--size-ways-fade` is read by ways.css and ways.js: stays in tokens.css.
+- `--ways-bleed` is a real local value with its own phone override, not an alias: kept. `--ways-side-min` absorbed `--size-ways-side-min(-tablet)`.
+- The reveal tokens and `--stagger-day` / `--delay-day-columns` are also read by hero.js, day.js, ways.js and highscore.js: renamed there too.
+- `--duration-landing-min` and `-min-hero` were passed as token names to `addLanding`: now numbers.
+- `--duration-fast` is also read by intro.js (stays, motion scale).
+- Your choices: the masks, `--htp-progress-track` and (same reason, raw colors) `--stops-ways-spot` and `--stops-ways-bubble` stay in tokens.css; the phone bubble stops became a phone override of `--stops-ways-bubble`.
+- With `--timer-button-active-bg` gone, `--color-feedback-active` (and through it `--color-red-500`) has no reader, like `--color-text-inverse` and `--color-accent-highlight` already. Colors were off limits: kept, flagged.
+
+Bug found and fixed (own commit, f49bd5f): `.ways` set `--ways-fade` to the 64px edge size, and the pale sky read the same name as a 0 to 1 fade, which voided the background. Since 5aefad6 Ways out had no pale sky on phones and with reduced motion (the hills of the static image showed behind the task names). The fade is now `--ways-exit`. With the sky back, the phone task names sit on pale blue again.
+
+Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every renamed or moved value equals its old value at 1440x900, 768x1024, 390x844 and 375x667 (prototype/valcheck.mjs); computed styles of every element in every section compared before and after, normal and reduced motion (prototype/refactorshots.mjs, refactorcompare.py); screenshots `design/screenshots/refactor-before-*` and `refactor-after-*`. Only two differences, both agreed: Ways out's pale sky (phones, and reduced motion at every size) and High score's label tracking on phones (0.48px to 0.24px). With reduced motion 18 of 24 screenshots are pixel identical and the other 6 are those two changes; with motion on, the remaining pixel differences are the live 3D scene and the drifting rows. Replay after scrolling back up works for Full day, Ways out and High score at 1440x900 and 390x844.
