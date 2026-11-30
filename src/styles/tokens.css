@@ -1,5 +1,6 @@
 /* Design tokens. The only place raw values live.
-   Text, greys, pink and buttons follow the Figma UI Kit (--figma-*). Other colors are sampled from the app screenshot. */
+   Colors come in three tiers (primitives, semantic roles, component tokens); section CSS reads roles and component tokens only.
+   The Figma UI Kit stays the source of truth for the components; the code palette has its own names. */
 :root {
   /* Fonts (fallbacks are defined in base.css to avoid layout shift) */
   --font-display: 'Imbue', 'Imbue Fallback', Georgia, serif;
@@ -71,27 +72,6 @@
   --mask-hide: rgb(0 0 0 / 0);
   --mask-dim: color-mix(in srgb, var(--color-gray-900) var(--alpha-10), transparent); /* phones: the Ways out rows behind the count */
 
-  /* Figma UI Kit palette (Design Assets, "Variable collection"): the source of truth for text, greys and pink */
-  --figma-main-black: #111827;
-  --figma-main-pink: #ff96ea;
-  --figma-text-grey: #6b7280;
-  --figma-greyish: #e9e9f4;
-  --figma-additional-red: #e33c58;
-  --figma-white: #ffffff;
-
-  /* Colors */
-  --color-text: var(--figma-main-black);
-  --color-text-muted: var(--figma-text-grey);  /* used on white only: 4.8:1 */
-  --color-surface-card: #ffffff;
-  --color-page-bg: #eaf3ff;
-  --color-activity: #facc15;
-  --color-cta-bg: var(--figma-main-pink);      /* brand pink outside the buttons (How to play's progress bars) */
-  --color-focus-ring: var(--figma-main-black);
-  --color-intro-text: var(--figma-main-black); /* text on the sky; checked for AA against the scene */
-  --color-nav-link: var(--color-text-muted);  /* header section links and Log in, on the white pill */
-  --color-nav-link-current: var(--color-text);
-  --color-nav-surface: var(--color-surface-card);
-
   /* Type scale. Base 16px, ratio 1.25 (major third), rounded to the 4px grid:
      12 · 14 · 16 · 20 · 24 · 32 · 40 · 48 · 64 · 80 · 96.
      Fixed sizes (they do not scale with the screen); phones step down once, below 768px (see the end of this file).
@@ -145,15 +125,7 @@
   --shadow-float: 0 16px 48px rgba(20, 20, 20, 0.16);
 
   /* Buttons: the Figma UI Kit components (Primary, Secondary, Outlined, Timer). One size: 56px tall.
-     Hover and pressed darken the fill with a black overlay; no shadow, no lift, no shrink. */
-  --color-button-primary-bg: var(--figma-main-pink);
-  --color-button-secondary-bg: var(--figma-greyish);
-  --color-button-outline: var(--figma-text-grey);
-  --color-button-text: var(--figma-main-black);
-  --color-button-disabled-bg: var(--figma-greyish);
-  --color-button-disabled-text: var(--figma-text-grey);
-  --color-button-hover-overlay: rgb(0 0 0 / 0.1);
-  --color-button-pressed-overlay: rgb(0 0 0 / 0.2);
+     Hover and pressed darken the fill with --color-overlay-hover and -pressed; no shadow, no lift, no shrink. */
   --text-button: 0.875rem;                 /* Figma "Regular 14": Inter Medium 14/20 */
   --line-height-button: 1.25rem;
   --weight-button: var(--weight-medium);
@@ -165,11 +137,6 @@
   --size-button-compact-height: var(--size-touch-target); /* header only: the 64px header pill fits a 44px button, not 56 */
   --padding-button-compact-x: var(--space-5);
   /* Timer button (the "Start avoiding" button inside the app card) */
-  --color-timer-button-bg: var(--figma-greyish);
-  --color-timer-button-active-bg: var(--figma-additional-red);
-  --color-timer-button-active-text: var(--figma-white);
-  --color-timer-button-hover-overlay: rgb(17 24 39 / 0.1);   /* Main Black at 10% */
-  --color-timer-button-pressed-overlay: rgb(17 24 39 / 0.2); /* Main Black at 20% */
   --size-timer-button-height: 36px;
   --padding-timer-button-x: var(--space-3); /* 12px */
 
@@ -191,8 +158,6 @@
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);          /* soft start, quick leave */
 
   /* Cloud wisps in front of the intro text */
-  --color-mist: rgba(255, 255, 255, 0.95);
-  --color-mist-edge: rgba(255, 255, 255, 0);
   --opacity-mist: 0.8;                     /* translucent, so covered letters still read */
   --size-wisp-w: 80vw;
   --size-wisp-h: 30vh;
@@ -200,8 +165,6 @@
   --shift-wisp-drift: 3vw;
 
   /* Opening: the page starts inside the clouds */
-  --color-cloud-cover: #f3f7fc;            /* veil over the scene until the clouds are drawn; also the wipe's dense clouds */
-  --color-cloud-cover-edge: rgba(243, 247, 252, 0); /* the same white, fully transparent: top of the wipe veil's soft edge */
   --duration-opening: 2000ms;              /* fly-out from the clouds to the first view (read by scroll.js) */
   --scale-opening-fallback: 1.4;           /* static image starts zoomed in this much (read by scroll.js) */
 
@@ -246,17 +209,11 @@
   --size-wipe-edge: 60vh;                  /* height of the veil's soft gradient edge */
 
   /* Screen 2 · Problem */
-  --color-problem-bg: var(--color-cloud-cover); /* plain background of the Problem screen: the white the cloud wipe ends on */
-  --color-problem-muted: #888888;          /* second line of the statement, fully revealed: light grey, about 3.2:1 on the cloud-white background (AA for large text needs 3:1) */
   --measure-problem: 16em;                 /* statement line length: each sentence is one line group */
 
   /* Screen 3 · How to play (htp.js reads the numbers) */
   --length-htp-scroll: 300vh;              /* pinned scroll: one screen per level */
   --size-htp-fade: 40vh;                   /* top edge: Problem's cloud white fading into the sky */
-  --color-sky-pale-top: #9fc8ef;           /* pale sky without the 3D scene (phones, reduced motion, no JS); sampled from the washed 3D sky */
-  --color-sky-pale-mid: #c9e0f4;
-  --color-sky-pale-bottom: #f5f9fd;
-  --color-htp-inactive: #263040;           /* inactive level label and title on the sky: dark slate, about 4.8:1 on the darkest blue behind the list (the usual muted grey fails AA there) */
   --scale-htp-enter: 0.92;                 /* the card grows from this size as How to play arrives */
   --shift-htp-card: 56px;                  /* the card rises this far as it arrives */
   --rotate-htp-card: 12deg;                /* the card starts tipped back (3D) and flattens as it lands */
@@ -269,8 +226,6 @@
   --delay-htp-steps: 800ms;                /* the steps start as the card is landing */
   --stagger-htp-step: var(--stagger-section-item); /* card rows and steps arrive this far apart */
   --size-htp-progress: 3px;                /* progress bar height (horizontal, on top of each step) */
-  --color-htp-progress-track: rgb(17 24 39 / 0.12); /* Main Black at 12% */
-  --color-htp-progress-fill: var(--color-cta-bg); /* the brand pink (Oksana); decorative, hidden from screen readers */
   --size-htp-card: 480px;                  /* demo card width (before scaling) */
   --scale-htp-card: 1.45;                  /* the live card is the main visual: shown 1.45x larger (about 700px wide) */
   --scale-htp-card-short: 1.25;            /* screens under 860px tall */
@@ -282,23 +237,11 @@
   --htp-count-share: 0.8;                  /* share of level 3 used to count the tracked time up */
   --shadow-htp-lift: var(--shadow-float);  /* at level 3 the card lifts with the default deeper shadow (Oksana: no pink glow) */
 
-  /* App task card (demo, matches the app screenshot in design/reference) */
-  --color-card-label: var(--figma-text-grey); /* "When:", "tracked": 4.8:1 on white */
-  --color-card-divider: #e6e6ea;
-  --color-card-pill: var(--color-text);
-  --color-card-empty: #ececf0;             /* placeholder bar where no value is chosen yet */
-
   /* How to play to Full day: the clouds fill the screen in between */
   --length-cloud-bridge: 80vh;             /* scroll between the two sections where the camera sinks into the clouds (3D scene only) */
   --size-day-fade: 40vh;                   /* soft cloud-white edge above Full day: it rises out of the clouds */
 
   /* Screen 4 · Full day */
-  --color-section-plain: #ffffff;          /* plain white section background: fully covers the 3D scene */
-  --color-section-plain-edge: rgb(255 255 255 / 0); /* the same white, fully transparent: end of soft white edges */
-  --color-mask-show: #000;                 /* masks: this part of the element shows */
-  --color-mask-hide: rgb(0 0 0 / 0);       /* masks: this part is hidden */
-  --color-mask-dim: rgb(0 0 0 / 0.14);    /* masks: this part shows faintly (phones: the rows behind the count) */
-  --color-day-rule: #e4e4e8;               /* thin rules between the moments (decorative) */
   --text-day-time: 4rem;                   /* the big time in each column: 64px on desktop */
   --text-day-time-tablet: 3rem;            /* 48px from 768 to 1279, so "11:30" fits a column */
   --text-day-time-phone: 2rem;             /* 32px on phones, beside the event */
@@ -336,16 +279,10 @@
   --size-ways-side-min-tablet: 9rem;       /* 144px on tablets, so the bubble still fits its text */
   --size-ways-fade: 64px;                  /* soft white edges at the top and bottom of the stage */
   --size-ways-stage-min: 420px;            /* the stage never gets shorter than this; very short screens scroll a little */
-  --color-ways-dots: rgb(17 24 39 / 0.25); /* dotted line after each task, on the sky (decorative) */
-  --color-ways-muted: var(--color-htp-inactive); /* tasks and "and counting" on the sky: dark slate (Text Grey fails AA on blue) */
-  --color-ways-pill-border: rgb(17 24 39 / 0.35); /* pill outline on the sky */
-  --color-ways-bubble: #ffffff;            /* the bubble: white */
   --stops-ways-bubble: rgb(255 255 255 / 1) 0%, rgb(255 255 255 / 1) 55%, rgb(255 255 255 / 0.9) 70%, rgb(255 255 255 / 0.68) 85%, rgb(255 255 255 / 0.4) 100%; /* solid where the text is, half see-through at the edge */
   --stops-ways-bubble-phone: rgb(255 255 255 / 1) 0%, rgb(255 255 255 / 1) 62%, rgb(255 255 255 / 0.94) 78%, rgb(255 255 255 / 0.78) 92%, rgb(255 255 255 / 0.6) 100%; /* phones: smaller, so it keeps more of its white to stay visible */
   --size-ways-bubble-phone: 22rem;         /* phones: the bubble behind the count, 352px across */
   --length-ways-sky-above: 100vh;          /* without the 3D scene: Ways out's sky reaches this far up behind the fading Full day */
-  --color-ways-dots-lit: var(--figma-main-black); /* the line that draws when a task lights up */
-  --color-ways-lit: var(--figma-main-pink); /* the pill that lights up with its task */
   --duration-ways-count: 1400ms;           /* the number counts up from 0 over this long (read by ways.js) */
   --duration-ways-drift-y: 60s;            /* tasks and rows drift up one full set in this long */
   --duration-ways-drift-x-1: 70s;          /* pill rows drift sideways one full set in these, by row (1, 2, 3, 1, 2, 3...) */
@@ -361,8 +298,6 @@
   --text-hs-number-short: 3.5rem;          /* 56px on short phones (700px tall or less) */
   --text-hs-stat: 2.5rem;                  /* each stat's number: 40px */
   --text-hs-stat-phone: 2rem;              /* 32px on phones */
-  --color-hs-rule: rgb(17 24 39 / 0.25);   /* the thin rule on top of each stat, on the sky (decorative) */
-  --color-hs-muted: var(--color-htp-inactive); /* label and captions on the sky: dark slate (Text Grey fails AA on blue) */
   --duration-hs-count: 1600ms;             /* the high score counts up over this long (read by highscore.js) */
   --duration-hs-stat-count: 900ms;         /* each stat counts up over this long as it arrives (read by highscore.js) */
 
