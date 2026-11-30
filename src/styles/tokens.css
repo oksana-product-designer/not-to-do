@@ -245,7 +245,6 @@
 
   /* Screen 5 · Ways out */
   --tracking-caps: 0.04em;            /* uppercase tasks and pills: a little air between capitals */
-  --tracking-ways-caps-phone: 0.02em;      /* tighter on phones, where a task and its pill share one row */
   --size-ways-row: 64px;                   /* one task and its row of pills */
   --size-ways-row-phone: 44px;             /* phones: one task and its pill */
   --size-ways-pill-height: 32px;
@@ -332,6 +331,7 @@
     --text-number-m: 2rem;                 /* 32px, beside the event */
     --text-number-l: 4rem;                 /* 64px */
     --text-number-xl: 5rem;                /* 80px, over the middle of the list */
+    --tracking-caps: 0.02em;               /* tighter caps: Ways out (a task and its pill share one row) and High score's label */
     --text-body-l: 1.125rem;               /* 18px */
     --gap-section-edge: var(--space-6);    /* 32px: a section fits one phone screen */
   }
