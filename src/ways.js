@@ -104,7 +104,7 @@ export function initWays() {
     // Entrance order: the rows on screen top to bottom (rows above the stage, in its top fade, come first);
     // the Pause button follows the last row on screen.
     const w = win.getBoundingClientRect();
-    const fade = phone.matches ? 0 : px(section, '--ways-fade');
+    const fade = phone.matches ? 0 : px(section, '--size-ways-fade');
     const pairs = [...drift.querySelectorAll('.ways__rows')].flatMap((block) => {
       const pills = block.querySelectorAll('.ways__row');
       return [...block.querySelectorAll('.ways__task')].map((task, i) => ({ task, pills: pills[i], top: task.getBoundingClientRect().top, h: task.getBoundingClientRect().height }));
@@ -139,7 +139,7 @@ export function initWays() {
   };
   const visibleBox = () => {
     const w = win.getBoundingClientRect();
-    const fade = phone.matches ? 0 : px(section, '--ways-fade');
+    const fade = phone.matches ? 0 : px(section, '--size-ways-fade');
     const left = phone.matches ? w.left : center.getBoundingClientRect().right; // the band's soft edge is inside its box
     return { top: w.top + fade, bottom: w.bottom - fade, left, right: window.innerWidth };
   };
@@ -368,7 +368,7 @@ export function initWays() {
         stage.style.opacity = t ? (1 - t).toFixed(3) : '';
         stage.style.translate = t ? `0 ${(-t * tokenNumber('--shift-problem-exit', 40)).toFixed(1)}px` : '';
         stage.style.visibility = self.progress >= 1 ? 'hidden' : ''; // gone: out of reach of Tab and the pointer
-        section.style.setProperty('--ways-fade', t ? t.toFixed(3) : '0');
+        section.style.setProperty('--ways-exit', t ? t.toFixed(3) : '0'); // 0 to 1: the pale sky thins out (ways.css)
         if (gone !== self.progress >= 1) { gone = self.progress >= 1; updateOffscreen(); }
       },
     });

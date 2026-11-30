@@ -7,7 +7,6 @@
    their rows drift up together, each pill row drifts sideways, and every few seconds one pair lights up. */
 .ways {
   --ways-side-min: var(--size-ways-side-min);
-  --ways-fade: var(--size-ways-fade);
   --ways-bleed: var(--space-6); /* pill rows run on to the screen edge, past the page margin */
   position: relative;
   min-height: 100vh;
@@ -16,8 +15,8 @@
   flex-direction: column;
   padding: var(--offset-section-top) var(--space-6) var(--gap-section-edge); /* header to stage = stage to the bottom edge */
   padding-bottom: calc(var(--gap-section-edge) + 100lvh - 100svh); /* the content keeps to the always-visible part of a phone screen */
-  /* (without the 3D scene) the pale sky; it thins out as Ways out fades away into High score (--ways-fade, ways.js) */
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--sky-fallback-top) calc((1 - var(--ways-fade, 0)) * 100%), var(--color-surface-default-clear)), color-mix(in srgb, var(--sky-fallback-mid) calc((1 - var(--ways-fade, 0)) * 100%), var(--color-surface-default-clear)) 60%, color-mix(in srgb, var(--sky-fallback-bottom) calc((1 - var(--ways-fade, 0)) * 100%), var(--color-surface-default-clear)));
+  /* (without the 3D scene) the pale sky; it thins out as Ways out fades away into High score (--ways-exit, ways.js) */
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--sky-fallback-top) calc((1 - var(--ways-exit, 0)) * 100%), var(--color-surface-default-clear)), color-mix(in srgb, var(--sky-fallback-mid) calc((1 - var(--ways-exit, 0)) * 100%), var(--color-surface-default-clear)) 60%, color-mix(in srgb, var(--sky-fallback-bottom) calc((1 - var(--ways-exit, 0)) * 100%), var(--color-surface-default-clear)));
   color: var(--color-text-primary);
 }
 /* With the 3D scene: no background of its own, the clouded sky shows through */
