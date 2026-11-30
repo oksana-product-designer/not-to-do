@@ -57,15 +57,15 @@ design/
 ## Design system
 
 - All colors, type sizes, spacing, radii, shadows and durations come from `tokens.css`. Never hard-code a value in a section file.
-- Need a new value? Add a token, name it by role (`--color-cta-bg`), and tell me.
+- Need a new value? Add a token, name it by role (`--color-accent-brand`), and tell me.
 - Starting tokens are approximate, sampled from the app screenshot. Confirm with me before treating them as final:
   - Card surface white, radius 24px, soft shadow
   - Activity yellow `#FACC15`
-- Components come from the Figma UI Kit: https://www.figma.com/design/1jj1SpmecEjNy7FUbO36PG/Design-Assets?node-id=60-1435 (section "UI Kit"). Figma is the source of truth for them; its palette lives in `tokens.css` as `--figma-*`.
-  - Button (`.button` in `base.css`): Primary (default), `.button--secondary`, `.button--outlined`. Pill, 56px tall, 32px sides, 8px icon gap, 24px icon with a 1.5px stroke, Inter Medium 14/20 in Main Black `#111827`. Primary fill Main Pink `#FF96EA`, Secondary Greyish `#E9E9F4`, Outlined a 1px Text Grey `#6B7280` border. Hover and pressed darken the fill with black at 10% and 20%; no shadow, lift or shrink. Disabled: Greyish fill, Text Grey label.
+- Components come from the Figma UI Kit: https://www.figma.com/design/1jj1SpmecEjNy7FUbO36PG/Design-Assets?node-id=60-1435 (section "UI Kit"). Figma is the source of truth for them, but the code palette no longer mirrors Figma's names. `tokens.css` has three color tiers: primitives (`--color-gray-900`, `--color-pink-400`...: values only), semantic roles (`--color-{property}-{role}`, such as `--color-text-secondary`) and component tokens (`--button-primary-bg`...). Section CSS reads roles and component tokens, never primitives. Decided 2026-11-30.
+  - Button (`.button` in `base.css`): Primary (default), `.button--secondary`, `.button--outlined`. Pill, 56px tall, 32px sides, 8px icon gap, 24px icon with a 1.5px stroke, Inter Medium 14/20 in Main Black `#111827`. Primary fill Main Pink `#FF96EA`, Secondary Greyish `#E9E9F4`, Outlined a 1px `--color-border-strong` border (`#4B5563`, darker than Figma's Text Grey `#6B7280`). Hover and pressed darken the fill with Main Black at 10% and 20%; no shadow, lift or shrink. Disabled: Greyish fill, `--color-text-secondary` label.
   - The header's "Start avoiding" is the Primary button at 44px tall (`--size-button-compact-height`), so it fits the 64px header pill. Everything else matches.
   - Timer button (`.htp-card__button`, inside the app card): pill, 36px tall, 12px sides, Greyish fill, Main Black at 10% and 20% for hover and pressed.
-  - Page colors use the same palette (decided 2026-11-26): text, focus ring and intro lines in Main Black `#111827`; muted text and card labels in Text Grey `#6B7280` (white backgrounds only, 4.8:1); brand pink (progress bars) Main Pink `#FF96EA`. Colors with no Figma match keep their own values: page and sky blues, cloud white, Problem's light grey, How to play's slate, the card's divider and empty bar, Full day's rules.
+  - Page colors use the same palette (decided 2026-11-26): text, focus ring and intro lines in Main Black `#111827`; muted text, card labels and muted text on the sky in `--color-text-secondary` `#4B5563` (decided 2026-11-30: 7.56:1 on white; replaces Text Grey `#6B7280` and How to play's slate `#263040`); brand pink (progress bars) Main Pink `#FF96EA`. Colors with no Figma match keep their own values: page and sky blues, cloud white, Problem's light grey, and one border grey `#E6E6EA` for the card's divider, its empty bar and Full day's rules.
 - Fonts (confirmed), both from Google Fonts:
   - Imbue: titles only (H1, H2, the intro lines, the high-score number). Tokens `--font-display`.
   - Inter: everything else (paragraphs, subtitles, labels, buttons, nav, chips). Tokens `--font-text`.
