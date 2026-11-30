@@ -676,3 +676,10 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Not done (needs a decision): the shadows use rgba(20, 20, 20), a near-black outside the palette.
 - Checked: computed wisp positions and focus outline identical; production build.
 
+## 2026-11-30 · Body and small text in secondary
+
+- Oksana: use --color-text-secondary (#4B5563) for body and small text. Titles, display numbers, button labels (Figma UI Kit: Main Black), lit pills and lit task names stay --color-text-primary.
+- Switched: the subs of hero, How to play, Full day and High score; How to play's step text; the app card's text (the Timer button keeps Main Black); Full day's event names; Ways out's "avoiding activities" line, task names and pills (a lit pill turns Main Black on pink, fading with its fill).
+- Contrast of #4B5563 on the real background, worst spot at the resting point (1440x900 / 390x844): hero sub 5.5 / 7.0; How to play sub 2.9 / 4.8; step text 6.2 / 4.5; card and Full day 7.6; Ways out line 6.8 / 6.5; task names 2.8 / 3.5; pills 2.8 / 2.5; High score sub 5.9 / 5.2. Accepted by Oksana under AA (4.5:1): How to play's sub on desktop, Ways out's task names and pills. This is an exception to the AA rule in CLAUDE.md's quality bar.
+- Not switched: the scroll cue. On the hero it sits on the hills, where secondary reads 1.3 to 2.6:1 (the intro's hint would be 5.2 / 3.7); it stays Main Black until Oksana decides.
+

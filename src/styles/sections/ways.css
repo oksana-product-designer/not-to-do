@@ -121,7 +121,7 @@
   letter-spacing: var(--tracking-display);
   font-variant-numeric: tabular-nums;
 }
-.ways__line { margin-top: var(--space-3); font-size: var(--text-body); text-wrap: balance; }
+.ways__line { margin-top: var(--space-3); font-size: var(--text-body); text-wrap: balance; color: var(--color-text-secondary); }
 .ways__more { margin-top: var(--space-1); font-size: var(--text-small); color: var(--color-text-secondary); }
 .ways__pause {
   margin-top: var(--space-5);
@@ -153,7 +153,7 @@
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--color-text-primary); /* not muted: --color-text-secondary is under AA on the darkest sky behind the top rows */
+  color: var(--color-text-secondary); /* body and small text in secondary (Oksana, 2026-11-30); accepted under AA on the darkest sky behind the top rows (2.8:1) */
   transition: color var(--ways-lit-duration) var(--ease-enter);
 }
 /* The dotted line belongs to its task (it appears with it). A darker line draws over it when the task lights up. */
@@ -205,10 +205,10 @@
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--color-text-primary);
-  transition: background-color var(--ways-lit-duration) var(--ease-enter), border-color var(--ways-lit-duration) var(--ease-enter);
+  color: var(--color-text-secondary); /* accepted under AA on the darkest sky (2.8:1), like the task names */
+  transition: background-color var(--ways-lit-duration) var(--ease-enter), border-color var(--ways-lit-duration) var(--ease-enter), color var(--ways-lit-duration) var(--ease-enter);
 }
-.ways__pill.is-lit { background-color: var(--color-accent-brand); border-color: var(--color-accent-brand); }
+.ways__pill.is-lit { background-color: var(--color-accent-brand); border-color: var(--color-accent-brand); color: var(--color-text-primary); } /* Main Black on pink, like the Primary button */
 
 @media (min-width: 768px) and (max-width: 1279px) {
   .ways { --ways-side-min: 9rem; } /* 144px, so the bubble still fits its text */

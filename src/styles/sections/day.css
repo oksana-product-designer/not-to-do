@@ -57,7 +57,7 @@
     background: linear-gradient(to bottom, var(--color-surface-cloud), var(--color-surface-default));
   }
 }
-.day__sub { margin-top: var(--space-3); }
+.day__sub { margin-top: var(--space-3); color: var(--color-text-secondary); }
 
 .day__moments {
   display: grid;
@@ -88,7 +88,7 @@
   letter-spacing: var(--tracking-display);
   font-variant-numeric: tabular-nums;
 }
-.day__event { font-weight: var(--weight-medium); }
+.day__event { font-weight: var(--weight-medium); color: var(--color-text-secondary); }
 .day__line { margin-top: var(--space-1); }
 
 @media (min-width: 768px) and (max-width: 1279px) {

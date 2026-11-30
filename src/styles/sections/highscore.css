@@ -43,7 +43,7 @@
   letter-spacing: var(--tracking-display);
   font-variant-numeric: tabular-nums;
 }
-.hs__sub { margin-top: var(--space-3); font-size: var(--text-body); }
+.hs__sub { margin-top: var(--space-3); font-size: var(--text-body); color: var(--color-text-secondary); }
 
 /* Four equal columns; each stat's rule belongs to the stat, so it appears with it */
 .hs__stats {

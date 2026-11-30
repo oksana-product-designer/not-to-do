@@ -35,7 +35,7 @@
 .htp__stage { position: relative; isolation: isolate; } /* own layer, so the card's level 3 shadow stays above the sky */
 
 .htp__head { text-align: center; margin-bottom: var(--space-8); }
-.htp__sub { margin-top: var(--space-3); font-size: var(--text-body); } /* same as the hero sub (Oksana) */
+.htp__sub { margin-top: var(--space-3); font-size: var(--text-body); color: var(--color-text-secondary); } /* same as the hero sub (Oksana) */
 
 .htp__levels {
   display: grid;
@@ -59,7 +59,7 @@
   cursor: pointer;
 }
 .htp__level-title { font-size: var(--text-body); font-weight: var(--weight-strong); line-height: var(--line-height-heading); letter-spacing: var(--tracking-heading); }
-.htp__level-text { margin-top: var(--space-2); max-width: var(--measure-sub); font-size: var(--text-small); } /* steps: title 16 semibold, text 14, on every screen */
+.htp__level-text { margin-top: var(--space-2); max-width: var(--measure-sub); font-size: var(--text-small); color: var(--color-text-secondary); } /* steps: title 16 semibold, text 14, on every screen */
 .htp__progress { display: none; }
 .htp__demo { display: none; }
 .htp-card--mini { margin-top: var(--space-5); }
@@ -153,6 +153,7 @@
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
   font-size: var(--text-small);
+  color: var(--color-text-secondary); /* the card's text in secondary (Oksana, 2026-11-30); the Timer button keeps Main Black */
   text-align: left;
 }
 /* Lift (level 3): a deeper shadow layer under the card that only changes opacity */
