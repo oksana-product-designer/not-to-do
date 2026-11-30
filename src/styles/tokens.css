@@ -6,7 +6,7 @@
 :root {
   /* Fonts (fallbacks are defined in base.css to avoid layout shift) */
   --font-display: 'Imbue', 'Imbue Fallback', Georgia, serif;
-  --font-text: 'Inter', 'Inter Fallback', Arial, sans-serif;
+  --font-text: 'Spline Sans', 'Inter Fallback', Arial, sans-serif;
 
   /* Text sizes. Base 16px, ratio 1.25 (major third), rounded to the 4px grid:
      12 · 14 · 16 · 20 · 24 · 32 · 40 · 48 · 64 · 80 · 96.
