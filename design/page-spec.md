@@ -167,7 +167,7 @@ Scene: the camera comes down out of the cloud layer to eye level, with haze, and
   - 0 / tasks completed. Flawless.
 - The values come from the app screenshot and are labelled as a sample, so they are not a claim about real users.
 
-Hand-over from Ways out: Ways out holds still while its content fades and drifts up with the scroll (the same exit as Full day), as the camera comes down; High score appears in place as Ways out finishes leaving. On phones Ways out's pale sky fades too, uncovering the static image.
+Hand-over from Ways out: Ways out holds still while its content fades and drifts up with the scroll (the same exit as Full day), as the camera comes down; High score appears in place as Ways out finishes leaving. As with Full day, the page never rests half way through the fade: if the scroll stops part way, it glides on to High score or back to Ways out. On phones Ways out's pale sky fades too, uncovering the static image.
 
 Layout (tablet and up): one centered group in the sky: the label, the number (128px, the largest number on the page), the sub, then 48px below the four stats in one row of equal columns. Each stat: a thin rule on top, the number (Imbue, 40px), the caption (Inter, muted). Light only, no cards. Like How to play, the group keeps its natural height (an exception to the edge rule) so the bottom of the screen stays free for the hills and the badge; 80px from the header to the label.
 

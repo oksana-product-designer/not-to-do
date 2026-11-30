@@ -126,3 +126,23 @@ export function addLanding({ at, range, sitOn = () => true, active = () => true,
   };
   return { holding: () => landed, arrive };
 }
+
+// The fade of a pinned section on its way out (Full day, Ways out) is tied to the scroll, so a short scroll could
+// leave it half faded. Pass this as that ScrollTrigger's snap: if the scroll stops part way, the page glides on in
+// the direction it was going (down: on to the next section; up: back to the pinned one).
+export function exitGlide() {
+  const root = document.documentElement;
+  return {
+    snapTo: [0, 1],
+    directional: true,
+    duration: { min: tokenMs('--duration-exit-snap-min', 400) / 1000, max: tokenMs('--duration-exit-snap-max', 900) / 1000 },
+    delay: tokenMs('--delay-exit-snap', 120) / 1000,
+    ease: 'power2.inOut',
+    // The page scrolls smoothly for in-page links (base.css), which would turn each step of the glide into a slow
+    // scroll of its own and stall it: plain scrolling while it runs.
+    onStart: () => { root.style.scrollBehavior = 'auto'; },
+    onComplete: () => { root.style.scrollBehavior = ''; },
+    onInterrupt: () => { root.style.scrollBehavior = ''; },
+  };
+}
+

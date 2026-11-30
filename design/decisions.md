@@ -542,5 +542,6 @@ Your brief: a sample week's high score after Ways out, its links switched on. Co
 - Now: if the scroll stops part way through the fade, the page finishes the move in the direction it was going (down: on to Ways out; up: back to Full day). ScrollTrigger snap on the fade, power2.inOut, --duration-exit-snap-min 400ms to --duration-exit-snap-max 900ms, after the scroll has been still for --delay-exit-snap 120ms.
 - The page's smooth scrolling for in-page links (base.css) is switched off while the glide runs; with it on, the glide stalled.
 - Checked at 1440x900: a 60px scroll down from Full day glides on to Ways out; 60px back up glides back to Full day; swipe, wheel, Page Down and arrow stops through the whole page unchanged. 390x844: a scroll stopped half way down the fade glides on to Ways out (the previous build stayed half faded).
-- Not yet: Ways out's fade into High score can still stop half way; the same fix applies there.
+- Ways out's fade into High score now does the same (one shared setting, exitGlide in landing.js, used by both).
+- Checked at 1440x900, 768x1024, 390x844, 375x667: a short scroll down from Full day lands on Ways out and from Ways out on High score; a short scroll up from each lands back; High score's count plays after the glide; swipe stops hero → High score unchanged.
 

@@ -11,7 +11,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenMs, tokenNumber } from './tokens.js';
 import { coverScreen, recheckCover } from './cover.js';
-import { addLanding } from './landing.js';
+import { addLanding, exitGlide } from './landing.js';
 
 const toMinutes = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
 const toClock = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
@@ -68,18 +68,7 @@ export function initDay() {
       scrub: true,
       // Never left half faded: if the scroll stops part way, the page finishes the move in the direction it was
       // going (down: on to Ways out; up: back to Full day).
-      snap: {
-        snapTo: [0, 1],
-        directional: true,
-        duration: { min: tokenMs('--duration-exit-snap-min', 400) / 1000, max: tokenMs('--duration-exit-snap-max', 900) / 1000 },
-        delay: tokenMs('--delay-exit-snap', 120) / 1000,
-        ease: 'power2.inOut',
-        // The page scrolls smoothly for in-page links (base.css), which would turn each step of this glide into a
-        // slow scroll of its own and stall it: plain scrolling while it runs.
-        onStart: () => { document.documentElement.style.scrollBehavior = 'auto'; },
-        onComplete: () => { document.documentElement.style.scrollBehavior = ''; },
-        onInterrupt: () => { document.documentElement.style.scrollBehavior = ''; },
-      },
+      snap: exitGlide(),
       onUpdate: (self) => {
         const t = leave(self.progress);
         inner.style.opacity = t ? (1 - t).toFixed(3) : '';

@@ -12,7 +12,7 @@
 // Reduced motion and no JS: none of this runs; the page shows the still state (total shown, first pair lit).
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenMs, tokenNumber } from './tokens.js';
-import { addLanding } from './landing.js';
+import { addLanding, exitGlide } from './landing.js';
 
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const px = (el, name) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
@@ -358,6 +358,7 @@ export function initWays() {
       start: 'top bottom',
       end: 'top top',
       scrub: true,
+      snap: exitGlide(), // never left half faded: a scroll that stops part way glides on to High score, or back
       onUpdate: (self) => {
         const t = self.progress * self.progress; // power2.in: it accelerates away
         stage.style.opacity = t ? (1 - t).toFixed(3) : '';
