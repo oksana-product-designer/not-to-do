@@ -571,3 +571,10 @@ Contrast of the muted text on the sky, measured against the real background pixe
 - Scripts: `prototype/tokenshots.mjs` (screenshots and the computed color dump), `prototype/skycontrast.mjs` and `.py` (sky contrast).
 
 Not changed: type, spacing, radius, shadow, duration and easing tokens. The raw values inside `--stops-ways-spot`, `--stops-ways-bubble*` and the shadows stay as they are (tokens file only).
+
+## 2026-11-30 · Ways out task names: a darker muted role for the sky
+
+Your choice, after the token migration measured Ways out's task names on desktop at 2.98:1 lowest, 4.15:1 median with `--color-text-secondary` (below AA for 12px text).
+- New primitive `--color-gray-800` `#263040` (the slate How to play and Ways out used before) and a new role `--color-text-secondary-sky` that reads it. Only `.ways__task` uses it; "and counting", How to play's inactive steps and High score's label and captions keep `--color-text-secondary` (they measured 4.6:1 or better).
+- Measured again on the real sky: task names 5.25:1 lowest, 7.32:1 median at 1440x900. Passes. Phones: median 11.09:1; the lowest rows sat over the hills in that capture, as before.
+- Computed color diff against the previous build: only the task names' color changed (360 elements, every copy of the list). Screenshots `design/screenshots/tokens-skyrole-ways-*`.
