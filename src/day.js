@@ -41,7 +41,8 @@ export function initDay() {
   // whole section fades away, tied to the scroll: its content fades and drifts up (the same exit as How to play)
   // and its white thins out, so the clouded sky behind Ways out shows through as the camera rises out of the
   // clouds (scroll.js). It has gone as Ways out arrives at the top and appears in place: the reader never sits on
-  // a half scrolled Full day over a blank screen. Reversible: scrolling back up brings it back.
+  // a half scrolled Full day over a blank screen, nor on a half faded one (the fade finishes on its own when the
+  // scroll stops part way). Reversible: scrolling back up brings it back.
   const next = document.getElementById('ways-out');
   const inner = section.querySelector('.day__inner');
   if (next && inner) {
@@ -65,6 +66,20 @@ export function initDay() {
       start: 'top bottom',
       end: 'top top',
       scrub: true,
+      // Never left half faded: if the scroll stops part way, the page finishes the move in the direction it was
+      // going (down: on to Ways out; up: back to Full day).
+      snap: {
+        snapTo: [0, 1],
+        directional: true,
+        duration: { min: tokenMs('--duration-exit-snap-min', 400) / 1000, max: tokenMs('--duration-exit-snap-max', 900) / 1000 },
+        delay: tokenMs('--delay-exit-snap', 120) / 1000,
+        ease: 'power2.inOut',
+        // The page scrolls smoothly for in-page links (base.css), which would turn each step of this glide into a
+        // slow scroll of its own and stall it: plain scrolling while it runs.
+        onStart: () => { document.documentElement.style.scrollBehavior = 'auto'; },
+        onComplete: () => { document.documentElement.style.scrollBehavior = ''; },
+        onInterrupt: () => { document.documentElement.style.scrollBehavior = ''; },
+      },
       onUpdate: (self) => {
         const t = leave(self.progress);
         inner.style.opacity = t ? (1 - t).toFixed(3) : '';

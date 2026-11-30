@@ -535,3 +535,12 @@ Your brief: a sample week's high score after Ways out, its links switched on. Co
 - Ways out (agreed): a resting point, and on the way to High score it stays pinned while its content fades and drifts up (power2.in, 40px); its pale sky fades too without the scene (--ways-fade). Its loops pause once it has gone, and its content is out of reach of Tab then.
 - Found and fixed: the resting points of pinned sections (Full day, Ways out) used the section's own position, which a pin reports as the top of the screen once it takes hold, so a scroll crossing Ways out's stop went 35px past it. They now rest on the pin's start, which stays put.
 - Checked at 1440x900, 768x1024, 390x844, 375x667 (dev and production): 80/32px from the header, group above the hills (hills start 663 / 797 / 556 / 440, group ends 488 / 509 / 475 / 407) and the badge; nothing visible while rising; hand-over at 0/50/100%; counts mid-way and final; replay, including a quick up and down; header and phone menu links; contrast on the sky (label 7.7:1, captions 9.6:1, sub 12.1:1 or better); swipe and keyboard stops hero → Problem → How to play → Full day → Ways out → High score; Ways out unchanged in place; frame rate in the camera move 59–60 fps (44–52 with the CPU slowed 4x).
+
+## 2026-11-30 · Full day: the fade never stops half way
+
+- Problem (seen on the page): the resting point at the top of Full day worked, but once the reader scrolled on, nothing stopped the page inside the fade, so a short scroll left Full day half faded over the sky.
+- Now: if the scroll stops part way through the fade, the page finishes the move in the direction it was going (down: on to Ways out; up: back to Full day). ScrollTrigger snap on the fade, power2.inOut, --duration-exit-snap-min 400ms to --duration-exit-snap-max 900ms, after the scroll has been still for --delay-exit-snap 120ms.
+- The page's smooth scrolling for in-page links (base.css) is switched off while the glide runs; with it on, the glide stalled.
+- Checked at 1440x900: a 60px scroll down from Full day glides on to Ways out; 60px back up glides back to Full day; swipe, wheel, Page Down and arrow stops through the whole page unchanged. 390x844: a scroll stopped half way down the fade glides on to Ways out (the previous build stayed half faded).
+- Not yet: Ways out's fade into High score can still stop half way; the same fix applies there.
+

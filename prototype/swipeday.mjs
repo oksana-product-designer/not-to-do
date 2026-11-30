@@ -3,7 +3,7 @@
 import { chromium } from 'playwright';
 const [URL, PAUSE = '1200'] = process.argv.slice(2);
 const b = await chromium.launch({ args: ['--ignore-gpu-blocklist', '--enable-gpu', '--use-angle=metal'] });
-const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+const p = await b.newPage({ viewport: { width: +(process.env.W || 1440), height: +(process.env.H || 900) } });
 p.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
 await p.goto(URL);
 await p.waitForFunction(() => document.getElementById('scene').classList.contains('is-loaded'), null, { timeout: 60000 }).catch(() => {});
