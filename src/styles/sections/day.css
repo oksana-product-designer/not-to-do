@@ -27,7 +27,7 @@
    spare height (on tablet and up their time row grows, so the times stay centered) */
 .day__inner { flex: 1; }
 /* While pinned (day.js), Full day stays above Ways out rising underneath it, until its content has left */
-.day.is-day-pinned { z-index: var(--z-day-pinned); }
+.day.is-day-pinned { z-index: var(--z-raised); }
 .day__moments { flex: 1; }
 .day__head { text-align: center; }
 
@@ -127,20 +127,20 @@
    2. the sub settles: fade, small rise, blur clearing;
    3. the columns follow left to right, one step apart, each time ticking up as its column arrives. */
 @media (prefers-reduced-motion: no-preference) {
-  .day.is-day-ready:not(.is-day-in) .day__title .word-window > span { transform: translateY(105%) rotate(var(--rotate-hero-word)); opacity: 0; }
-  .day.is-day-ready:not(.is-day-in) .day__sub { opacity: 0; translate: 0 var(--shift-hero-item); filter: blur(var(--blur-hero-item)); }
-  .day.is-day-ready:not(.is-day-in) .day__moment { opacity: 0; translate: 0 var(--shift-hero-item); }
+  .day.is-day-ready:not(.is-day-in) .day__title .word-window > span { transform: translateY(105%) rotate(var(--reveal-word-rotate)); opacity: 0; }
+  .day.is-day-ready:not(.is-day-in) .day__sub { opacity: 0; translate: 0 var(--reveal-item-shift); filter: blur(var(--reveal-item-blur)); }
+  .day.is-day-ready:not(.is-day-in) .day__moment { opacity: 0; translate: 0 var(--reveal-item-shift); }
   .day.is-day-in .day__title .word-window > span {
-    transition: transform var(--duration-hero-word) var(--ease-hero), opacity var(--duration-hero-word) var(--ease-hero);
-    transition-delay: calc(var(--i, 0) * var(--stagger-hero-word));
+    transition: transform var(--reveal-word-duration) var(--reveal-ease), opacity var(--reveal-word-duration) var(--reveal-ease);
+    transition-delay: calc(var(--i, 0) * var(--reveal-word-stagger));
   }
   .day.is-day-in .day__sub {
-    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero), filter var(--duration-hero-item) var(--ease-hero);
-    transition-delay: calc(var(--stagger-hero-step) * 2);
+    transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease), filter var(--reveal-item-duration) var(--reveal-ease);
+    transition-delay: calc(var(--reveal-step-stagger) * 2);
   }
   .day.is-day-in .day__moment {
-    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero);
-    transition-delay: calc(var(--delay-day-columns) + var(--n, 0) * var(--stagger-day));
+    transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease);
+    transition-delay: calc(var(--reveal-main-delay) + var(--n, 0) * var(--reveal-item-stagger));
   }
   .day__moment:nth-child(2) { --n: 1; }
   .day__moment:nth-child(3) { --n: 2; }

@@ -15,7 +15,7 @@
   .js .act__stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
 
   /* Problem sits on the same screen as the hero, hidden until the clouds fully cover it (wipe.js). */
-  .js .problem { position: absolute; inset: 0; min-height: 0; visibility: hidden; padding-bottom: calc(var(--offset-nav) + 100lvh - 100svh); } /* its white fills the stage; the statement stays centered in the always-visible part */
+  .js .problem { position: absolute; inset: 0; min-height: 0; visibility: hidden; padding-bottom: calc(var(--header-bottom) + 100lvh - 100svh); } /* its white fills the stage; the statement stays centered in the always-visible part */
   .js .problem.is-uncovered { visibility: visible; }
   /* The hero fades out as the clouds arrive (wipe.js sets --wipe-hero) */
   .js .act .hero { opacity: var(--wipe-hero, 1); }
@@ -29,7 +29,7 @@
   /* Veil in front of the page: above hero and Problem, below the header (the header lives outside main).
      The real clouds are the 3D scene's; this soft cloud-white layer rises in with a long gradient edge
      as the camera enters them, makes the peak fully white, then sinks away and uncovers Problem top first. */
-  .js .wipe { display: block; position: absolute; inset: 0; z-index: var(--z-cloud-cover); pointer-events: none; overflow: hidden; }
+  .js .wipe { display: block; position: absolute; inset: 0; z-index: var(--z-raised); pointer-events: none; overflow: hidden; }
   .js .wipe__veil {
     position: absolute;
     top: 0;
@@ -45,5 +45,5 @@
 
 /* Reduced motion: no pin, no clouds. A short crossfade through cloud white between hero and Problem (wipe.js). */
 @media (prefers-reduced-motion: reduce) {
-  .js .act__veil { display: block; position: fixed; inset: 0; z-index: var(--z-cloud-cover); background: var(--color-surface-cloud); opacity: 0; pointer-events: none; }
+  .js .act__veil { display: block; position: fixed; inset: 0; z-index: var(--z-raised); background: var(--color-surface-cloud); opacity: 0; pointer-events: none; }
 }

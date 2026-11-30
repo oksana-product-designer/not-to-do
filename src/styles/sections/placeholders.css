@@ -7,4 +7,4 @@
 .placeholder { display: none; }
 
 /* Header links land the section below the floating header, not under it. */
-.placeholder { scroll-margin-top: var(--offset-nav); }
+.placeholder { scroll-margin-top: var(--header-bottom); }

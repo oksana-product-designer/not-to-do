@@ -22,7 +22,7 @@
 .hs__label {
   font-size: var(--text-caption);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-ways-caps);
+  letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
   color: var(--color-text-secondary);
 }
@@ -81,16 +81,16 @@
 /* Entrance (highscore.js adds is-hs-ready, then is-hs-in when the section is in place, and takes it away when the
    reader scrolls back up, so it plays again): the label, the number, the sub, then the stats left to right. */
 @media (prefers-reduced-motion: no-preference) {
-  .hs.is-hs-ready:not(.is-hs-in) :is(.hs__label, .hs__number, .hs__sub) { opacity: 0; translate: 0 var(--shift-hero-item); filter: blur(var(--blur-hero-item)); }
-  .hs.is-hs-ready:not(.is-hs-in) .hs__stat { opacity: 0; translate: 0 var(--shift-hero-item); }
+  .hs.is-hs-ready:not(.is-hs-in) :is(.hs__label, .hs__number, .hs__sub) { opacity: 0; translate: 0 var(--reveal-item-shift); filter: blur(var(--reveal-item-blur)); }
+  .hs.is-hs-ready:not(.is-hs-in) .hs__stat { opacity: 0; translate: 0 var(--reveal-item-shift); }
   .hs.is-hs-in :is(.hs__label, .hs__number, .hs__sub) {
-    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero), filter var(--duration-hero-item) var(--ease-hero);
+    transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease), filter var(--reveal-item-duration) var(--reveal-ease);
   }
-  .hs.is-hs-in .hs__number { transition-delay: var(--stagger-hero-step); }
-  .hs.is-hs-in .hs__sub { transition-delay: calc(var(--stagger-hero-step) * 2); }
+  .hs.is-hs-in .hs__number { transition-delay: var(--reveal-step-stagger); }
+  .hs.is-hs-in .hs__sub { transition-delay: calc(var(--reveal-step-stagger) * 2); }
   .hs.is-hs-in .hs__stat {
-    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero);
-    transition-delay: calc(var(--delay-section-main) + var(--n, 0) * var(--stagger-section-item));
+    transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease);
+    transition-delay: calc(var(--reveal-main-delay) + var(--n, 0) * var(--reveal-item-stagger));
   }
   .hs__stat:nth-child(2) { --n: 1; }
   .hs__stat:nth-child(3) { --n: 2; }

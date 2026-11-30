@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: center;
   /* same room above and below, so the text block sits in the middle of the screen (and clears the header) */
-  padding: var(--offset-nav) var(--space-4);
+  padding: var(--header-bottom) var(--space-4);
   text-align: center;
 }
 .hero__content {
@@ -21,10 +21,7 @@
 }
 /* Headline: the frame is as wide as the header and follows the screen width. The text size is fixed
    (does not scale with the screen): 44px on phones, 96px from tablet up. It wraps inside the frame. */
-.hero__title { width: 100%; font-size: var(--text-hero-title-phone); }
-@media (min-width: 768px) {
-  .hero__title { font-size: var(--text-hero-title); }
-}
+.hero__title { width: 100%; font-size: var(--text-hero-title); }
 .hero__sub { max-width: var(--measure-sub); font-size: var(--text-body); text-wrap: pretty; }
 .hero__actions {
   display: flex;
@@ -62,13 +59,13 @@
 @media (prefers-reduced-motion: no-preference) {
   /* Before */
   .hero.is-hero-ready:not(.is-hero-in) .hero__word > span {
-    transform: translateY(105%) rotate(var(--rotate-hero-word));
+    transform: translateY(105%) rotate(var(--reveal-word-rotate));
     opacity: 0;
   }
   .hero.is-hero-ready:not(.is-hero-in) .hero__item {
     opacity: 0;
-    translate: 0 var(--shift-hero-item);
-    filter: blur(var(--blur-hero-item));
+    translate: 0 var(--reveal-item-shift);
+    filter: blur(var(--reveal-item-blur));
   }
   .hero.is-hero-ready:not(.is-hero-in) .hero__actions { scale: var(--scale-hero-item); }
   .js .hero__word > span { transform-origin: left bottom; }
@@ -77,17 +74,17 @@
   .hero.is-hero-in:not(.is-hero-done) .hero__word > span {
     will-change: transform, opacity;
     transition:
-      transform var(--duration-hero-word) var(--ease-hero),
-      opacity var(--duration-hero-word) var(--ease-hero);
-    transition-delay: calc(var(--hero-delay, 0ms) + var(--i) * var(--stagger-hero-word));
+      transform var(--reveal-word-duration) var(--reveal-ease),
+      opacity var(--reveal-word-duration) var(--reveal-ease);
+    transition-delay: calc(var(--hero-delay, 0ms) + var(--i) * var(--reveal-word-stagger));
   }
   .hero.is-hero-in:not(.is-hero-done) .hero__item {
     transition:
-      opacity var(--duration-hero-item) var(--ease-hero),
-      translate var(--duration-hero-item) var(--ease-hero),
-      scale var(--duration-hero-item) var(--ease-hero),
-      filter var(--duration-hero-item) var(--ease-hero);
+      opacity var(--reveal-item-duration) var(--reveal-ease),
+      translate var(--reveal-item-duration) var(--reveal-ease),
+      scale var(--reveal-item-duration) var(--reveal-ease),
+      filter var(--reveal-item-duration) var(--reveal-ease);
     /* counted from the start of the last headline word */
-    transition-delay: calc(var(--hero-delay, 0ms) + (var(--words, 1) - 1) * var(--stagger-hero-word) + var(--k) * var(--stagger-hero-step));
+    transition-delay: calc(var(--hero-delay, 0ms) + (var(--words, 1) - 1) * var(--reveal-word-stagger) + var(--k) * var(--reveal-step-stagger));
   }
 }

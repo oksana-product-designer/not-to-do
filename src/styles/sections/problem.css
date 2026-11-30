@@ -9,7 +9,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--offset-nav) var(--space-4);
+  padding: var(--header-bottom) var(--space-4);
   text-align: center;
   color: var(--color-text-primary);
 }
@@ -25,11 +25,8 @@
   width: min(100%, var(--content-max));
 }
 .problem__title {
-  font-size: var(--text-statement-phone);
+  font-size: var(--text-statement);
   letter-spacing: var(--tracking-display);
-}
-@media (min-width: 768px) {
-  .problem__title { font-size: var(--text-statement); }
 }
 .problem__line { display: block; max-width: var(--measure-problem); margin-inline: auto; text-wrap: balance; }
 /* Second line group ("We did some research. You don't.") lands grey, not black (Oksana). */
@@ -41,13 +38,13 @@
 /* Each word becomes a .word-window (base.css) once problem.js is ready. */
 @media (prefers-reduced-motion: no-preference) {
   .problem.is-words-ready:not(.is-words-in) .problem__word > span {
-    transform: translateY(105%) rotate(var(--rotate-hero-word));
+    transform: translateY(105%) rotate(var(--reveal-word-rotate));
     opacity: 0;
   }
   .problem.is-words-ready.is-words-in .problem__word > span {
     transition:
-      transform var(--duration-hero-word) var(--ease-hero),
-      opacity var(--duration-hero-word) var(--ease-hero);
-    transition-delay: calc(var(--i) * var(--stagger-hero-word));
+      transform var(--reveal-word-duration) var(--reveal-ease),
+      opacity var(--reveal-word-duration) var(--reveal-ease);
+    transition-delay: calc(var(--i) * var(--reveal-word-stagger));
   }
 }

@@ -4,7 +4,7 @@
    When it shows: intro.js (class is-shown, after the intro). How it shows: this file. */
 .nav {
   position: fixed;
-  top: var(--offset-nav-top);
+  top: var(--nav-inset-top);
   left: 0;
   right: 0;
   z-index: var(--z-nav);
@@ -19,7 +19,7 @@
   min-height: var(--size-nav-height);
   padding: var(--space-2);
   background: var(--color-surface-default);
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-pill);
   box-shadow: var(--shadow-card);
 }
 .nav__wordmark {
@@ -42,7 +42,7 @@
   align-items: center;
   min-height: var(--size-touch-target);
   padding-inline: var(--space-3);
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-pill);
   color: var(--color-text-secondary);
   font-size: var(--text-small);
   font-weight: var(--weight-medium);
@@ -62,7 +62,7 @@
   min-height: var(--size-touch-target);
   padding-inline: var(--space-4);
   border: 0;
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-text-primary);
   font-size: var(--text-small);
@@ -108,12 +108,12 @@
 }
 .js .nav:not(.is-shown), .is-intro-lingering .nav, .is-hero-pending .nav {
   opacity: 0;
-  translate: 0 calc(-100% - var(--offset-nav-top));
+  translate: 0 calc(-100% - var(--nav-inset-top));
   visibility: hidden;
 }
 .js .nav.is-animated.is-shown {
   transition:
-    opacity var(--duration-nav) var(--ease-hero) var(--nav-delay, 0ms),
-    translate var(--duration-nav) var(--ease-hero) var(--nav-delay, 0ms),
+    opacity var(--duration-nav) var(--reveal-ease) var(--nav-delay, 0ms),
+    translate var(--duration-nav) var(--reveal-ease) var(--nav-delay, 0ms),
     visibility 0s linear var(--nav-delay, 0ms);
 }

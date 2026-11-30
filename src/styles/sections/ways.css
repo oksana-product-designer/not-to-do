@@ -16,7 +16,7 @@
   padding: var(--offset-section-top) var(--space-6) var(--gap-section-edge); /* header to stage = stage to the bottom edge */
   padding-bottom: calc(var(--gap-section-edge) + 100lvh - 100svh); /* the content keeps to the always-visible part of a phone screen */
   /* (without the 3D scene) the pale sky; it thins out as Ways out fades away into High score (--ways-exit, ways.js) */
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--sky-fallback-top) calc((1 - var(--ways-exit, 0)) * 100%), var(--color-surface-default-clear)), color-mix(in srgb, var(--sky-fallback-mid) calc((1 - var(--ways-exit, 0)) * 100%), var(--color-surface-default-clear)) 60%, color-mix(in srgb, var(--sky-fallback-bottom) calc((1 - var(--ways-exit, 0)) * 100%), var(--color-surface-default-clear)));
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--color-sky-top) calc((1 - var(--ways-exit, 0)) * 100%), var(--color-surface-default-clear)), color-mix(in srgb, var(--color-sky-mid) calc((1 - var(--ways-exit, 0)) * 100%), var(--color-surface-default-clear)) 60%, color-mix(in srgb, var(--color-sky-bottom) calc((1 - var(--ways-exit, 0)) * 100%), var(--color-surface-default-clear)));
   color: var(--color-text-primary);
 }
 /* With the 3D scene: no background of its own, the clouded sky shows through */
@@ -30,12 +30,12 @@
   right: 0;
   bottom: 100%;
   height: var(--length-ways-sky-above);
-  background: var(--sky-fallback-top);
+  background: var(--color-sky-top);
   pointer-events: none;
 }
 .scene.is-loaded ~ main .ways.is-ways-rising::before { content: none; }
 /* While pinned on its way to High score, it stays above High score rising underneath it */
-.ways.is-ways-pinned { z-index: var(--z-day-pinned); }
+.ways.is-ways-pinned { z-index: var(--z-raised); }
 
 /* Stage: the center band and the rows share one cell; the band sits on top. */
 .ways__stage {
@@ -133,7 +133,7 @@
   min-width: 0;
   font-size: var(--text-caption);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-ways-caps);
+  letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--color-text-primary); /* not muted: --color-text-secondary is under AA on the darkest sky behind the top rows */
@@ -182,13 +182,13 @@
   height: var(--size-ways-pill-height);
   padding: 0 var(--padding-ways-pill-x);
   border: 1px solid var(--color-border-sky);
-  border-radius: var(--radius-chip);
+  border-radius: var(--radius-pill);
   font-size: var(--text-caption);
-  font-weight: var(--weight-button);
-  letter-spacing: var(--tracking-ways-caps);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--button-text);
+  color: var(--color-text-primary);
   transition: background-color var(--duration-ways-lit) var(--ease-enter), border-color var(--duration-ways-lit) var(--ease-enter);
 }
 .ways__pill.is-lit { background-color: var(--color-accent-brand); border-color: var(--color-accent-brand); }
@@ -274,18 +274,18 @@
    2. the rows follow top to bottom, one step apart; the Pause button comes last;
    3. the rows drift: up together (tablet and up), and sideways row by row, alternating direction and speed. */
 @media (prefers-reduced-motion: no-preference) {
-  .ways.is-ways-ready:not(.is-ways-in) :is(.ways__number, .ways__line, .ways__more, .ways__pause) { opacity: 0; translate: 0 var(--shift-hero-item); filter: blur(var(--blur-hero-item)); }
-  .ways.is-ways-ready:not(.is-ways-in) :is(.ways__task, .ways__row) { opacity: 0; translate: 0 var(--shift-hero-item); }
+  .ways.is-ways-ready:not(.is-ways-in) :is(.ways__number, .ways__line, .ways__more, .ways__pause) { opacity: 0; translate: 0 var(--reveal-item-shift); filter: blur(var(--reveal-item-blur)); }
+  .ways.is-ways-ready:not(.is-ways-in) :is(.ways__task, .ways__row) { opacity: 0; translate: 0 var(--reveal-item-shift); }
   .ways.is-ways-ready:not(.is-ways-in) .ways__bubble { opacity: 0; scale: var(--scale-ways-bubble-in); } /* the cloud swells in with the count */
-  .ways.is-ways-in .ways__bubble { transition: opacity var(--duration-hero-item) var(--ease-hero), scale var(--duration-hero-item) var(--ease-hero); }
+  .ways.is-ways-in .ways__bubble { transition: opacity var(--reveal-item-duration) var(--reveal-ease), scale var(--reveal-item-duration) var(--reveal-ease); }
   .ways.is-ways-in :is(.ways__number, .ways__line, .ways__more, .ways__pause) {
-    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero), filter var(--duration-hero-item) var(--ease-hero);
+    transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease), filter var(--reveal-item-duration) var(--reveal-ease);
   }
-  .ways.is-ways-in .ways__more { transition-delay: var(--stagger-hero-step); }
-  .ways.is-ways-in .ways__pause { transition-delay: calc(var(--delay-section-main) + var(--ways-rows-shown, 10) * var(--stagger-section-item)); }
+  .ways.is-ways-in .ways__more { transition-delay: var(--reveal-step-stagger); }
+  .ways.is-ways-in .ways__pause { transition-delay: calc(var(--reveal-main-delay) + var(--ways-rows-shown, 10) * var(--reveal-item-stagger)); }
   .ways.is-ways-in :is(.ways__task, .ways__row) {
-    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero), color var(--duration-ways-lit) var(--ease-enter);
-    transition-delay: calc(var(--delay-section-main) + var(--n, 0) * var(--stagger-section-item)), calc(var(--delay-section-main) + var(--n, 0) * var(--stagger-section-item)), 0s;
+    transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease), color var(--duration-ways-lit) var(--ease-enter);
+    transition-delay: calc(var(--reveal-main-delay) + var(--n, 0) * var(--reveal-item-stagger)), calc(var(--reveal-main-delay) + var(--n, 0) * var(--reveal-item-stagger)), 0s;
   }
 
   .ways.is-ways-ready .ways__track { transform: translate3d(var(--ways-shift-x, 0px), 0, 0); } /* one group sits before what is on screen (ways.js) */

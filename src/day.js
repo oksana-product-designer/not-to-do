@@ -111,8 +111,8 @@ export function initDay() {
   const play = () => {
     const id = ++run;
     section.classList.add('is-day-in', 'is-counting');
-    const start = tokenMs('--delay-day-columns', 240);
-    const stagger = tokenMs('--stagger-day', 70);
+    const start = tokenMs('--reveal-main-delay', 240);
+    const stagger = tokenMs('--reveal-item-stagger', 70);
     const ms = tokenMs('--duration-day-tick', 1200);
     times.forEach((el, i) => {
       if (i === 0) return; // 09:00 does not tick

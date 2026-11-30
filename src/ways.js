@@ -293,7 +293,7 @@ export function initWays() {
     const id = ++run;
     section.classList.add('is-ways-in');
     count(id);
-    const arrive = tokenMs('--delay-section-main', 240) + rowsShown * tokenMs('--stagger-section-item', 70) + tokenMs('--duration-hero-item', 800);
+    const arrive = tokenMs('--reveal-main-delay', 240) + rowsShown * tokenMs('--reveal-item-stagger', 70) + tokenMs('--reveal-item-duration', 800);
     clearTimeout(loopTimer);
     loopTimer = setTimeout(() => {
       if (id !== run) return;

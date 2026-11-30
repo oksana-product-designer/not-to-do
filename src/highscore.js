@@ -57,12 +57,12 @@ export function initHighScore() {
   const play = () => {
     const id = ++run;
     section.classList.add('is-hs-in', 'is-counting');
-    const stepMs = tokenMs('--stagger-hero-step', 120);
-    const countsEnd = Math.max(stepMs + tokenMs('--duration-hs-count', 1600), tokenMs('--delay-section-main', 240) + (counters.length - 2) * tokenMs('--stagger-section-item', 70) + tokenMs('--duration-hs-stat-count', 900));
+    const stepMs = tokenMs('--reveal-step-stagger', 120);
+    const countsEnd = Math.max(stepMs + tokenMs('--duration-hs-count', 1600), tokenMs('--reveal-main-delay', 240) + (counters.length - 2) * tokenMs('--reveal-item-stagger', 70) + tokenMs('--duration-hs-stat-count', 900));
     setTimeout(() => { if (id === run) section.classList.remove('is-counting'); }, countsEnd + 50); // every count has landed
     setTimeout(() => { if (id === run) count(counters[0], true, tokenMs('--duration-hs-count', 1600), id); }, stepMs);
-    const main = tokenMs('--delay-section-main', 240);
-    const stagger = tokenMs('--stagger-section-item', 70);
+    const main = tokenMs('--reveal-main-delay', 240);
+    const stagger = tokenMs('--reveal-item-stagger', 70);
     counters.slice(1).forEach((c, i) => {
       setTimeout(() => { if (id === run) count(c, false, tokenMs('--duration-hs-stat-count', 900), id); }, main + i * stagger);
     });

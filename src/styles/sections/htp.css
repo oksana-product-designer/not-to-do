@@ -5,7 +5,7 @@
    of scroll. Levels on the left, one live app card on the right that htp.js moves through the levels. */
 .htp {
   position: relative;
-  padding: var(--offset-nav) var(--space-4) var(--space-9);
+  padding: var(--header-bottom) var(--space-4) var(--space-9);
   scroll-margin-top: 0; /* the stage itself leaves room for the header */
   color: var(--color-text-primary);
 }
@@ -14,7 +14,7 @@
 .htp__sky {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, var(--color-surface-cloud), var(--sky-fallback-top) var(--size-htp-fade), var(--sky-fallback-mid) 60%, var(--sky-fallback-bottom));
+  background: linear-gradient(to bottom, var(--color-surface-cloud), var(--color-sky-top) var(--size-htp-fade), var(--color-sky-mid) 60%, var(--color-sky-bottom));
 }
 /* With the 3D scene: no background of its own. Problem's white has already dissolved into the real sky. */
 .scene.is-loaded ~ main .htp__sky { display: none; }
@@ -67,16 +67,16 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: var(--gap-htp-group);
+  gap: var(--gap-section-group);
   /* bottom room keeps the steps clear of the "Built with Spline" badge (bottom right) */
-  padding: var(--offset-nav) var(--space-6) var(--space-9);
+  padding: var(--header-bottom) var(--space-6) var(--space-9);
 }
 .htp.is-pinned .htp__head { margin-bottom: 0; }
 .htp.is-pinned .htp__body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--gap-htp-group);
+  gap: var(--gap-section-group);
   width: min(100%, var(--content-max));
   margin-inline: auto;
   /* the card's shown width: the steps row matches it */
@@ -103,13 +103,13 @@
 .htp.is-pinned .htp__level:not(.is-active) .htp__level-title { font-weight: var(--weight-medium); }
 .htp.is-pinned .htp__level-text {
   opacity: 0;
-  translate: 0 var(--shift-hero-item);
+  translate: 0 var(--reveal-item-shift);
   transition: opacity var(--duration-fast) var(--ease-exit), translate var(--duration-fast) var(--ease-exit);
 }
 .htp.is-pinned .htp__level.is-active .htp__level-text {
   opacity: 1;
   translate: 0 0;
-  transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero);
+  transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease);
 }
 
 /* Progress: a thin horizontal bar on top of each step. The active one fills left to right with the scroll
@@ -118,7 +118,7 @@
   display: block;
   height: var(--size-htp-progress);
   margin-bottom: var(--space-3);
-  border-radius: var(--radius-chip);
+  border-radius: var(--radius-pill);
   background: var(--htp-progress-track);
   overflow: hidden;
 }
@@ -148,7 +148,7 @@
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  box-shadow: var(--shadow-htp-lift);
+  box-shadow: var(--shadow-float);
   opacity: var(--htp-glow, 0);
 }
 .htp-card--level-3 { --htp-glow: 1; }
@@ -174,7 +174,7 @@
   flex-shrink: 0;
   padding: 0 var(--space-2);
   border: 1px solid var(--color-text-primary);
-  border-radius: var(--radius-chip);
+  border-radius: var(--radius-pill);
   font-size: var(--text-caption);
   font-weight: var(--weight-strong);
   white-space: nowrap;
@@ -188,7 +188,7 @@
 }
 .htp-card__label { display: block; color: var(--color-text-secondary); }
 .htp-card__value { display: block; }
-.htp-card__empty { display: inline-block; width: 70%; height: var(--space-3); border-radius: var(--radius-chip); background: var(--color-border-subtle); vertical-align: middle; }
+.htp-card__empty { display: inline-block; width: 70%; height: var(--space-3); border-radius: var(--radius-pill); background: var(--color-border-subtle); vertical-align: middle; }
 /* Instead reel (live card): one line tall window, the list slides up through it */
 .htp-card__reel-window { display: block; height: calc(1em * var(--line-height-text)); overflow: hidden; }
 .htp-card__reel { display: block; will-change: transform; }
@@ -210,12 +210,12 @@
   gap: var(--space-2);
   min-height: var(--size-timer-button-height);
   padding: 0 var(--padding-timer-button-x);
-  border-radius: var(--radius-button);
+  border-radius: var(--radius-pill);
   background-color: var(--color-surface-neutral);
-  color: var(--button-text);
-  font-size: var(--text-button);
+  color: var(--color-text-primary);
+  font-size: var(--text-small);
   line-height: var(--line-height-button);
-  font-weight: var(--weight-button);
+  font-weight: var(--weight-medium);
   white-space: nowrap;
   transition: box-shadow var(--duration-micro) var(--ease-enter);
 }
@@ -254,8 +254,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* Before */
-  .htp.is-pinned.is-entrance-ready:not(.is-entered) .htp__word > span { transform: translateY(105%) rotate(var(--rotate-hero-word)); opacity: 0; }
-  .htp.is-pinned.is-entrance-ready:not(.is-entered) .htp__sub { opacity: 0; translate: 0 var(--shift-hero-item); filter: blur(var(--blur-hero-item)); }
+  .htp.is-pinned.is-entrance-ready:not(.is-entered) .htp__word > span { transform: translateY(105%) rotate(var(--reveal-word-rotate)); opacity: 0; }
+  .htp.is-pinned.is-entrance-ready:not(.is-entered) .htp__sub { opacity: 0; translate: 0 var(--reveal-item-shift); filter: blur(var(--reveal-item-blur)); }
   .htp.is-pinned.is-entrance-ready:not(.is-entered) .htp__demo {
     opacity: 0;
     translate: 0 var(--shift-htp-card);
@@ -267,34 +267,34 @@
   .htp.is-pinned.is-entrance-ready:not(.is-entered) .htp__level-heading,
   .htp.is-pinned.is-entrance-ready:not(.is-entered) .htp__level-more { opacity: 0; translate: 0 var(--space-3); }
 
-  /* During: one curve (--ease-hero), staggered start times */
+  /* During: one curve (--reveal-ease), staggered start times */
   .htp.is-pinned.is-entered .htp__word > span {
-    transition: transform var(--duration-hero-word) var(--ease-hero), opacity var(--duration-hero-word) var(--ease-hero);
-    transition-delay: calc(var(--i, 0) * var(--stagger-hero-word));
+    transition: transform var(--reveal-word-duration) var(--reveal-ease), opacity var(--reveal-word-duration) var(--reveal-ease);
+    transition-delay: calc(var(--i, 0) * var(--reveal-word-stagger));
   }
   .htp.is-pinned.is-entered .htp__sub {
-    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero), filter var(--duration-hero-item) var(--ease-hero);
-    transition-delay: calc(var(--stagger-hero-step) * 2);
+    transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease), filter var(--reveal-item-duration) var(--reveal-ease);
+    transition-delay: calc(var(--reveal-step-stagger) * 2);
   }
   .htp.is-pinned.is-entered .htp__demo {
-    transition: opacity var(--duration-htp-card) var(--ease-hero), translate var(--duration-htp-card) var(--ease-hero),
-      rotate var(--duration-htp-card) var(--ease-hero), scale var(--duration-htp-card) var(--ease-hero);
-    transition-delay: var(--delay-htp-card);
+    transition: opacity var(--duration-htp-card) var(--reveal-ease), translate var(--duration-htp-card) var(--reveal-ease),
+      rotate var(--duration-htp-card) var(--reveal-ease), scale var(--duration-htp-card) var(--reveal-ease);
+    transition-delay: var(--reveal-main-delay);
   }
   .htp.is-pinned.is-entered .htp-card--live > * {
-    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero);
-    transition-delay: calc(var(--delay-htp-card) + var(--delay-htp-card-content) + var(--n, 0) * var(--stagger-htp-step));
+    transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease);
+    transition-delay: calc(var(--reveal-main-delay) + var(--delay-htp-card-content) + var(--n, 0) * var(--reveal-item-stagger));
   }
   .htp.is-pinned.is-entered .htp-card--live > :nth-child(2) { --n: 1; }
   .htp.is-pinned.is-entered .htp-card--live > :nth-child(3) { --n: 2; }
   .htp.is-pinned.is-entered .htp__progress {
-    transition: scale var(--duration-hero-item) var(--ease-hero);
-    transition-delay: calc(var(--delay-htp-steps) + var(--n, 0) * var(--stagger-htp-step));
+    transition: scale var(--reveal-item-duration) var(--reveal-ease);
+    transition-delay: calc(var(--delay-htp-steps) + var(--n, 0) * var(--reveal-item-stagger));
   }
   .htp.is-pinned.is-entered .htp__level-heading,
   .htp.is-pinned.is-entered .htp__level-more {
-    transition: opacity var(--duration-hero-item) var(--ease-hero), translate var(--duration-hero-item) var(--ease-hero);
-    transition-delay: calc(var(--delay-htp-steps) + var(--stagger-htp-step) * 2 + var(--n, 0) * var(--stagger-htp-step));
+    transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease);
+    transition-delay: calc(var(--delay-htp-steps) + var(--reveal-item-stagger) * 2 + var(--n, 0) * var(--reveal-item-stagger));
   }
   .htp.is-pinned .htp__level:nth-child(2) { --n: 1; }
   .htp.is-pinned .htp__level:nth-child(3) { --n: 2; }
@@ -305,7 +305,7 @@
    step's title and text below them. All three steps share that spot; the inactive ones are invisible
    (still read by screen readers), so nothing moves when the step changes. */
 @media (max-width: 767px) {
-  .htp.is-pinned .htp__stage { padding: var(--offset-nav) var(--space-4) var(--space-7); }
+  .htp.is-pinned .htp__stage { padding: var(--header-bottom) var(--space-4) var(--space-7); }
   .htp.is-pinned .htp-card--live { width: 100%; zoom: 1; }
   .htp.is-pinned .htp__demo { width: 100%; }
   .htp.is-pinned .htp__body { --htp-card-shown: 100%; }
@@ -324,7 +324,7 @@
   .htp.is-pinned .htp__level .htp__level-heading { transition: opacity var(--duration-fast) var(--ease-exit); }
   .htp.is-pinned .htp__level:not(.is-active) .htp__level-heading { opacity: 0; pointer-events: none; }
   .htp.is-pinned .htp__level:not(.is-active) .htp__level-heading:focus-within { opacity: 1; }
-  .htp.is-pinned .htp__level.is-active .htp__level-heading { transition: opacity var(--duration-hero-item) var(--ease-hero); }
+  .htp.is-pinned .htp__level.is-active .htp__level-heading { transition: opacity var(--reveal-item-duration) var(--reveal-ease); }
   /* the bars sit in a row above, one third of the width each */
   .htp.is-pinned .htp__progress {
     position: absolute;

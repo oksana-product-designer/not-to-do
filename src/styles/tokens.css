@@ -56,13 +56,12 @@
   /* Tier 3 · Component tokens */
   --button-primary-bg: var(--color-accent-brand);
   --button-secondary-bg: var(--color-surface-neutral);
-  --button-text: var(--color-text-primary);
   --button-disabled-text: var(--color-text-secondary);
   --timer-button-active-bg: var(--color-feedback-active);
   --nav-link-current: var(--color-text-primary);
-  --sky-fallback-top: var(--color-blue-300);    /* pale sky without the 3D scene (phones, reduced motion, no JS) */
-  --sky-fallback-mid: var(--color-blue-200);
-  --sky-fallback-bottom: var(--color-blue-50);
+  --color-sky-top: var(--color-blue-300);    /* pale sky without the 3D scene (phones, reduced motion, no JS) */
+  --color-sky-mid: var(--color-blue-200);
+  --color-sky-bottom: var(--color-blue-50);
   --htp-progress-track: color-mix(in srgb, var(--color-text-primary) var(--alpha-10), transparent);
   --mist: color-mix(in srgb, var(--color-surface-default) 95%, transparent);  /* cloud wisps in front of the intro text */
   --mist-edge: color-mix(in srgb, var(--color-surface-default) 0%, transparent);
@@ -79,9 +78,7 @@
   --text-display: clamp(3.5rem, 1rem + 11vw, 12rem);     /* intro parts (fluid, intro only) */
   --text-intro: clamp(2.75rem, 1.5rem + 5vw, 6rem);      /* intro lines without JS or with reduced motion (fluid, intro only) */
   --text-hero-title: 6rem;                 /* hero H1, Imbue: 96px from 768 up */
-  --text-hero-title-phone: 2.75rem;        /* hero H1 on phones: 44px (Oksana's choice, kept) */
   --text-statement: 5rem;                  /* Problem statement, Imbue: 80px from 768 up */
-  --text-statement-phone: 2.75rem;         /* Problem statement on phones: 44px */
   --text-h2: 4rem;                         /* section titles (H2), Imbue: 64px; 40px on phones */
   --text-h3: 1.5rem;                       /* sub-headings (H3), Inter: 24px; 20px on phones */
   --text-wordmark: 1.5rem;                 /* header wordmark, Imbue: 24px */
@@ -117,8 +114,7 @@
 
   /* Radii */
   --radius-card: 24px;
-  --radius-button: 999px;
-  --radius-chip: 999px;
+  --radius-pill: 999px;                    /* buttons, chips, pills */
 
   /* Shadows */
   --shadow-card: 0 8px 24px rgba(20, 20, 20, 0.08);
@@ -126,9 +122,7 @@
 
   /* Buttons: the Figma UI Kit components (Primary, Secondary, Outlined, Timer). One size: 56px tall.
      Hover and pressed darken the fill with --color-overlay-hover and -pressed; no shadow, no lift, no shrink. */
-  --text-button: 0.875rem;                 /* Figma "Regular 14": Inter Medium 14/20 */
   --line-height-button: 1.25rem;
-  --weight-button: var(--weight-medium);
   --size-button-height: 56px;
   --padding-button-x: var(--space-6);      /* 32px */
   --gap-button: var(--space-2);            /* 8px between icon and label */
@@ -172,16 +166,16 @@
   --duration-hero-reveal: 3200ms;          /* clouds part and the hills rise (read by scroll.js) */
   --delay-hero-in: 2000ms;                 /* after the intro hands over: headline waits until the hills have mostly landed (read by hero.js) */
   --delay-hero-in-scroll: 120ms;           /* reader scrolled to the hero: headline starts almost at once (read by hero.js) */
-  --duration-hero-word: 1100ms;            /* one headline word rising out of its mask */
-  --stagger-hero-word: 80ms;               /* gap between one word starting and the next */
-  --rotate-hero-word: 4deg;                /* each word starts slightly tilted and straightens as it lands */
-  --stagger-hero-step: 120ms;              /* after the headline: sub, buttons, header, scroll cue each start this much after the previous */
-  --duration-hero-item: 800ms;             /* sub, buttons, scroll cue settling in */
-  --shift-hero-item: 16px;                 /* they rise this much */
+  --reveal-word-duration: 1100ms;            /* one headline word rising out of its mask */
+  --reveal-word-stagger: 80ms;               /* gap between one word starting and the next */
+  --reveal-word-rotate: 4deg;                /* each word starts slightly tilted and straightens as it lands */
+  --reveal-step-stagger: 120ms;              /* after the headline: sub, buttons, header, scroll cue each start this much after the previous */
+  --reveal-item-duration: 800ms;             /* sub, buttons, scroll cue settling in */
+  --reveal-item-shift: 16px;                 /* they rise this much */
   --scale-hero-item: 0.94;                 /* the button row grows from this size */
-  --blur-hero-item: 6px;                   /* blur that clears as they land */
+  --reveal-item-blur: 6px;                   /* blur that clears as they land */
   --duration-nav: 700ms;                   /* header sliding down (and back up) */
-  --ease-hero: cubic-bezier(0.16, 1, 0.3, 1);  /* long, silky deceleration for the headline */
+  --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);  /* long, silky deceleration for the headline */
 
   /* Landings (landing.js): every section's resting point holds a downward scroll this long */
   --duration-landing-min: 1000ms;          /* at least this long, even if the reader scrolls again */
@@ -220,23 +214,19 @@
   --rotate-htp-card: 12deg;                /* the card starts tipped back (3D) and flattens as it lands */
   --perspective-htp: 1400px;               /* depth for that tip */
   --duration-htp-card: 1200ms;             /* the card's arrival (a dramatic reveal, the section's main visual) */
-  --delay-section-main: 240ms;             /* content sections: the main element starts this long after the title words, while they are still rising */
-  --stagger-section-item: 70ms;            /* content sections: repeated items (steps, columns, rows) arrive this far apart, in reading order */
-  --delay-htp-card: var(--delay-section-main); /* the card starts as the title words are rising */
+  --reveal-main-delay: 240ms;             /* content sections: the main element starts this long after the title words, while they are still rising */
+  --reveal-item-stagger: 70ms;            /* content sections: repeated items (steps, columns, rows) arrive this far apart, in reading order */
   --delay-htp-card-content: 420ms;         /* its contents start this long after the card */
   --delay-htp-steps: 800ms;                /* the steps start as the card is landing */
-  --stagger-htp-step: var(--stagger-section-item); /* card rows and steps arrive this far apart */
   --size-htp-progress: 3px;                /* progress bar height (horizontal, on top of each step) */
   --size-htp-card: 480px;                  /* demo card width (before scaling) */
   --scale-htp-card: 1.45;                  /* the live card is the main visual: shown 1.45x larger (about 700px wide) */
   --scale-htp-card-short: 1.25;            /* screens under 860px tall */
   --scale-htp-card-tablet: 1.1;            /* tablet: a little smaller so it fits with the steps row */
   --gap-section-group: var(--space-7);     /* content sections: title block, main element and the rest, the same 48px between each */
-  --gap-htp-group: var(--gap-section-group);
   --htp-type-share: 0.55;                  /* share of level 1 used to type the title; the estimate ticks up in the rest */
   --htp-shuffle-turns: 3;                  /* times the Instead reel spins through the options before landing */
   --htp-count-share: 0.8;                  /* share of level 3 used to count the tracked time up */
-  --shadow-htp-lift: var(--shadow-float);  /* at level 3 the card lifts with the default deeper shadow (Oksana: no pink glow) */
 
   /* How to play to Full day: the clouds fill the screen in between */
   --length-cloud-bridge: 80vh;             /* scroll between the two sections where the camera sinks into the clouds (3D scene only) */
@@ -248,15 +238,13 @@
   --text-day-time-phone: 2rem;             /* 32px on phones, beside the event */
   --size-day-time-col: 4rem;               /* phones: width of the time column, so the events line up */
   --size-day-height: 420px;                /* height of the five columns */
-  --stagger-day: var(--stagger-section-item); /* the columns appear this far apart, left to right (read by day.js) */
-  --delay-day-columns: var(--delay-section-main); /* the columns start as the title words are rising (read by day.js) */
   --duration-day-tick: 1200ms;             /* each time ticks up from the previous one over this long (read by day.js) */
 
   /* Screen 5 · Ways out */
   --text-ways-count: 10rem;                /* the big count in the center, Imbue: 160px on desktop */
   --text-ways-count-tablet: 7.5rem;        /* 120px from 768 to 1279 */
   --text-ways-count-phone: 5rem;           /* 80px on phones, over the middle of the list */
-  --tracking-ways-caps: 0.04em;            /* uppercase tasks and pills: a little air between capitals */
+  --tracking-caps: 0.04em;            /* uppercase tasks and pills: a little air between capitals */
   --tracking-ways-caps-phone: 0.02em;      /* tighter on phones, where a task and its pill share one row */
   --size-ways-row: 64px;                   /* one task and its row of pills */
   --size-ways-row-phone: 44px;             /* phones: one task and its pill */
@@ -305,8 +293,7 @@
   /* Layers */
   --z-scene: 0;
   --z-content: 1;
-  --z-day-pinned: 2;                       /* a section pinned over the next one while its content leaves (Full day over Ways out, Ways out over High score) */
-  --z-cloud-cover: 2;                      /* the wipe's clouds, above hero and Problem, inside the page layer (the header stays above) */
+  --z-raised: 2;                           /* above the page: a pinned section over the next one while its content leaves, and the wipe's clouds over hero and Problem (the header stays above) */
   --z-nav: 10;
   --z-skip: 20;
 
@@ -319,12 +306,12 @@
   --measure-title: 16ch;
   --content-max: 1120px;
   --measure-sub: 34em;                     /* hero sub line length */
-  --offset-nav-top: 16px;                  /* header distance from the top of the screen */
+  --nav-inset-top: 16px;                  /* header distance from the top of the screen */
   --size-nav-height: 64px;                 /* header pill height */
-  --offset-nav: calc(var(--offset-nav-top) + var(--size-nav-height) + var(--space-4)); /* room left above a section when a header link scrolls to it */
+  --header-bottom: calc(var(--nav-inset-top) + var(--size-nav-height) + var(--space-4)); /* room left above a section when a header link scrolls to it */
   --gap-section-edge: calc(var(--space-8) + var(--space-4)); /* content sections: header to title = main element to the bottom of the screen (80px, 32px on phones) */
-  --offset-section-top: calc(var(--offset-nav-top) + var(--size-nav-height) + var(--gap-section-edge)); /* content sections: title this far from the top of the screen (160px; 112px on phones) */
-  --offset-hero-top: calc(var(--offset-nav) + var(--space-6));  /* hero text starts below the header */
+  --offset-section-top: calc(var(--nav-inset-top) + var(--size-nav-height) + var(--gap-section-edge)); /* content sections: title this far from the top of the screen (160px; 112px on phones) */
+  --offset-hero-top: calc(var(--header-bottom) + var(--space-6));  /* hero text starts below the header */
   --offset-hero-cue: 40px;                 /* hero scroll cue distance from the bottom edge of the screen (set by Oksana; between the 32 and 48 steps) */
   --offset-hero-cue-tablet: 96px;          /* tablet (768 to 1279): lifted above the "Built with Spline" badge in the bottom right */
   --length-intro-scroll: 440vh;            /* scroll distance while the intro is pinned (4 parts x 110vh) */
@@ -344,6 +331,8 @@
   :root {
     --text-h2: 2.5rem;                     /* 40px */
     --text-h3: 1.25rem;                    /* 20px */
+    --text-hero-title: 2.75rem;            /* 44px (Oksana's choice, kept) */
+    --text-statement: 2.75rem;             /* 44px */
     --text-body-l: 1.125rem;               /* 18px */
     --gap-section-edge: var(--space-6);    /* 32px: a section fits one phone screen */
   }

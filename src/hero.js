@@ -62,8 +62,8 @@ export function initHero() {
   const play = (delayMs) => {
     if (played) return;
     played = true;
-    const stagger = tokenMs('--stagger-hero-word', 80);
-    const step = tokenMs('--stagger-hero-step', 120);
+    const stagger = tokenMs('--reveal-word-stagger', 80);
+    const step = tokenMs('--reveal-step-stagger', 120);
     // Order: the header first, then (one step later) the headline words, sub, buttons and scroll cue.
     const textStart = delayMs + step;
     const lastWord = textStart + (words.length - 1) * stagger; // when the last headline word starts
@@ -77,8 +77,8 @@ export function initHero() {
     void hero.offsetWidth; // commit the hidden state so the transition has somewhere to start
     hero.classList.add('is-hero-in');
     root.classList.remove('is-hero-pending');
-    const wordsEnd = lastWord + tokenMs('--duration-hero-word', 1100);
-    const itemsEnd = lastWord + 3 * step + tokenMs('--duration-hero-item', 800);
+    const wordsEnd = lastWord + tokenMs('--reveal-word-duration', 1100);
+    const itemsEnd = lastWord + 3 * step + tokenMs('--reveal-item-duration', 800);
     clearTimeout(doneTimer);
     doneTimer = setTimeout(() => hero.classList.add('is-hero-done'), Math.max(wordsEnd, itemsEnd));
   };
