@@ -37,7 +37,7 @@
     right: 0;
     height: calc(100vh + var(--size-wipe-edge));
     height: calc(100lvh + var(--size-wipe-edge));
-    background: linear-gradient(to bottom, var(--color-cloud-cover-edge), var(--color-cloud-cover) var(--size-wipe-edge));
+    background: linear-gradient(to bottom, var(--color-surface-cloud-clear), var(--color-surface-cloud) var(--size-wipe-edge));
     will-change: transform;
     transform: translate3d(0, 100vh, 0); /* below the screen until wipe.js places it */
   }
@@ -45,5 +45,5 @@
 
 /* Reduced motion: no pin, no clouds. A short crossfade through cloud white between hero and Problem (wipe.js). */
 @media (prefers-reduced-motion: reduce) {
-  .js .act__veil { display: block; position: fixed; inset: 0; z-index: var(--z-cloud-cover); background: var(--color-cloud-cover); opacity: 0; pointer-events: none; }
+  .js .act__veil { display: block; position: fixed; inset: 0; z-index: var(--z-cloud-cover); background: var(--color-surface-cloud); opacity: 0; pointer-events: none; }
 }
