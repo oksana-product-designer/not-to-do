@@ -2,7 +2,7 @@
    Default (no JS, or reduced motion): all four parts are plain stacked text on one screen.
    Staged (JS + motion welcome): the section is tall, the stage is pinned, and the
    parts share one spot and swap as the reader scrolls. */
-.intro { position: relative; color: var(--color-intro-text); text-align: center; }
+.intro { position: relative; color: var(--color-text-primary); text-align: center; }
 
 .intro__stage {
   position: relative;
@@ -37,7 +37,7 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-  color: var(--color-intro-text);
+  color: var(--color-text-primary);
   font-weight: var(--weight-medium);
   text-underline-offset: var(--space-1);
 }
