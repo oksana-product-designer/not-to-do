@@ -151,7 +151,7 @@
   --color-border-strong: var(--color-gray-500);
   --color-border-sky: color-mix(in srgb, var(--color-gray-900) var(--alpha-35), transparent);
   --color-accent-brand: var(--color-pink-400);
-  --color-accent-highlight: var(--color-yellow-400); /* not in use yet */
+  --color-accent-highlight: var(--color-yellow-400); /* High score's "Sample week" badge */
   --color-overlay-hover: color-mix(in srgb, var(--color-gray-900) var(--alpha-10), transparent);
   --color-overlay-pressed: color-mix(in srgb, var(--color-gray-900) var(--alpha-20), transparent);
   --color-overlay-decor-sky: color-mix(in srgb, var(--color-gray-900) var(--alpha-25), transparent); /* decorative lines on the sky */

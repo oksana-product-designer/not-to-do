@@ -683,3 +683,18 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Contrast of #4B5563 on the real background, worst spot at the resting point (1440x900 / 390x844): hero sub 5.5 / 7.0; How to play sub 2.9 / 4.8; step text 6.2 / 4.5; card and Full day 7.6; Ways out line 6.8 / 6.5; task names 2.8 / 3.5; pills 2.8 / 2.5; High score sub 5.9 / 5.2. Accepted by Oksana under AA (4.5:1): How to play's sub on desktop, Ways out's task names and pills. This is an exception to the AA rule in CLAUDE.md's quality bar.
 - Not switched: the scroll cue. On the hero it sits on the hills, where secondary reads 1.3 to 2.6:1 (the intro's hint would be 5.2 / 3.7); it stays Main Black until Oksana decides.
 - Then (Oksana): the scroll cue is secondary too, on the intro (5.2 / 3.7:1) and on the hero, where it is accepted at 1.3 to 2.6:1 over the hills.
+
+## 2026-11-30 · High score as a card (Paper design)
+
+- Oksana's Paper design (file 01M8E03GNXR1Q5B9Z8EGX6ZZC4, node 9-0) replaces the open group in the sky: one white card holding the badge, the number, the sub and the four stats.
+- Built from the exported JSX as HTML + highscore.css, tokens only. Adjustments to the export:
+  - Raw values to tokens: #111827 to --color-text-primary; the sub's #5C626D to --color-text-secondary (#4B5563, slightly darker); the shadow 0 10px 20px black 10% to --shadow-card (0 8px 24px, near-black 8%: almost the same, one card shadow on the page); the fixed 1120px width to the content width.
+  - Badge padding 6px 8px (off the 4px grid) to a 24px-tall pill with 8px sides (--space-5 high, --space-2 sides): same size.
+  - Copy (page-spec.md first): the label "High score · sample week" becomes the badge "Sample week". Screen readers still hear "High score, Sample week", so the section keeps its name (visually hidden text).
+  - The number in Imbue Medium (500): index.html now loads Imbue 400 and 500 (one more small font request).
+  - Stat rules keep the design's mid grey (--color-border-sky, 35% Main Black) although they now sit on white.
+  - --color-accent-highlight (Activity yellow) is now in use, for the badge. Main Black on it: about 12:1.
+- Spacing (High score's exception): the card keeps its natural height, 80px under the header (32px on phones); inside it 64px (24px on phones, 16px on short phones); 12px between badge, number and sub; 48px to the stats.
+- Appearance (the content section rules): the card's white belongs to the card, so the card itself appears first (fade and rise, no blur on the large card) and nothing shows before it; one step later inside it the badge, the number counting up, the sub, then the stats left to right. Replay on scrolling back up; reduced motion final.
+- Checked at 1440x900, 768x1024, 390x844, 375x667: header gap 80 / 80 / 32 / 32; nothing visible while rising; counts land on 47h 30m, 4h, 2h, 40m, 0; replay; reduced motion; card clear of the hills by 40 / 153 / 26 / 2px (short phones tightened to fit); the muted text now sits on white (7.56:1).
+

@@ -157,8 +157,8 @@ Phone (under 768px), like the reference: fits one screen (32px edge gaps). One l
 
 Scene: the camera comes down out of the cloud layer to eye level, with haze, and the hills enter at the bottom edge. Scroll-tied and reversible, from where Ways out leaves it. The text sits in the sky above the hills, clear of the hills and the "Built with Spline" badge. Without the 3D scene (phones, reduced motion, no JS): the static image at the hills position, as at the hero.
 
-- Label (small caps): High score · sample week
-- Number (H2, Imbue): 47h 30m (read as "47 hours 30 minutes")
+- Badge (small caps on Activity yellow): Sample week (screen readers hear "High score, Sample week", so the section keeps its name)
+- Number (H2, Imbue Medium): 47h 30m (read as "47 hours 30 minutes")
 - Sub: 15% more than last week. Personal best.
 - Four stats (number / caption):
   - 4h / scrolling the internet
@@ -169,11 +169,11 @@ Scene: the camera comes down out of the cloud layer to eye level, with haze, and
 
 Hand-over from Ways out, the same as How to play to Full day: Ways out holds still while its content fades and drifts up with the scroll through a cloud stretch (0.8 screen of scroll on tablet and desktop), as the 3D camera sinks into the cloud layer; as High score then rises, the camera comes down out of the clouds to eye level and the hills rise into view; High score appears in place once it is at the top. Tied to the scroll all the way, reversible, no glide. Phones, reduced motion and no JS: no stretch; on phones Ways out's pale sky fades too, uncovering the static image.
 
-Layout (tablet and up): one centered group in the sky: the label, the number (128px, the largest number on the page), the sub, then 48px below the four stats in one row of equal columns. Each stat: a thin rule on top, the number (Imbue, 40px), the caption (Inter, muted). Light only, no cards. Like How to play, the group keeps its natural height (an exception to the edge rule) so the bottom of the screen stays free for the hills and the badge; 80px from the header to the label.
+Layout (tablet and up, from the Paper design, 2026-11-30): one white card in the sky (radius 24px, the card shadow, 64px inside), holding one centered group: the badge, the number (128px, Imbue Medium, the largest number on the page), the sub, 12px apart, then 48px below the four stats in one row of equal columns. Each stat: a thin rule on top, the number (Imbue, 40px), the caption (Inter, muted). Like How to play, the card keeps its natural height (an exception to the edge rule) so the bottom of the screen stays free for the hills and the badge; 80px from the header to the card.
 
-Motion: appears in place once the section reaches the top: the label settles, the number counts up from 0h 00m to 47h 30m, the sub settles, then the four stats rise in left to right (70 ms apart), each number counting up from 0 as its stat arrives; the last stays at 0. Counts always land on the real value. Scrolling back up resets it, so it plays again. Reduced motion and no JS: everything final, no counting. Resting point: a downward scroll stops on it.
+Motion: appears in place once the section reaches the top: the card settles in first (nothing of it shows before), then inside it the badge settles, the number counts up from 0h 00m to 47h 30m, the sub settles, then the four stats rise in left to right (70 ms apart), each number counting up from 0 as its stat arrives; the last stays at 0. Counts always land on the real value. Scrolling back up resets it, so it plays again. Reduced motion and no JS: everything final, no counting. Resting point: a downward scroll stops on it.
 
-Phone (under 768px): fits one screen (390x844 and 375x667), 32px from the header. Number 64px. The stats in a 2x2 grid, rules on top.
+Phone (under 768px): fits one screen (390x844 and 375x667), 32px from the header. The card has 24px inside. Number 64px. The stats in a 2x2 grid, rules on top.
 
 ## Screen 7 · Stealth
 

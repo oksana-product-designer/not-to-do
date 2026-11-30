@@ -59,13 +59,14 @@ export function initHighScore() {
     const id = ++run;
     section.classList.add('is-hs-in', 'is-counting');
     const stepMs = tokenMs('--reveal-step-stagger', 120);
-    const countsEnd = Math.max(stepMs + HS_COUNT_MS, tokenMs('--reveal-main-delay', 240) + (counters.length - 2) * tokenMs('--reveal-item-stagger', 70) + HS_STAT_COUNT_MS);
+    // The card appears first; everything inside it starts one step later (highscore.css).
+    const countsEnd = Math.max(2 * stepMs + HS_COUNT_MS, stepMs + tokenMs('--reveal-main-delay', 240) + (counters.length - 2) * tokenMs('--reveal-item-stagger', 70) + HS_STAT_COUNT_MS);
     setTimeout(() => { if (id === run) section.classList.remove('is-counting'); }, countsEnd + 50); // every count has landed
-    setTimeout(() => { if (id === run) count(counters[0], true, HS_COUNT_MS, id); }, stepMs);
+    setTimeout(() => { if (id === run) count(counters[0], true, HS_COUNT_MS, id); }, 2 * stepMs);
     const main = tokenMs('--reveal-main-delay', 240);
     const stagger = tokenMs('--reveal-item-stagger', 70);
     counters.slice(1).forEach((c, i) => {
-      setTimeout(() => { if (id === run) count(c, false, HS_STAT_COUNT_MS, id); }, main + i * stagger);
+      setTimeout(() => { if (id === run) count(c, false, HS_STAT_COUNT_MS, id); }, stepMs + main + i * stagger);
     });
   };
   const reset = () => {

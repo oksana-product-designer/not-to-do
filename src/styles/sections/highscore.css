@@ -1,8 +1,10 @@
 /* Screen 6 · High score. In the sky above the hills: the camera has come down out of the clouds (scroll.js), so the
-   section is see-through. One centered group, starting 80px under the header: the label, the big number, the sub,
-   then four stats in a row, each with a thin rule on top. Like How to play, the group keeps its natural height
-   (an exception to the edge rule), so the bottom of the screen stays free for the hills and the badge.
-   Motion (highscore.js): label, the number counting up, the sub, then the stats left to right, each counting up. */
+   section is see-through. One white card (the Paper design, 2026-11-30), starting 80px under the header: the
+   "Sample week" badge, the big number, the sub, then four stats in a row, each with a thin rule on top. Like How to
+   play, the card keeps its natural height (an exception to the edge rule), so the bottom of the screen stays free
+   for the hills and the badge.
+   Motion (highscore.js): the card first, then inside it the badge, the number counting up, the sub, then the stats
+   left to right, each counting up. */
 .hs {
   --hs-number-short: 3.5rem; /* the high score on short phones (700px tall or less): 56px */
   --hs-cloud-bridge: 80vh; /* scroll between Ways out and High score where the camera sinks into the clouds (as before Full day) */
@@ -26,19 +28,34 @@
   flex-direction: column;
   gap: var(--gap-section-group);
 }
+/* The card: everything sits on white, so the muted text reads 7.56:1 */
+.hs__card {
+  padding: var(--space-8);
+  background: var(--color-surface-default);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
 .hs__head { text-align: center; }
 .hs__label {
+  /* the badge: a 24px pill of Activity yellow (Main Black on it reads 12:1) */
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-5);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-highlight);
   font-size: var(--text-caption);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-strong);
+  line-height: var(--line-height-tight);
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
-  color: var(--color-text-secondary);
+  color: var(--color-text-primary);
 }
 .hs__number {
   margin-top: var(--space-3);
   font-family: var(--font-display);
   font-size: var(--text-number-l);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-medium); /* Imbue Medium, as in the Paper design (index.html loads 400 and 500) */
   line-height: var(--line-height-tight);
   letter-spacing: var(--tracking-display);
   font-variant-numeric: tabular-nums;
@@ -58,7 +75,7 @@
   flex-direction: column;
   gap: var(--space-2);
   padding-top: var(--space-4);
-  border-top: 1px solid var(--color-overlay-decor-sky);
+  border-top: 1px solid var(--color-border-sky);
 }
 .hs__stat-number {
   font-family: var(--font-display);
@@ -73,30 +90,37 @@
 @media (max-width: 767px) {
   .hs { padding-inline: var(--space-4); }
   .hs__group { gap: var(--space-6); }
+  .hs__card { padding: var(--space-5); }
   .hs__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); row-gap: var(--space-5); }
 }
 /* Short phones (700px tall or less): a tighter group, so it stays above the hills of the static image */
 @media (max-width: 767px) and (max-height: 700px) {
-  .hs__group { gap: var(--space-4); }
+  .hs__group { gap: var(--space-3); }
+  .hs__card { padding: var(--space-4); }
   .hs__number { margin-top: var(--space-2); font-size: var(--hs-number-short); }
   .hs__sub { margin-top: var(--space-2); }
-  .hs__stats { row-gap: var(--space-3); }
+  .hs__stats { row-gap: var(--space-2); }
   .hs__stat { gap: var(--space-1); padding-top: var(--space-2); }
 }
 
 /* Entrance (highscore.js adds is-hs-ready, then is-hs-in when the section is in place, and takes it away when the
-   reader scrolls back up, so it plays again): the label, the number, the sub, then the stats left to right. */
+   reader scrolls back up, so it plays again). The card's white belongs to the card, so the card itself appears first
+   (nothing of it shows before); then, one step later, inside it: the badge, the number, the sub, then the stats left
+   to right. Same tokens as every section. */
 @media (prefers-reduced-motion: no-preference) {
+  .hs.is-hs-ready:not(.is-hs-in) .hs__card { opacity: 0; translate: 0 var(--reveal-item-shift); }
   .hs.is-hs-ready:not(.is-hs-in) :is(.hs__label, .hs__number, .hs__sub) { opacity: 0; translate: 0 var(--reveal-item-shift); filter: blur(var(--reveal-item-blur)); }
   .hs.is-hs-ready:not(.is-hs-in) .hs__stat { opacity: 0; translate: 0 var(--reveal-item-shift); }
+  .hs.is-hs-in .hs__card { transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease); }
   .hs.is-hs-in :is(.hs__label, .hs__number, .hs__sub) {
     transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease), filter var(--reveal-item-duration) var(--reveal-ease);
   }
-  .hs.is-hs-in .hs__number { transition-delay: var(--reveal-step-stagger); }
-  .hs.is-hs-in .hs__sub { transition-delay: calc(var(--reveal-step-stagger) * 2); }
+  .hs.is-hs-in .hs__label { transition-delay: var(--reveal-step-stagger); }
+  .hs.is-hs-in .hs__number { transition-delay: calc(var(--reveal-step-stagger) * 2); }
+  .hs.is-hs-in .hs__sub { transition-delay: calc(var(--reveal-step-stagger) * 3); }
   .hs.is-hs-in .hs__stat {
     transition: opacity var(--reveal-item-duration) var(--reveal-ease), translate var(--reveal-item-duration) var(--reveal-ease);
-    transition-delay: calc(var(--reveal-main-delay) + var(--n, 0) * var(--reveal-item-stagger));
+    transition-delay: calc(var(--reveal-step-stagger) + var(--reveal-main-delay) + var(--n, 0) * var(--reveal-item-stagger));
   }
   .hs__stat:nth-child(2) { --n: 1; }
   .hs__stat:nth-child(3) { --n: 2; }
