@@ -5,6 +5,72 @@
   --font-display: 'Imbue', 'Imbue Fallback', Georgia, serif;
   --font-text: 'Inter', 'Inter Fallback', Arial, sans-serif;
 
+  /* Colors, in three tiers.
+     1. Primitives: raw values only. Only tiers 2 and 3 read them; section CSS never does.
+     2. Semantic roles, color-{property}-{role}: what section CSS reads.
+     3. Component tokens: read tier 2 only. */
+
+  /* Tier 1 · Primitives */
+  --color-white: #ffffff;
+  --color-gray-100: #e9e9f4;
+  --color-gray-200: #e6e6ea;
+  --color-gray-400: #888888;
+  --color-gray-500: #4b5563;               /* darker than Figma's Text Grey #6b7280 (Oksana, 2026-11-30): 7.56:1 on white, 4.31:1 on the top of the pale sky */
+  --color-gray-900: #111827;
+  --color-blue-50: #f3f7fc;
+  --color-blue-100: #eaf3ff;
+  --color-blue-200: #c9e0f4;
+  --color-blue-300: #9fc8ef;
+  --color-pink-400: #ff96ea;
+  --color-red-500: #e33c58;
+  --color-yellow-400: #facc15;
+  --alpha-10: 10%;
+  --alpha-20: 20%;
+  --alpha-25: 25%;
+  --alpha-35: 35%;
+
+  /* Tier 2 · Semantic roles */
+  --color-text-primary: var(--color-gray-900);
+  --color-text-secondary: var(--color-gray-500);  /* muted text, on white and on the sky */
+  --color-text-subtle: var(--color-gray-400);     /* large text only: about 3.2:1 on cloud white (AA large needs 3:1) */
+  --color-text-inverse: var(--color-white);
+  --color-surface-default: var(--color-white);
+  --color-surface-page: var(--color-blue-100);
+  --color-surface-cloud: var(--color-blue-50);    /* cloud white: the opening veil, the wipe, Problem */
+  --color-surface-neutral: var(--color-gray-100);
+  --color-border-subtle: var(--color-gray-200);
+  --color-border-strong: var(--color-gray-500);
+  --color-border-sky: color-mix(in srgb, var(--color-gray-900) var(--alpha-35), transparent);
+  --color-accent-brand: var(--color-pink-400);
+  --color-accent-highlight: var(--color-yellow-400); /* not in use yet */
+  --color-feedback-active: var(--color-red-500);
+  --color-overlay-hover: color-mix(in srgb, var(--color-gray-900) var(--alpha-10), transparent);
+  --color-overlay-pressed: color-mix(in srgb, var(--color-gray-900) var(--alpha-20), transparent);
+  --color-overlay-decor-sky: color-mix(in srgb, var(--color-gray-900) var(--alpha-25), transparent); /* decorative lines on the sky */
+  --color-focus-ring: var(--color-gray-900);
+  /* see-through versions of a surface, for the far end of soft edges */
+  --color-surface-cloud-clear: color-mix(in srgb, var(--color-surface-cloud) 0%, transparent);
+  --color-surface-default-clear: color-mix(in srgb, var(--color-surface-default) 0%, transparent);
+
+  /* Tier 3 · Component tokens */
+  --button-primary-bg: var(--color-accent-brand);
+  --button-secondary-bg: var(--color-surface-neutral);
+  --button-text: var(--color-text-primary);
+  --button-disabled-text: var(--color-text-secondary);
+  --timer-button-active-bg: var(--color-feedback-active);
+  --nav-link-current: var(--color-text-primary);
+  --sky-fallback-top: var(--color-blue-300);    /* pale sky without the 3D scene (phones, reduced motion, no JS) */
+  --sky-fallback-mid: var(--color-blue-200);
+  --sky-fallback-bottom: var(--color-blue-50);
+  --htp-progress-track: color-mix(in srgb, var(--color-text-primary) var(--alpha-10), transparent);
+  --mist: color-mix(in srgb, var(--color-surface-default) 95%, transparent);  /* cloud wisps in front of the intro text */
+  --mist-edge: color-mix(in srgb, var(--color-surface-default) 0%, transparent);
+
+  /* Masks (tier 2, not colors): only their alpha counts (shown, hidden, faint) */
+  --mask-show: #000;
+  --mask-hide: rgb(0 0 0 / 0);
+  --mask-dim: color-mix(in srgb, var(--color-gray-900) var(--alpha-10), transparent); /* phones: the Ways out rows behind the count */
+
   /* Figma UI Kit palette (Design Assets, "Variable collection"): the source of truth for text, greys and pink */
   --figma-main-black: #111827;
   --figma-main-pink: #ff96ea;
