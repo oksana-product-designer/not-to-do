@@ -54,7 +54,6 @@
   --color-surface-default-clear: color-mix(in srgb, var(--color-surface-default) 0%, transparent);
 
   /* Tier 3 · Component tokens */
-  --timer-button-active-bg: var(--color-feedback-active);
   --color-sky-top: var(--color-blue-300);    /* pale sky without the 3D scene (phones, reduced motion, no JS) */
   --color-sky-mid: var(--color-blue-200);
   --color-sky-bottom: var(--color-blue-50);
@@ -73,7 +72,6 @@
   --text-statement: 5rem;                  /* Problem statement, Imbue: 80px from 768 up */
   --text-h2: 4rem;                         /* section titles (H2), Imbue: 64px; 40px on phones */
   --text-h3: 1.5rem;                       /* sub-headings (H3), Inter: 24px; 20px on phones */
-  --text-body-l: 1.25rem;                  /* larger body text: 20px; 18px on phones (not in use: section subs match the hero sub at 16px) */
   --text-body: 1rem;                       /* body text: 16px */
   --text-small: 0.875rem;                  /* nav links, small UI text, card fields: 14px */
   --text-caption: 0.75rem;                 /* tiny labels (card project pill): 12px */
@@ -105,7 +103,6 @@
   --space-7: 48px;
   --space-8: 64px;
   --space-9: 96px;
-  --space-10: 128px;
 
   /* Radii */
   --radius-card: 24px;
@@ -126,8 +123,6 @@
   /* Durations and easing */
   --duration-micro: 100ms;                 /* button hover and press */
   --duration-fast: 150ms;
-  --duration-base: 300ms;
-  --duration-slow: 600ms;
   --duration-part-in: 800ms;               /* an intro part being revealed */
   --delay-part-in: 250ms;                  /* waits for the old part to fade */
   --duration-crossfade: 400ms;             /* static image to live scene */
@@ -191,7 +186,6 @@
   --size-stroke: 2px;
   --size-touch-target: 44px;
   --size-visually-hidden: 1px;             /* skip link: present for screen readers, invisible until focused */
-  --measure-title: 16ch;
   --content-max: 1120px;
   --measure-sub: 34em;                     /* hero sub line length */
   --nav-inset-top: 16px;                  /* header distance from the top of the screen */
@@ -199,13 +193,7 @@
   --header-bottom: calc(var(--nav-inset-top) + var(--size-nav-height) + var(--space-4)); /* room left above a section when a header link scrolls to it */
   --gap-section-edge: calc(var(--space-8) + var(--space-4)); /* content sections: header to title = main element to the bottom of the screen (80px, 32px on phones) */
   --offset-section-top: calc(var(--nav-inset-top) + var(--size-nav-height) + var(--gap-section-edge)); /* content sections: title this far from the top of the screen (160px; 112px on phones) */
-  --offset-hero-top: calc(var(--header-bottom) + var(--space-6));  /* hero text starts below the header */
 
-  /* Breakpoints (documentation only: CSS variables cannot be used inside @media) */
-  --bp-phone: 390px;
-  --bp-tablet: 768px;
-  --bp-desktop: 1280px;
-  --bp-wide: 1440px;
 }
 
 /* Phones (under 768px): the type scale steps down once */
@@ -221,7 +209,6 @@
     --text-number-xl: 5rem;                /* 80px, over the middle of the list */
     --stops-ways-bubble: rgb(255 255 255 / 1) 0%, rgb(255 255 255 / 1) 62%, rgb(255 255 255 / 0.94) 78%, rgb(255 255 255 / 0.78) 92%, rgb(255 255 255 / 0.6) 100%; /* smaller, so it keeps more of its white to stay visible */
     --tracking-caps: 0.02em;               /* tighter caps: Ways out (a task and its pill share one row) and High score's label */
-    --text-body-l: 1.125rem;               /* 18px */
     --gap-section-edge: var(--space-6);    /* 32px: a section fits one phone screen */
   }
 }
