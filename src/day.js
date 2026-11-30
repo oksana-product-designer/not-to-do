@@ -9,7 +9,8 @@
 // Reduced motion and no JS: everything final, no ticking (the scene is not loaded then anyway).
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { tokenMs, tokenNumber } from './tokens.js';
+import { tokenMs } from './tokens.js';
+import { LANDING_MIN_HERO_MS, PROBLEM_EXIT_SHIFT, DAY_TICK_MS } from './config.js';
 import { coverScreen, recheckCover } from './cover.js';
 import { addLanding, exitGlide, entranceDone } from './landing.js';
 
@@ -36,7 +37,7 @@ export function initDay() {
     at: () => (pin ? Math.round(pin.start) : Math.round(section.getBoundingClientRect().top + window.scrollY)),
     range: () => section.offsetHeight,
     ready: entranceDone(section, { started: 'is-day-in' }), // the hero's rule: the hold counts from when it has fully appeared
-    minToken: '--duration-landing-min-hero',
+    minMs: LANDING_MIN_HERO_MS,
   });
 
   // Leaving (on the way to Ways out): Full day stays pinned in place while Ways out rises underneath it, and the
@@ -74,7 +75,7 @@ export function initDay() {
       onUpdate: (self) => {
         const t = leave(self.progress);
         inner.style.opacity = t ? (1 - t).toFixed(3) : '';
-        inner.style.translate = t ? `0 ${(-t * tokenNumber('--shift-problem-exit', 40)).toFixed(1)}px` : '';
+        inner.style.translate = t ? `0 ${(-t * PROBLEM_EXIT_SHIFT).toFixed(1)}px` : '';
         section.style.setProperty('--day-fade', t ? t.toFixed(3) : '0'); // its white thins out too (day.css)
         if (fading !== self.progress > 0) { fading = self.progress > 0; recheckCover(); }
       },
@@ -113,7 +114,7 @@ export function initDay() {
     section.classList.add('is-day-in', 'is-counting');
     const start = tokenMs('--reveal-main-delay', 240);
     const stagger = tokenMs('--reveal-item-stagger', 70);
-    const ms = tokenMs('--duration-day-tick', 1200);
+    const ms = DAY_TICK_MS;
     times.forEach((el, i) => {
       if (i === 0) return; // 09:00 does not tick
       setTimeout(() => { if (id === run) tick(el, toMinutes(finals[i - 1]), toMinutes(finals[i]), ms, id); }, start + i * stagger);

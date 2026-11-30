@@ -4,12 +4,13 @@
 //
 // When it plays:
 // - The intro hands over (the reader scrolled ahead while the last lines finished): it waits
-//   --delay-hero-in so the hills land first, background before text.
+//   HERO_IN_DELAY_MS so the hills land first, background before text.
 // - The reader scrolls to the hero: it starts once half the headline block is on screen.
 // - The idle dip: the headline peeks in from below, so the peek shows it rising.
 // Scrolling back up until the block is below the screen resets it, so it plays again next time,
 // the same way the intro lines replay.
 import { tokenMs } from './tokens.js';
+import { HERO_IN_DELAY_MS, HERO_IN_SCROLL_DELAY_MS } from './config.js';
 
 let playFn = () => {};
 let unpeekFn = () => {};
@@ -97,7 +98,7 @@ export function initHero() {
   const check = () => {
     if (root.classList.contains('is-intro-lingering')) { handedOver = true; return; }
     if (!visible) return;
-    play(handedOver ? tokenMs('--delay-hero-in', 2000) : tokenMs('--delay-hero-in-scroll', 120));
+    play(handedOver ? HERO_IN_DELAY_MS : HERO_IN_SCROLL_DELAY_MS);
     handedOver = false;
   };
 

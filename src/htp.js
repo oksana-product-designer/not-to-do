@@ -5,7 +5,7 @@
 // Reduced motion and no JS: the stacked blocks from the HTML, everything in its final state, no movement.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { tokenNumber } from './tokens.js';
+import { LANDING_MIN_HERO_MS, PROBLEM_EXIT_SHIFT, HTP_TYPE_SHARE, HTP_SHUFFLE_TURNS, HTP_COUNT_SHARE } from './config.js';
 import { WIPE_SMOOTHING } from './wipe.js';
 import { addLanding, entranceDone } from './landing.js';
 
@@ -36,7 +36,7 @@ export function initHtp() {
   const tracked = card && card.querySelector('.htp-card__tracked');
   const instead = card && card.querySelector('.htp-card__instead');
   // Build the reel: an empty slot, the distractions a few times over, then the landing value.
-  const turns = Math.round(tokenNumber('--htp-shuffle-turns', 3));
+  const turns = HTP_SHUFFLE_TURNS;
   let reel = null;
   let reelSteps = 0;
   let rowHeight = 0; // one reel row, measured on refresh (not on every scroll frame)
@@ -49,8 +49,8 @@ export function initHtp() {
     reel = instead.querySelector('.htp-card__reel');
     reelSteps = rows.length - 1;
   }
-  const typeShare = tokenNumber('--htp-type-share', 0.55);
-  const countShare = tokenNumber('--htp-count-share', 0.8);
+  const typeShare = HTP_TYPE_SHARE;
+  const countShare = HTP_COUNT_SHARE;
 
   let active = -1;
   const setActive = (index) => {
@@ -136,7 +136,7 @@ export function initHtp() {
     range: () => trigger.end - trigger.start,
     active: () => section.classList.contains('is-pinned'),
     ready: entranceDone(section, { started: 'is-entered' }), // the hero's rule: the hold counts from when it has fully appeared
-    minToken: '--duration-landing-min-hero',
+    minMs: LANDING_MIN_HERO_MS,
   });
 
   // Leaving (on the way to Full day): the stage fades and drifts up as the clouds thicken. Scrubbed and
@@ -151,7 +151,7 @@ export function initHtp() {
     onUpdate: (self) => {
       const t = leave(self.progress);
       stage.style.opacity = t ? (1 - t).toFixed(3) : '';
-      stage.style.translate = t ? `0 ${(-t * tokenNumber('--shift-problem-exit', 40)).toFixed(1)}px` : '';
+      stage.style.translate = t ? `0 ${(-t * PROBLEM_EXIT_SHIFT).toFixed(1)}px` : '';
     },
   });
 

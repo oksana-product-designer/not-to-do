@@ -5,15 +5,15 @@
 // - a downward scroll that starts while the page sits exactly on the resting point waits too, unless the
 //   reader has already rested there (sitOn can veto, for example while the intro still holds the page);
 // - downward scrolling is then ignored until the section is ready to be seen (ready, for example the hero's
-//   entrance has played; at most --duration-landing-wait), then for at least --duration-landing-min, and for as
-//   long as that same gesture (trackpad momentum) keeps arriving, but never longer than --duration-landing-max;
+//   entrance has played; at most LANDING_WAIT_MS), then for at least LANDING_MIN_MS, and for as
+//   long as that same gesture (trackpad momentum) keeps arriving, but never longer than LANDING_MAX_MS;
 // - after that, the next scroll moves on. It lands again once the page has moved away from the point.
 // While a section holds, the page's scrolling is switched off (html.is-landing-held, base.css), the same way the
 // intro holds the page before the hero. Blocking the scroll events alone is not enough: a trackpad swipe only lets
 // the page cancel its first event, and the rest of its momentum would carry the page on past the section.
 // Scrolling up is never blocked: an upward scroll lets go of the hold at once. Not used with reduced motion
 // (nothing is pinned then).
-import { tokenMs, tokenNumber } from './tokens.js';
+import { LANDING_MIN_MS, LANDING_MAX_MS, LANDING_WAIT_MS, LANDING_QUIET_MS, LANDING_INPUT_MS, EXIT_SNAP_MIN_MS, EXIT_SNAP_MAX_MS, EXIT_SNAP_DELAY_MS, EXIT_COMMIT_RATIO } from './config.js';
 
 const SCROLL_KEYS = [' ', 'PageDown', 'ArrowDown', 'End'];
 const INPUT_KEYS = [...SCROLL_KEYS, 'PageUp', 'ArrowUp', 'Home'];
@@ -35,12 +35,12 @@ const setHeld = (who, on) => {
 };
 const UP_KEYS = ['PageUp', 'ArrowUp', 'Home'];
 
-export function addLanding({ at, range, sitOn = () => true, active = () => true, ready = () => true, minToken = '--duration-landing-min' }) {
-  const minMs = () => tokenMs(minToken, 1000);
-  const maxMs = () => tokenMs('--duration-landing-max', 3000);
-  const quietMs = () => tokenMs('--duration-landing-quiet', 220);
-  const takeoverMs = () => tokenMs('--duration-landing-input', 400);
-  const waitMs = () => tokenMs('--duration-landing-wait', 8000);
+export function addLanding({ at, range, sitOn = () => true, active = () => true, ready = () => true, minMs: minHoldMs = LANDING_MIN_MS }) {
+  const minMs = () => minHoldMs;
+  const maxMs = () => LANDING_MAX_MS;
+  const quietMs = () => LANDING_QUIET_MS;
+  const takeoverMs = () => LANDING_INPUT_MS;
+  const waitMs = () => LANDING_WAIT_MS;
   let lastY = window.scrollY;
   let lastInput = 0;
   let landed = false;
@@ -154,17 +154,17 @@ export function addLanding({ at, range, sitOn = () => true, active = () => true,
 // The fade of a pinned section on its way out (Full day, Ways out) is tied to the scroll, so a short scroll could
 // leave it half faded. Pass this as that ScrollTrigger's snap: when the scroll stops part way, the page glides to
 // one end. Leaving takes a deliberate scroll: it glides on only once the scroll has carried the fade past
-// --ratio-exit-commit of the way (a quick swipe counts its momentum); a smaller nudge glides back. The same on
+// EXIT_COMMIT_RATIO of the way (a quick swipe counts its momentum); a smaller nudge glides back. The same on
 // the way back up, so neither section is left by accident.
 export function exitGlide() {
   const root = document.documentElement;
   return {
     snapTo: (progress, self) => {
-      const commit = tokenNumber('--ratio-exit-commit', 0.35);
+      const commit = EXIT_COMMIT_RATIO;
       return self.direction > 0 ? (progress >= commit ? 1 : 0) : (progress <= 1 - commit ? 0 : 1);
     },
-    duration: { min: tokenMs('--duration-exit-snap-min', 400) / 1000, max: tokenMs('--duration-exit-snap-max', 900) / 1000 },
-    delay: tokenMs('--delay-exit-snap', 120) / 1000,
+    duration: { min: EXIT_SNAP_MIN_MS / 1000, max: EXIT_SNAP_MAX_MS / 1000 },
+    delay: EXIT_SNAP_DELAY_MS / 1000,
     ease: 'power2.inOut',
     // The page scrolls smoothly for in-page links (base.css), which would turn each step of the glide into a slow
     // scroll of its own and stall it: plain scrolling while it runs.
@@ -175,7 +175,7 @@ export function exitGlide() {
 }
 
 // The hero's rule for every section with an entrance: the hold counts from when the section has fully appeared.
-// Pass as a landing's ready, with minToken '--duration-landing-min-hero'. Appeared = its entrance has started
+// Pass as a landing's ready, with minMs LANDING_MIN_HERO_MS. Appeared = its entrance has started
 // (the started class is on) and none of its entrance animations is still running; a section that counts up in JS
 // (Full day's clock, High score's numbers) carries is-counting until the count lands. Endless motion (Ways out's
 // loops) and the parts in ignore (motion that follows the pointer) do not count.

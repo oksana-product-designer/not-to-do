@@ -9,7 +9,7 @@
 // Reduced motion or no JS: shown static.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { tokenNumber } from './tokens.js';
+import { PROBLEM_EXIT_START, PROBLEM_EXIT_SHIFT } from './config.js';
 import { holdLengthPx, wipeLengthPx, revealLengthPx, wipeStages, WIPE_SMOOTHING } from './wipe.js';
 
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
@@ -48,8 +48,8 @@ export function initProblem() {
   });
 
   // Exit: the last part of the Problem pin. Words leave first word first, a little apart.
-  const exitStart = tokenNumber('--problem-exit-start', 0.4);
-  const shift = tokenNumber('--shift-problem-exit', 40);
+  const exitStart = PROBLEM_EXIT_START;
+  const shift = PROBLEM_EXIT_SHIFT;
   const SPREAD = 0.6; // share of the exit over which the word departures are spread
   let exiting = false;
   const exit = (p) => {

@@ -2,6 +2,7 @@
 // This file handles: hiding the hint on first scroll, the one-time idle dip,
 // remembering that the intro was seen, and what changes once the hero is reached.
 import { tokenMs } from './tokens.js';
+import { PART_HOLD_MS } from './config.js';
 import gsap from 'gsap';
 import { setCameraNudge } from './scroll.js';
 import { peekHero, unpeekHero } from './hero.js';
@@ -30,7 +31,7 @@ export function initIntro() {
   const parts = Array.from(document.querySelectorAll('.intro__part'));
   if (intro && parts.length && !reduced) {
     const ms = (name) => tokenMs(name);
-    const LINE_MS = ms('--delay-part-in') + ms('--duration-part-in') + ms('--duration-part-hold');
+    const LINE_MS = ms('--delay-part-in') + ms('--duration-part-in') + PART_HOLD_MS;
     const TOP_PX = 8; // closer to the top than this counts as "not scrolled yet"
     // The lines share the first 75% of the pinned scroll. The last 25% is runway for the
     // final line, so at a normal pace it has finished before the intro ends and nothing stalls.

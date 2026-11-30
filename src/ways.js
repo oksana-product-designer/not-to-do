@@ -11,7 +11,8 @@
 //    up with the scroll (the camera comes down out of the clouds behind it, scroll.js), so High score appears in place.
 // Reduced motion and no JS: none of this runs; the page shows the still state (total shown, first pair lit).
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { tokenMs, tokenNumber } from './tokens.js';
+import { tokenMs } from './tokens.js';
+import { LANDING_MIN_HERO_MS, PROBLEM_EXIT_SHIFT, WAYS_SPOT_TRAVEL, WAYS_FOLLOW_MS, WAYS_COUNT_MS, WAYS_HIGHLIGHT_GAP_MS, WAYS_HIGHLIGHT_HOLD_MS } from './config.js';
 import { addLanding, exitGlide, entranceDone } from './landing.js';
 
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -161,7 +162,7 @@ export function initWays() {
   const canCycle = () => looping && !paused && !offscreen && !hovered;
   const schedule = () => {
     clearTimeout(cycleTimer);
-    if (canCycle()) cycleTimer = setTimeout(lightOne, tokenMs('--duration-ways-highlight-gap', 3200));
+    if (canCycle()) cycleTimer = setTimeout(lightOne, WAYS_HIGHLIGHT_GAP_MS);
   };
   let lastTask = null;
   function lightOne() {
@@ -180,7 +181,7 @@ export function initWays() {
       light(task, pills[Math.floor(Math.random() * pills.length)]);
       lastTask = task;
       clearTimeout(litTimer);
-      litTimer = setTimeout(() => { unlight(); schedule(); }, tokenMs('--duration-ways-highlight-hold', 1800));
+      litTimer = setTimeout(() => { unlight(); schedule(); }, WAYS_HIGHLIGHT_HOLD_MS);
       return;
     }
     schedule(); // nothing clear on screen right now: try again later
@@ -239,14 +240,14 @@ export function initWays() {
   new IntersectionObserver(([entry]) => { outOfView = !entry.isIntersecting; updateOffscreen(); }).observe(section);
 
   // 6. The blue spot inside the bubble looks toward the cursor: it moves from where it rests (Figma's position)
-  // toward the pointer, at most --ratio-ways-spot-travel of the bubble's diameter from its center, eased (it catches
-  // up over about --duration-ways-follow). Back to rest when the pointer leaves or motion is paused.
+  // toward the pointer, at most WAYS_SPOT_TRAVEL of the bubble's diameter from its center, eased (it catches
+  // up over about WAYS_FOLLOW_MS). Back to rest when the pointer leaves or motion is paused.
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
   const follow = { x: 0, y: 0, tx: 0, ty: 0, frame: 0, last: 0 };
   const lean = (now) => {
     const dt = Math.min(64, now - (follow.last || now));
     follow.last = now;
-    const k = 1 - Math.exp(-dt / tokenMs('--duration-ways-follow', 250));
+    const k = 1 - Math.exp(-dt / WAYS_FOLLOW_MS);
     follow.x += (follow.tx - follow.x) * k;
     follow.y += (follow.ty - follow.y) * k;
     center.style.setProperty('--ways-spot-x', `${follow.x.toFixed(1)}px`);
@@ -265,7 +266,7 @@ export function initWays() {
     const d = r.width;
     let vx = e.clientX - (r.left + d / 2);
     let vy = e.clientY - (r.top + r.height / 2);
-    const max = d * (parseFloat(getComputedStyle(section).getPropertyValue('--ratio-ways-spot-travel')) || 0.22);
+    const max = d * WAYS_SPOT_TRAVEL;
     const len = Math.hypot(vx, vy);
     if (len > max) { vx *= max / len; vy *= max / len; }
     // the CSS already places the spot at rest; this is the way from there to the cursor's direction
@@ -278,7 +279,7 @@ export function initWays() {
   let run = 0;
   let loopTimer = 0;
   const count = (id) => {
-    const ms = tokenMs('--duration-ways-count', 1400);
+    const ms = WAYS_COUNT_MS;
     const start = performance.now();
     const step = (now) => {
       if (id !== run) return;
@@ -341,7 +342,7 @@ export function initWays() {
     // The hero's rule: the rows' entrance ends as the loop starts (is-ways-looping); after that only the count may
     // still run. The bubble follows the pointer and the rows light up on their own: neither is part of the entrance.
     ready: entranceDone(section, { started: 'is-ways-looping', ignore: '.ways__bubble, .ways__window' }),
-    minToken: '--duration-landing-min-hero',
+    minMs: LANDING_MIN_HERO_MS,
   });
   // Leaving for High score: Ways out stays pinned while High score rises underneath it, and its content fades and
   // drifts up with the scroll (the same exit as Full day); on phones its pale sky fades too (ways.css), uncovering
@@ -366,7 +367,7 @@ export function initWays() {
       onUpdate: (self) => {
         const t = self.progress * self.progress; // power2.in: it accelerates away
         stage.style.opacity = t ? (1 - t).toFixed(3) : '';
-        stage.style.translate = t ? `0 ${(-t * tokenNumber('--shift-problem-exit', 40)).toFixed(1)}px` : '';
+        stage.style.translate = t ? `0 ${(-t * PROBLEM_EXIT_SHIFT).toFixed(1)}px` : '';
         stage.style.visibility = self.progress >= 1 ? 'hidden' : ''; // gone: out of reach of Tab and the pointer
         section.style.setProperty('--ways-exit', t ? t.toFixed(3) : '0'); // 0 to 1: the pale sky thins out (ways.css)
         if (gone !== self.progress >= 1) { gone = self.progress >= 1; updateOffscreen(); }

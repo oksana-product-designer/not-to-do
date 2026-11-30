@@ -11,6 +11,7 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenMs, tokenNumber, cssVh } from './tokens.js';
+import { LANDING_MIN_HERO_MS, WIPE_FADE_START, WIPE_FADE_END, WIPE_COVER_START, WIPE_FULL, WIPE_BREAK, WIPE_CLEAR } from './config.js';
 import { addLanding } from './landing.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -26,12 +27,12 @@ let stages = null;
 export function wipeStages() {
   if (!stages) {
     stages = {
-      fadeStart: tokenNumber('--wipe-fade-start', 0.15),
-      fadeEnd: tokenNumber('--wipe-fade-end', 0.4),
-      cover: tokenNumber('--wipe-cover-start', 0.25),
-      full: tokenNumber('--wipe-full', 0.5),
-      brk: tokenNumber('--wipe-break', 0.6),
-      clear: tokenNumber('--wipe-clear', 0.85),
+      fadeStart: WIPE_FADE_START,
+      fadeEnd: WIPE_FADE_END,
+      cover: WIPE_COVER_START,
+      full: WIPE_FULL,
+      brk: WIPE_BREAK,
+      clear: WIPE_CLEAR,
     };
   }
   return stages;
@@ -124,7 +125,7 @@ export function initWipe() {
     range: () => problemAt() - heroAt(),
     sitOn: () => !document.documentElement.classList.contains('is-scroll-held'), // the intro still holds the page: not yet
     ready: () => hero.classList.contains('is-hero-done'), // the hold counts from when the hero has fully appeared (as in the working version, 9537708)
-    minToken: '--duration-landing-min-hero', // the hero rests shorter than the other sections
+    minMs: LANDING_MIN_HERO_MS, // the hero rests shorter than the other sections
   });
   // When the intro lets go of the page (its last lines have played) while it sits on the hero, that is the arrival.
   const root = document.documentElement;
