@@ -173,7 +173,7 @@ Layout (tablet and up, from the Paper design, 2026-11-30): one white card in the
 
 Motion: appears in place once the section reaches the top: the card settles in first (nothing of it shows before), then inside it the badge settles, the number counts up from 0h 00m to 47h 30m, the sub settles, then the four stats rise in left to right (70 ms apart), each number counting up from 0 as its stat arrives; the last stays at 0. Counts always land on the real value. Scrolling back up resets it, so it plays again. Reduced motion and no JS: everything final, no counting. Resting point: a downward scroll stops on it.
 
-Phone (under 768px): fits one screen (390x844 and 375x667), centered in the always-visible part of the screen. The card has 24px inside. Number 64px. The stats in a 2x2 grid, rules on top.
+Phone (under 768px): fits one screen (390x844 and 375x667), centered in the always-visible part of the screen. The card has 24px inside. Number 64px. The stats in one column, each a compact row under its rule: the number in a fixed column, the caption beside it.
 
 ## Screen 7 · Stealth
 
