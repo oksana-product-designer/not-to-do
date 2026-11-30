@@ -13,7 +13,7 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenMs } from './tokens.js';
 import { LANDING_MIN_HERO_MS, PROBLEM_EXIT_SHIFT, WAYS_SPOT_TRAVEL, WAYS_FOLLOW_MS, WAYS_COUNT_MS, WAYS_HIGHLIGHT_GAP_MS, WAYS_HIGHLIGHT_HOLD_MS } from './config.js';
-import { addLanding, exitGlide, entranceDone } from './landing.js';
+import { addLanding, entranceDone } from './landing.js';
 
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const px = (el, name) => parseFloat(getComputedStyle(el).getPropertyValue(name)) || 0;
@@ -344,9 +344,11 @@ export function initWays() {
     ready: entranceDone(section, { started: 'is-ways-looping', ignore: '.ways__bubble, .ways__window' }),
     minMs: LANDING_MIN_HERO_MS,
   });
-  // Leaving for High score: Ways out stays pinned while High score rises underneath it, and its content fades and
-  // drifts up with the scroll (the same exit as Full day); on phones its pale sky fades too (ways.css), uncovering
-  // the static image. It has gone as High score reaches the top and appears in place. Reversible.
+  // Leaving for High score, the same hand-over as How to play to Full day: Ways out stays pinned and its content fades
+  // and drifts up with the scroll through the cloud stretch before High score (highscore.css), as the camera sinks
+  // into the clouds; High score then rises out of them and appears in place at the top. Tied to the scroll all the
+  // way (no glide), reversible. Phones (no stretch): the fade runs while High score rises, and Ways out's pale sky
+  // fades too (ways.css), uncovering the static image.
   const next = document.getElementById('high-score');
   if (next) {
     pin = ScrollTrigger.create({
@@ -358,12 +360,13 @@ export function initWays() {
       pinSpacing: false,
       onToggle: (self) => section.classList.toggle('is-ways-pinned', self.isActive),
     });
+    const bridge = () => parseFloat(getComputedStyle(next).marginTop) || 0; // the cloud stretch (0 on phones)
     ScrollTrigger.create({
       trigger: next,
-      start: 'top bottom',
-      end: 'top top',
+      start: () => `top bottom+=${bridge()}`,
+      end: () => (bridge() > 0 ? 'top bottom' : 'top top'),
       scrub: true,
-      snap: exitGlide(), // never left half faded: a scroll that stops part way glides on to High score, or back
+      invalidateOnRefresh: true,
       onUpdate: (self) => {
         const t = self.progress * self.progress; // power2.in: it accelerates away
         stage.style.opacity = t ? (1 - t).toFixed(3) : '';

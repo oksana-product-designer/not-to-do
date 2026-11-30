@@ -5,12 +5,19 @@
    Motion (highscore.js): label, the number counting up, the sub, then the stats left to right, each counting up. */
 .hs {
   --hs-number-short: 3.5rem; /* the high score on short phones (700px tall or less): 56px */
+  --hs-cloud-bridge: 80vh; /* scroll between Ways out and High score where the camera sinks into the clouds (as before Full day) */
   position: relative;
   min-height: 100vh;
   min-height: 100lvh; /* the screen with a phone's address bar hidden (see Full day) */
   padding: var(--offset-section-top) var(--space-6) var(--gap-section-edge);
   color: var(--color-text-primary);
   scroll-margin-top: 0; /* the header link lands with the section at the top; its padding leaves room for the header */
+}
+/* The same hand-over as How to play to Full day. Tablet and up with motion: a cloud stretch before High score, where
+   Ways out fades away and the camera sinks into the cloud layer (scroll.js), so the clouds cover the change of scene;
+   the camera then comes down out of them to the hills as High score rises. Phones, reduced motion, no JS: no stretch. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .js .hs { margin-top: var(--hs-cloud-bridge); }
 }
 .hs__group {
   width: min(100%, var(--content-max));

@@ -7,6 +7,8 @@ import { OPENING_MS, OPENING_FALLBACK_SCALE, HERO_REVEAL_MS } from './config.js'
 
 // The cloud stretch between How to play and Full day, in pixels, as the page lays it out (day.css; 0 on phones).
 const cloudBridgePx = () => { const day = document.getElementById('full-day'); return day ? parseFloat(getComputedStyle(day).marginTop) || 0 : 0; };
+// The cloud stretch between Ways out and High score (highscore.css; 0 on phones).
+const hsBridgePx = () => { const hs = document.getElementById('high-score'); return hs ? parseFloat(getComputedStyle(hs).marginTop) || 0 : 0; };
 import { wipeStages, wipeEase, holdLengthPx, wipeLengthPx, WIPE_SMOOTHING } from './wipe.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -83,6 +85,16 @@ function climb(from, to, t) {
 // Slow, even sink with a soft start and a soft landing (the opening's curve).
 const sink = (from, to, t) => straight(from, to, wipeEase(t));
 
+// Ways out to High score: through the cloud stretch the camera sinks into the cloud layer (the clouds fill the
+// screen), then, as High score rises, it comes down out of them to the hills. Each part takes its own share of the
+// scroll (the stretch, then one screen); with no stretch (phones) it goes straight down.
+const throughClouds = (from, to, t) => {
+  const bridge = hsBridgePx();
+  const k = bridge / (bridge + window.innerHeight);
+  if (k <= 0) return sink(from, to, t);
+  return t < k ? sink(from, POSES.cloudsLow, t / k) : sink(POSES.cloudsLow, to, (t - k) / (1 - k));
+};
+
 // One entry per stretch of scroll. Later screens add entries here.
 const SEGMENTS = [
   // Intro, pinned: the camera sinks through the clouds while the four parts take turns.
@@ -101,9 +113,10 @@ const SEGMENTS = [
   // Full day to Ways out: while Full day (pinned) fades away, the camera rises out of the clouds to the top of the
   // cloud layer, so Ways out sits on a clouded sky. From when Ways out starts to rise until it is at the top.
   { trigger: '#ways-out', start: 'top bottom', end: 'top top', from: POSES.inClouds, to: POSES.ways, path: sink, smoothing: WIPE_SMOOTHING },
-  // Ways out to High score: while Ways out (pinned) fades away, the camera comes down out of the cloud layer to eye
-  // level, so the hills enter at the bottom edge. From when High score starts to rise until it is at the top.
-  { trigger: '#high-score', start: 'top bottom', end: 'top top', from: POSES.ways, to: POSES.highScore, path: sink, smoothing: WIPE_SMOOTHING },
+  // Ways out to High score, the same hand-over as How to play to Full day: through the cloud stretch, while Ways out
+  // (pinned) fades away, the camera sinks into the cloud layer; then, as High score rises, it comes down out of the
+  // clouds to eye level, the hills entering at the bottom edge. From the start of the stretch until High score is at the top.
+  { trigger: '#high-score', start: () => `top bottom+=${hsBridgePx()}`, end: 'top top', from: POSES.ways, to: POSES.highScore, path: throughClouds, smoothing: WIPE_SMOOTHING },
 ];
 const progress = SEGMENTS.map(() => 0);
 let nudge = 0; // small extra progress used by the idle "dip" in intro.js
