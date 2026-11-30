@@ -13,8 +13,8 @@
   /* clear of the header on top, and the same room below the columns as above the title */
   padding: var(--offset-section-top) var(--space-6) var(--gap-section-edge); /* header to title = columns to the bottom edge */
   padding-bottom: calc(var(--gap-section-edge) + 100lvh - 100svh); /* the content keeps to the always-visible part of a phone screen */
-  background: color-mix(in srgb, var(--color-section-plain) calc((1 - var(--day-fade, 0)) * 100%), var(--color-section-plain-edge)); /* white; it thins out as Full day fades away into Ways out (day.js) */
-  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-surface-default) calc((1 - var(--day-fade, 0)) * 100%), var(--color-surface-default-clear)); /* white; it thins out as Full day fades away into Ways out (day.js) */
+  color: var(--color-text-primary);
 }
 .day__inner {
   display: flex;
@@ -42,7 +42,7 @@
   right: 0;
   bottom: 100%;
   height: var(--size-day-fade);
-  background: linear-gradient(to bottom, var(--color-cloud-cover-edge), var(--color-section-plain));
+  background: linear-gradient(to bottom, var(--color-surface-cloud-clear), var(--color-surface-default));
   pointer-events: none;
 }
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
@@ -50,7 +50,7 @@
   /* the 3D scene did not load (or not yet): fill the stretch with cloud white instead of the static image */
   .js .scene:not(.is-loaded) ~ main .day::before {
     height: calc(var(--length-cloud-bridge) + var(--size-day-fade));
-    background: linear-gradient(to bottom, var(--color-cloud-cover), var(--color-section-plain));
+    background: linear-gradient(to bottom, var(--color-surface-cloud), var(--color-surface-default));
   }
 }
 .day__sub { margin-top: var(--space-3); }
@@ -71,11 +71,11 @@
   grid-template-rows: subgrid;
   row-gap: 0;
   padding: var(--space-5);
-  border-right: 1px solid var(--color-day-rule);
+  border-right: 1px solid var(--color-border-subtle);
 }
 /* the outer left rule belongs to the first column (not the list), so it stays hidden and appears with it */
-.day__moment:first-child { border-left: 1px solid var(--color-day-rule); }
-.day__label, .day__line { font-size: var(--text-small); color: var(--color-text-muted); }
+.day__moment:first-child { border-left: 1px solid var(--color-border-subtle); }
+.day__label, .day__line { font-size: var(--text-small); color: var(--color-text-secondary); }
 .day__time {
   align-self: center;
   font-family: var(--font-display);
@@ -106,9 +106,9 @@
     column-gap: var(--space-5);
     padding: var(--space-3) 0;
     border-right: 0;
-    border-bottom: 1px solid var(--color-day-rule);
+    border-bottom: 1px solid var(--color-border-subtle);
   }
-  .day__moment:first-child { border-left: 0; border-top: 1px solid var(--color-day-rule); } /* the top rule appears with the first row */
+  .day__moment:first-child { border-left: 0; border-top: 1px solid var(--color-border-subtle); } /* the top rule appears with the first row */
   .day__label { grid-area: label; }
   .day__time { grid-area: time; font-size: var(--text-day-time-phone); }
   .day__event { grid-area: event; }
