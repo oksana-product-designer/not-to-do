@@ -13,6 +13,10 @@
   --intro-wisp-height: 30vh;
   --intro-wisp-drift-duration: 16s; /* slow sideways sway, on top of the scroll motion */
   --intro-wisp-drift-shift: 3vw;
+  --intro-wisp-1-left: -22vw; /* where each wisp sits, partly off screen so they frame the text */
+  --intro-wisp-2-right: -26vw;
+  --intro-wisp-3-left: -8vw;
+  --intro-wisp-4-right: -18vw;
   --intro-scroll-length: 440vh; /* scroll distance while the intro is pinned (4 parts x 110vh) */
   --intro-part-shift: 30px; /* how far a part rises as it is revealed */
   --intro-part-blur: 8px; /* blur that clears during the reveal */
@@ -115,12 +119,12 @@
   .js .intro__wisp { position: absolute; top: 50%; width: var(--intro-wisp-width); height: var(--intro-wisp-height); margin-top: calc(var(--intro-wisp-height) / -2); will-change: transform; }
   /* The cloud shape itself is the shared .cloud-puff (base.css); here it only sways. */
   .js .intro__wisp > span { animation: wisp-drift var(--intro-wisp-drift-duration) ease-in-out infinite alternate; }
-  .js .intro__wisp--1 { left: -22vw; }
-  .js .intro__wisp--2 { right: -26vw; }
+  .js .intro__wisp--1 { left: var(--intro-wisp-1-left); }
+  .js .intro__wisp--2 { right: var(--intro-wisp-2-right); }
   .js .intro__wisp--2 > span { animation-delay: calc(var(--intro-wisp-drift-duration) / -3); }
-  .js .intro__wisp--3 { left: -8vw; }
+  .js .intro__wisp--3 { left: var(--intro-wisp-3-left); }
   .js .intro__wisp--3 > span { animation-direction: alternate-reverse; }
-  .js .intro__wisp--4 { right: -18vw; }
+  .js .intro__wisp--4 { right: var(--intro-wisp-4-right); }
   .js .intro__wisp--4 > span { animation-delay: calc(var(--intro-wisp-drift-duration) / -2); }
 
   /* Scroll label: floats in the middle of the empty sky until the first scroll */

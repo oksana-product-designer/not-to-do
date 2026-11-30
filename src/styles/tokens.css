@@ -55,6 +55,8 @@
   --shadow-card: 0 8px 24px rgba(20, 20, 20, 0.08);
   --shadow-float: 0 16px 48px rgba(20, 20, 20, 0.16);
   --size-stroke: 2px;
+  --size-focus-ring: 3px;                  /* keyboard focus outline width (base.css) */
+  --offset-focus-ring: 3px;                /* and its gap from the focused element */
   --size-touch-target: 44px;
   --size-visually-hidden: 1px;             /* skip link: present for screen readers, invisible until focused */
 
@@ -131,7 +133,6 @@
   --color-blue-200: #c9e0f4;
   --color-blue-300: #9fc8ef;
   --color-pink-400: #ff96ea;
-  --color-red-500: #e33c58;
   --color-yellow-400: #facc15;
   --alpha-10: 10%;
   --alpha-20: 20%;
@@ -142,7 +143,6 @@
   --color-text-primary: var(--color-gray-900);
   --color-text-secondary: var(--color-gray-500);  /* the one muted text role, on white and on the sky */
   --color-text-subtle: var(--color-gray-400);     /* large text only: about 3.2:1 on cloud white (AA large needs 3:1) */
-  --color-text-inverse: var(--color-white);
   --color-surface-default: var(--color-white);
   --color-surface-page: var(--color-blue-100);
   --color-surface-cloud: var(--color-blue-50);    /* cloud white: the opening veil, the wipe, Problem */
@@ -152,7 +152,6 @@
   --color-border-sky: color-mix(in srgb, var(--color-gray-900) var(--alpha-35), transparent);
   --color-accent-brand: var(--color-pink-400);
   --color-accent-highlight: var(--color-yellow-400); /* not in use yet */
-  --color-feedback-active: var(--color-red-500);
   --color-overlay-hover: color-mix(in srgb, var(--color-gray-900) var(--alpha-10), transparent);
   --color-overlay-pressed: color-mix(in srgb, var(--color-gray-900) var(--alpha-20), transparent);
   --color-overlay-decor-sky: color-mix(in srgb, var(--color-gray-900) var(--alpha-25), transparent); /* decorative lines on the sky */

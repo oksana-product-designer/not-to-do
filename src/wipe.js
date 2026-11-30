@@ -39,9 +39,9 @@ export function wipeStages() {
 }
 // Scroll lengths in pixels (the tokens are in vh).
 const vhToken = (name, fallback) => tokenNumber(name, fallback) * cssVh();
-export const holdLengthPx = () => vhToken('--length-hero-hold', 60);
-export const wipeLengthPx = () => vhToken('--length-wipe-scroll', 200);
-export const revealLengthPx = () => vhToken('--length-problem-reveal', 120);
+export const holdLengthPx = () => vhToken('--length-hero-hold', 0);
+export const wipeLengthPx = () => vhToken('--length-wipe-scroll', 220);
+export const revealLengthPx = () => vhToken('--length-problem-reveal', 140);
 
 // Veil, camera and the scroll-tied parts of Problem and How to play trail the scrollbar by 1.5 s,
 // so even a quick scroll becomes an unhurried glide (the move from the intro to the hero trails by 1 s).

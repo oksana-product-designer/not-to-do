@@ -46,7 +46,7 @@ h3 { font-family: var(--font-text); font-size: var(--text-h3); font-weight: var(
 img, svg, canvas { display: block; max-width: 100%; }
 button, input { font: inherit; color: inherit; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--color-focus-ring); outline-offset: 3px; }
+:focus-visible { outline: var(--size-focus-ring) solid var(--color-focus-ring); outline-offset: var(--offset-focus-ring); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

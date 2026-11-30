@@ -665,3 +665,14 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Phones, reduced motion, no JS: no stretch, unchanged.
 - Checked: screenshots along the hand-over at 1440x900 (the hills rise steadily from about three quarters of the way; no jump); 768x1024 and 390x844 lengths; swipe stops hero to High score (one swipe may end inside the clouds, as between How to play and Full day); holds unchanged (How to play 2.5 s, Full day 2.4 s, Ways out 2.4 s); production build.
 
+## 2026-11-30 · Token audit cleanup (no pixel change)
+
+- A token audit (every style file, index.html, every script) found no raw colors outside tokens.css, no primitives read by sections, no token read but undefined, and 97% of sizes and timings in sections on tokens. Fixed, with Oksana's OK:
+  - wipe.js: the backup values for the three scroll lengths (used only if a token went missing) now match the tokens (0, 220, 140 vh; were 60, 200, 120).
+  - Removed unused color tokens: --color-text-inverse, --color-feedback-active and the primitive --color-red-500 that only fed it (the timer button no longer has a red active state). --color-accent-highlight stays, unused, as decided.
+  - Focus ring: --size-focus-ring and --offset-focus-ring (3px each) in tokens.css, read by base.css.
+  - Intro wisp positions: --intro-wisp-1-left ... --intro-wisp-4-right at the top of intro.css (one reader).
+- Kept as raw on purpose: How to play's -100vh / -100lvh layout margin, the 1em / 2em sizes that follow the text, Ways out's -1px seam fix, reduced motion's 0.01ms.
+- Not done (needs a decision): the shadows use rgba(20, 20, 20), a near-black outside the palette.
+- Checked: computed wisp positions and focus outline identical; production build.
+
