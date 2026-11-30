@@ -121,7 +121,7 @@ main { position: relative; z-index: var(--z-content); }
 .scroll-cue {
   --cue-icon-size: 16px; /* arrow next to "Scroll down" */
   --cue-float-shift: 6px; /* how far the Scroll label bobs */
-  color: inherit; /* stays Main Black: in secondary the hero's cue reads 1.3 to 2.6:1 on the hills */
+  color: var(--color-text-secondary); /* small text in secondary (Oksana, 2026-11-30); accepted under AA on the hero's hills (1.3 to 2.6:1) */
   font-size: var(--text-small);
   font-weight: var(--weight-medium);
   text-decoration: none;
