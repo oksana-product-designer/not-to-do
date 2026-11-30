@@ -11,14 +11,14 @@
   justify-content: center;
   padding: var(--offset-nav) var(--space-4);
   text-align: center;
-  color: var(--color-text);
+  color: var(--color-text-primary);
 }
 /* Plain background: the same cloud white the wipe ends on, so the clouds hand over to it seamlessly.
    It hides the 3D sky and clouds behind this screen (Oksana). */
 .problem__sky {
   position: absolute;
   inset: 0;
-  background: var(--color-problem-bg);
+  background: var(--color-surface-cloud);
 }
 .problem__content {
   position: relative; /* above the background */
@@ -33,7 +33,7 @@
 }
 .problem__line { display: block; max-width: var(--measure-problem); margin-inline: auto; text-wrap: balance; }
 /* Second line group ("We did some research. You don't.") lands grey, not black (Oksana). */
-.problem__line--muted { color: var(--color-problem-muted); }
+.problem__line--muted { color: var(--color-text-subtle); }
 
 /* Entrance (JS + motion welcome): the same motion as the hero headline (hero tokens). problem.js marks
    is-words-ready (hidden "before" state) and plays it with is-words-in when the cloud wipe has cleared.
