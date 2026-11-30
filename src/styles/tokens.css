@@ -1,10 +1,118 @@
-/* Design tokens. The only place raw values live.
+/* Design tokens: the scales and the values two or more files share.
+   A value only one section reads lives at the top of that section's CSS file; a value only JavaScript reads lives in
+   src/config.js. Values read by CSS and JavaScript stay here (JavaScript reads them through tokens.js).
    Colors come in three tiers (primitives, semantic roles, component tokens); section CSS reads roles and component tokens only.
    The Figma UI Kit stays the source of truth for the components; the code palette has its own names. */
 :root {
   /* Fonts (fallbacks are defined in base.css to avoid layout shift) */
   --font-display: 'Imbue', 'Imbue Fallback', Georgia, serif;
   --font-text: 'Inter', 'Inter Fallback', Arial, sans-serif;
+
+  /* Text sizes. Base 16px, ratio 1.25 (major third), rounded to the 4px grid:
+     12 · 14 · 16 · 20 · 24 · 32 · 40 · 48 · 64 · 80 · 96.
+     Fixed sizes (they do not scale with the screen); phones step down once, below 768px (see the end of this file).
+     Only the intro keeps its fluid sizes (intro.css). */
+  --text-hero-title: 6rem;                 /* hero H1, Imbue: 96px from 768 up */
+  --text-statement: 5rem;                  /* Problem statement, Imbue: 80px from 768 up */
+  --text-h2: 4rem;                         /* section titles (H2), Imbue: 64px; 40px on phones */
+  --text-h3: 1.5rem;                       /* sub-headings (H3), Inter: 24px; 20px on phones */
+  --text-body: 1rem;                       /* body text: 16px */
+  --text-small: 0.875rem;                  /* nav links, small UI text, card fields: 14px */
+  --text-caption: 0.75rem;                 /* tiny labels (card project pill): 12px */
+
+  /* Display numbers, Imbue (phones and tablets: see the end of this file) */
+  --text-number-s: 2.5rem;                 /* 40px: High score's stats */
+  --text-number-m: 4rem;                   /* 64px: Full day's times */
+  --text-number-l: 8rem;                   /* 128px: the high score, the largest number on the page */
+  --text-number-xl: 10rem;                 /* 160px: Ways out's count */
+
+  /* Line height, tracking, weight */
+  --line-height-tight: 1;                  /* single-line labels that sit in a fixed-height box (nav wordmark) */
+  --line-height-display: 1.05;             /* Imbue titles */
+  --line-height-heading: 1.2;              /* Inter headings */
+  --line-height-text: 1.5;                 /* body text */
+  --tracking-display: -0.02em;             /* Imbue titles */
+  --tracking-heading: -0.01em;
+  --tracking-caps: 0.04em;            /* uppercase tasks and pills: a little air between capitals */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-strong: 600;
+
+  /* Space, 4px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* Shape and size */
+  --radius-card: 24px;
+  --radius-pill: 999px;                    /* buttons, chips, pills */
+  --shadow-card: 0 8px 24px rgba(20, 20, 20, 0.08);
+  --shadow-float: 0 16px 48px rgba(20, 20, 20, 0.16);
+  --size-stroke: 2px;
+  --size-touch-target: 44px;
+  --size-visually-hidden: 1px;             /* skip link: present for screen readers, invisible until focused */
+
+  /* Page layout */
+  --content-max: 1120px;
+  --measure-sub: 34em;                     /* hero sub line length */
+  --nav-inset-top: 16px;                  /* header distance from the top of the screen */
+  --size-nav-height: 64px;                 /* header pill height */
+  --header-bottom: calc(var(--nav-inset-top) + var(--size-nav-height) + var(--space-4)); /* room left above a section when a header link scrolls to it */
+  --gap-section-edge: calc(var(--space-8) + var(--space-4)); /* content sections: header to title = main element to the bottom of the screen (80px, 32px on phones) */
+  --gap-section-group: var(--space-7);     /* content sections: title block, main element and the rest, the same 48px between each */
+  --offset-section-top: calc(var(--nav-inset-top) + var(--size-nav-height) + var(--gap-section-edge)); /* content sections: title this far from the top of the screen (160px; 112px on phones) */
+
+  /* Z layers */
+  --z-scene: 0;
+  --z-content: 1;
+  --z-raised: 2;                           /* above the page: a pinned section over the next one while its content leaves, and the wipe's clouds over hero and Problem (the header stays above) */
+  --z-nav: 10;
+  --z-skip: 20;
+
+  /* Motion scale */
+  --duration-micro: 100ms;                 /* button hover and press */
+  --duration-fast: 150ms;
+  --duration-hint-float: 3000ms;           /* one bob of the Scroll label */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);    /* fast start, soft landing */
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);          /* soft start, quick leave */
+
+  /* Reveal: how titles and items appear (the hero, then every content section; hero.js, day.js, ways.js and highscore.js read some) */
+  --reveal-word-duration: 1100ms;            /* one headline word rising out of its mask */
+  --reveal-word-stagger: 80ms;               /* gap between one word starting and the next */
+  --reveal-word-rotate: 4deg;                /* each word starts slightly tilted and straightens as it lands */
+  --reveal-step-stagger: 120ms;              /* after the headline: sub, buttons, header, scroll cue each start this much after the previous */
+  --reveal-item-duration: 800ms;             /* sub, buttons, scroll cue settling in */
+  --reveal-item-shift: 16px;                 /* they rise this much */
+  --reveal-item-blur: 6px;                   /* blur that clears as they land */
+  --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);  /* long, silky deceleration for the headline */
+  --reveal-main-delay: 240ms;             /* content sections: the main element starts this long after the title words, while they are still rising */
+  --reveal-item-stagger: 70ms;            /* content sections: repeated items (steps, columns, rows) arrive this far apart, in reading order */
+
+  /* Button component (the Figma UI Kit buttons; the rest of their values live on .button in base.css) */
+  --line-height-button: 1.25rem;
+  --size-button-height: 56px;
+  --size-button-compact-height: var(--size-touch-target); /* header only: the 64px header pill fits a 44px button, not 56 */
+  --padding-button-compact-x: var(--space-5);
+
+  /* Read by CSS and JavaScript (through tokens.js) */
+  --duration-part-in: 800ms;               /* an intro part being revealed */
+  --delay-part-in: 250ms;                  /* waits for the old part to fade */
+  --duration-crossfade: 400ms;             /* static image to live scene */
+  --duration-nav: 700ms;                   /* header sliding down (and back up) */
+  --length-hero-hold: 0vh;                 /* scroll on the hero before the wipe starts: none, the landing pause (wipe.js) holds the hero instead, so the next scroll starts the wipe */
+  --length-wipe-scroll: 220vh;             /* scroll distance of the wipe while the stage is pinned */
+  --length-problem-reveal: 140vh;          /* scroll distance the Problem screen stays pinned after the wipe: a read, then its exit */
+  --size-wipe-edge: 60vh;                  /* height of the veil's soft gradient edge */
+  --ratio-ways-spot-rest-x: 0.091;         /* where the spot rests, from the bubble's center, as a share of its diameter (Figma: 43 right, */
+  --ratio-ways-spot-rest-y: -0.146;        /* 69 up) */
+  --size-ways-fade: 64px;                  /* soft white edges at the top and bottom of the stage */
 
   /* Colors, in three tiers.
      1. Primitives: raw values only. Only tiers 2 and 3 read them; section CSS never does.
@@ -64,137 +172,12 @@
   --mask-hide: rgb(0 0 0 / 0);
   --mask-dim: color-mix(in srgb, var(--color-gray-900) var(--alpha-10), transparent); /* phones: the Ways out rows behind the count */
 
-  /* Type scale. Base 16px, ratio 1.25 (major third), rounded to the 4px grid:
-     12 · 14 · 16 · 20 · 24 · 32 · 40 · 48 · 64 · 80 · 96.
-     Fixed sizes (they do not scale with the screen); phones step down once, below 768px (see the end of this file).
-     Only the intro keeps its fluid sizes (finished section). */
-  --text-hero-title: 6rem;                 /* hero H1, Imbue: 96px from 768 up */
-  --text-statement: 5rem;                  /* Problem statement, Imbue: 80px from 768 up */
-  --text-h2: 4rem;                         /* section titles (H2), Imbue: 64px; 40px on phones */
-  --text-h3: 1.5rem;                       /* sub-headings (H3), Inter: 24px; 20px on phones */
-  --text-body: 1rem;                       /* body text: 16px */
-  --text-small: 0.875rem;                  /* nav links, small UI text, card fields: 14px */
-  --text-caption: 0.75rem;                 /* tiny labels (card project pill): 12px */
-  --line-height-tight: 1;                  /* single-line labels that sit in a fixed-height box (nav wordmark) */
-  --line-height-display: 1.05;             /* Imbue titles */
-  --line-height-heading: 1.2;              /* Inter headings */
-  --line-height-text: 1.5;                 /* body text */
-  --tracking-display: -0.02em;             /* Imbue titles */
-  --tracking-heading: -0.01em;
-
-  /* Display numbers, Imbue (phones and tablets: see the blocks at the end of this file) */
-  --text-number-s: 2.5rem;                 /* 40px: High score's stats */
-  --text-number-m: 4rem;                   /* 64px: Full day's times */
-  --text-number-l: 8rem;                   /* 128px: the high score, the largest number on the page */
-  --text-number-xl: 10rem;                 /* 160px: Ways out's count */
-
-  /* Font weights in use */
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-strong: 600;
-
-  /* Spacing, 4px base */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-  --space-9: 96px;
-
-  /* Radii */
-  --radius-card: 24px;
-  --radius-pill: 999px;                    /* buttons, chips, pills */
-
-  /* Shadows */
-  --shadow-card: 0 8px 24px rgba(20, 20, 20, 0.08);
-  --shadow-float: 0 16px 48px rgba(20, 20, 20, 0.16);
-
-  /* Buttons: the Figma UI Kit components (Primary, Secondary, Outlined, Timer). One size: 56px tall.
-     Hover and pressed darken the fill with --color-overlay-hover and -pressed; no shadow, no lift, no shrink. */
-  --line-height-button: 1.25rem;
-  --size-button-height: 56px;
-  --size-button-compact-height: var(--size-touch-target); /* header only: the 64px header pill fits a 44px button, not 56 */
-  --padding-button-compact-x: var(--space-5);
-  /* Timer button (the "Start avoiding" button inside the app card) */
-
-  /* Durations and easing */
-  --duration-micro: 100ms;                 /* button hover and press */
-  --duration-fast: 150ms;
-  --duration-part-in: 800ms;               /* an intro part being revealed */
-  --delay-part-in: 250ms;                  /* waits for the old part to fade */
-  --duration-crossfade: 400ms;             /* static image to live scene */
-  --duration-hint-float: 3000ms;           /* one bob of the Scroll label */
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);    /* fast start, soft landing */
-  --ease-exit: cubic-bezier(0.4, 0, 1, 1);          /* soft start, quick leave */
-
-  /* Cloud wisps in front of the intro text */
-
-  /* Opening: the page starts inside the clouds */
-
-  /* Intro to hero */
-  --reveal-word-duration: 1100ms;            /* one headline word rising out of its mask */
-  --reveal-word-stagger: 80ms;               /* gap between one word starting and the next */
-  --reveal-word-rotate: 4deg;                /* each word starts slightly tilted and straightens as it lands */
-  --reveal-step-stagger: 120ms;              /* after the headline: sub, buttons, header, scroll cue each start this much after the previous */
-  --reveal-item-duration: 800ms;             /* sub, buttons, scroll cue settling in */
-  --reveal-item-shift: 16px;                 /* they rise this much */
-  --reveal-item-blur: 6px;                   /* blur that clears as they land */
-  --duration-nav: 700ms;                   /* header sliding down (and back up) */
-  --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);  /* long, silky deceleration for the headline */
-
-  /* Landings (landing.js): every section's resting point holds a downward scroll this long */
-
-  /* Cloud wipe: hero to Problem (wipe.js, scroll.js and problem.js read the numbers) */
-  --length-hero-hold: 0vh;                 /* scroll on the hero before the wipe starts: none, the landing pause (wipe.js) holds the hero instead, so the next scroll starts the wipe */
-  --length-wipe-scroll: 220vh;             /* scroll distance of the wipe while the stage is pinned */
-  --length-problem-reveal: 140vh;          /* scroll distance the Problem screen stays pinned after the wipe: a read, then its exit */
-  --size-wipe-edge: 60vh;                  /* height of the veil's soft gradient edge */
-
-  /* Screen 2 · Problem */
-
-  /* Screen 3 · How to play (htp.js reads the numbers) */
-  --reveal-main-delay: 240ms;             /* content sections: the main element starts this long after the title words, while they are still rising */
-  --reveal-item-stagger: 70ms;            /* content sections: repeated items (steps, columns, rows) arrive this far apart, in reading order */
-  --gap-section-group: var(--space-7);     /* content sections: title block, main element and the rest, the same 48px between each */
-
-  /* How to play to Full day: the clouds fill the screen in between */
-
-  /* Screen 4 · Full day */
-
-  /* Screen 5 · Ways out */
-  --tracking-caps: 0.04em;            /* uppercase tasks and pills: a little air between capitals */
-  --ratio-ways-spot-rest-x: 0.091;         /* where the spot rests, from the bubble's center, as a share of its diameter (Figma: 43 right, */
-  --ratio-ways-spot-rest-y: -0.146;        /* 69 up) */
+  /* Ways out's gradients: raw colors, so they stay here (phones: see the end of this file) */
   --stops-ways-spot: rgb(117 181 236 / 0.3) 0%, rgb(128 187 238 / 0.276) 20%, rgb(163 206 242 / 0.2) 40%, rgb(209 230 249 / 0.1) 60%, rgb(244 249 253 / 0.024) 80%, rgb(255 255 255 / 0) 100%; /* Figma's spot: #75B5EC at 30%, eased out */
-  --size-ways-fade: 64px;                  /* soft white edges at the top and bottom of the stage */
   --stops-ways-bubble: rgb(255 255 255 / 1) 0%, rgb(255 255 255 / 1) 55%, rgb(255 255 255 / 0.9) 70%, rgb(255 255 255 / 0.68) 85%, rgb(255 255 255 / 0.4) 100%; /* solid where the text is, half see-through at the edge */
-
-  /* Screen 6 · High score */
-
-  /* Layers */
-  --z-scene: 0;
-  --z-content: 1;
-  --z-raised: 2;                           /* above the page: a pinned section over the next one while its content leaves, and the wipe's clouds over hero and Problem (the header stays above) */
-  --z-nav: 10;
-  --z-skip: 20;
-
-  /* Sizes */
-  --size-stroke: 2px;
-  --size-touch-target: 44px;
-  --size-visually-hidden: 1px;             /* skip link: present for screen readers, invisible until focused */
-  --content-max: 1120px;
-  --measure-sub: 34em;                     /* hero sub line length */
-  --nav-inset-top: 16px;                  /* header distance from the top of the screen */
-  --size-nav-height: 64px;                 /* header pill height */
-  --header-bottom: calc(var(--nav-inset-top) + var(--size-nav-height) + var(--space-4)); /* room left above a section when a header link scrolls to it */
-  --gap-section-edge: calc(var(--space-8) + var(--space-4)); /* content sections: header to title = main element to the bottom of the screen (80px, 32px on phones) */
-  --offset-section-top: calc(var(--nav-inset-top) + var(--size-nav-height) + var(--gap-section-edge)); /* content sections: title this far from the top of the screen (160px; 112px on phones) */
-
 }
+
+/* Breakpoint overrides */
 
 /* Phones (under 768px): the type scale steps down once */
 @media (max-width: 767px) {
