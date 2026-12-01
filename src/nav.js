@@ -3,6 +3,9 @@
 // Link clicks scroll with the page's own smooth scrolling (base.css), which is off with reduced motion.
 
 const SECTIONS = ['how-to-play', 'high-score'];
+// Sections after the last link: while one covers the line, nothing is highlighted (High score, faded out, still
+// lies behind Final after its pin, highscore.js).
+const AFTER = ['final'];
 
 export function initNav() {
   const nav = document.getElementById('nav');
@@ -47,7 +50,7 @@ export function initNav() {
 
   // Highlight the link of the section in view. A section counts as "in view" when it covers
   // a thin line 40% down the screen. The hero is watched too: while it covers the line, nothing is highlighted.
-  const targets = ['hero', ...SECTIONS].map((id) => document.getElementById(id)).filter(Boolean);
+  const targets = ['hero', ...SECTIONS, ...AFTER].map((id) => document.getElementById(id)).filter(Boolean);
   const setCurrent = (id) => {
     nav.querySelectorAll('.nav__link').forEach((link) => {
       if (link.getAttribute('href') === `#${id}`) link.setAttribute('aria-current', 'true');
@@ -59,6 +62,7 @@ export function initNav() {
   const onLine = new Set();
   const inPlace = (el) => !el.classList.contains('is-entrance-ready') || el.classList.contains('is-entered');
   const update = () => {
+    if (targets.some((el) => onLine.has(el) && AFTER.includes(el.id))) { setCurrent(null); return; }
     const current = targets.filter((el) => onLine.has(el) && SECTIONS.includes(el.id) && inPlace(el)).pop();
     setCurrent(current ? current.id : null);
   };

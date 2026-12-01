@@ -23,6 +23,7 @@ export const POSES = {
   ways: { rotX: 0.02, y: 7200, z: -600 },     // Ways out: back up at the top of the cloud layer, a clouded sky behind the lists (as How to play)
   cloudsLow: { rotX: 0.04, y: 4000, z: -600 },  // Ways out to High score: down inside the cloud layer, the screen is cloud
   highScore: { rotX: 0.06, y: 1600, z: 3733 }, // High score: down out of the clouds to eye level, the hills entering at the bottom edge
+  final: { rotX: 0.15, y: 400, z: 3733 },      // Final: settled low, the hills fill the lower half, the text in the sky above them
 };
 
 let app = null;
@@ -72,6 +73,21 @@ function placeFallback() {
 export function setFallbackShift(t) {
   fallbackShift = t;
   placeFallback();
+}
+// Without the scroll-linked scene (reduced motion), scroll.js does not move the static image, which stays on its
+// sky. The last screens (High score, Final, the footer) show the hills instead: the image sits at the hills
+// while any of them is in view (the sections above them cover the image, so nothing else changes).
+const atHills = new Set();
+let hillsObserver = null;
+export function showHillsBehind(section) {
+  if (!section) return;
+  if (!hillsObserver) {
+    hillsObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) atHills.add(entry.target); else atHills.delete(entry.target); });
+      setFallbackShift(atHills.size ? 1 : 0);
+    });
+  }
+  hillsObserver.observe(section);
 }
 // Zoom the static image during the opening (1 = normal).
 export function setFallbackZoom(z) {

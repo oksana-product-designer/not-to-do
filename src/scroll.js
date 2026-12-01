@@ -117,6 +117,9 @@ const SEGMENTS = [
   // (pinned) fades away, the camera sinks into the cloud layer; then, as High score rises, it comes down out of the
   // clouds to eye level, the hills entering at the bottom edge. From the start of the stretch until High score is at the top.
   { trigger: '#high-score', start: () => `top bottom+=${hsBridgePx()}`, end: 'top top', from: POSES.ways, to: POSES.highScore, path: throughClouds, smoothing: WIPE_SMOOTHING },
+  // High score to Final: while High score (pinned) fades away, the camera settles low, so the hills fill the lower half
+  // of the screen under Final's text. From when Final starts to rise until it is at the top.
+  { trigger: '#final', start: 'top bottom', end: 'top top', from: POSES.highScore, to: POSES.final, path: sink, smoothing: WIPE_SMOOTHING },
 ];
 const progress = SEGMENTS.map(() => 0);
 let nudge = 0; // small extra progress used by the idle "dip" in intro.js
