@@ -2,7 +2,7 @@
 // When the header shows is decided by intro.js; how it looks and moves is nav.css.
 // Link clicks scroll with the page's own smooth scrolling (base.css), which is off with reduced motion.
 
-const SECTIONS = ['how-to-play', 'high-score', 'stealth'];
+const SECTIONS = ['how-to-play', 'high-score'];
 
 export function initNav() {
   const nav = document.getElementById('nav');

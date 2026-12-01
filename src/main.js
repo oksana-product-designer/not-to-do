@@ -10,7 +10,6 @@ import './styles/sections/htp.css';
 import './styles/sections/day.css';
 import './styles/sections/ways.css';
 import './styles/sections/highscore.css';
-import './styles/sections/placeholders.css';
 import { initScene } from './scene.js';
 import { initScroll, playOpening } from './scroll.js';
 import { initIntro } from './intro.js';

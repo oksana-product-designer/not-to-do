@@ -28,8 +28,6 @@
 
     <a class="skip-intro" href="#hero">Skip intro</a>
 
-    <!-- Links to sections that are not built yet have data-href instead of href, so they are not clickable.
-         When a section is built, rename data-href back to href. -->
     <!-- Floating header. Hidden (and inert) during the intro: intro.js shows it when the hero is reached. Without JS it is a plain visible bar. -->
     <header class="nav" id="nav">
       <nav class="nav__pill" aria-label="Main">
@@ -37,7 +35,6 @@
         <ul class="nav__links" role="list">
           <li><a class="nav__link" href="#how-to-play">How to play</a></li>
           <li><a class="nav__link" href="#high-score">High score</a></li>
-          <li><a class="nav__link" data-href="#stealth">Stealth mode</a></li>
         </ul>
         <div class="nav__actions">
           <a class="nav__link nav__login" href="#login">Log in</a>
@@ -48,8 +45,7 @@
           <ul class="nav__panel-links" role="list">
             <li><a class="nav__link" href="#how-to-play">How to play</a></li>
             <li><a class="nav__link" href="#high-score">High score</a></li>
-            <li><a class="nav__link" data-href="#stealth">Stealth mode</a></li>
-            <li><a class="nav__link" href="#login">Log in</a></li>
+              <li><a class="nav__link" href="#login">Log in</a></li>
           </ul>
         </div>
       </nav>
@@ -126,7 +122,6 @@
       <!-- Reduced motion: cloud-white veil for the short crossfade between hero and Problem (wipe.js) -->
       <div class="act__veil" aria-hidden="true"></div>
 
-      <!-- PLACEHOLDER sections: anchor targets for the header links (High score, Stealth). Content comes in later sessions. -->
 <!-- Screen 3 · How to play. Stacked by default (phone, reduced motion, no JS).
            Tablet and desktop with motion: pinned for three screens of scroll, one per level (htp.js). -->
       <section class="htp" id="how-to-play" aria-labelledby="how-to-play-title">
@@ -330,9 +325,6 @@
             <li class="hs__stat"><span class="hs__stat-number"><span class="hs__digits" aria-hidden="true">0</span><span class="visually-hidden">0</span></span> <span class="hs__stat-caption">tasks completed. Flawless.</span></li>
           </ul>
         </div>
-      </section>
-      <section class="placeholder" id="stealth" aria-labelledby="stealth-title">
-        <h2 class="visually-hidden" id="stealth-title">Stealth mode</h2>
       </section>
     </main>
 
