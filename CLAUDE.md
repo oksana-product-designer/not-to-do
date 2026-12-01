@@ -41,12 +41,13 @@ src/
   scroll.js                 GSAP ScrollTrigger: maps scroll progress to camera poses
   intro.js                  intro screen: line reveal, scroll hint, skip
   cover.js                  pauses the 3D scene while white sections (Full day) cover the screen
+  final.js                  Final: entrance, resting point, hills behind it with reduced motion
   config.js                 values only JavaScript reads (timings, shares), as plain constants
   data/ways-out.js          Ways out copy: tasks and suggestions (vite.config.js builds the lists into index.html)
   styles/
     tokens.css              design tokens: scales, shared values, colors (CSS custom properties)
     base.css                reset, typography, layout primitives
-    sections/*.css          one file per section, named after the section id
+    sections/*.css          one file per section, named after the section id (footer.css for the footer)
 public/
   images/                   scene fallback stills, app screenshot
 design/
@@ -89,6 +90,8 @@ Exception: How to play follows the appearance rules but not the edge rule. Its m
 
 Exception: High score follows the appearance rules but not the edge rule. Its card keeps its natural height and sits centered on the screen, with the header's room above and below it (`--header-bottom`); on phones it centers in the always-visible part of the screen. Decided 2026-11-29, centered 2026-11-30.
 
+Exception: Final follows the appearance rules but not the edge rule. Its group (title block, then the button with the small print) keeps its natural height and starts at `--offset-section-top`, so the lower half of the screen stays free for the hills and the Spline badge. Decided 2026-12-01.
+
 Spacing
 - One centered group: title block (H2 + sub, centered), then the main element, then anything after it. The same gap between each part: `--gap-section-group` (48px).
 - The group fills the screen height. The gap from the bottom of the header to the title equals the gap from the bottom of the main element to the bottom of the screen: `--gap-section-edge` (80px; 32px on phones). Use `--offset-section-top` for the top padding and `--gap-section-edge` for the bottom. The main element takes the spare height (`flex: 1`); its contents stay centered inside it.
@@ -109,7 +112,7 @@ Checks for a new or changed section: measure both edge gaps at 1440x900, 768x102
 
 - Spline file: https://app.spline.design/file/d1fdf642-2947-4765-a86b-1b5a1361b28e
 - Object names code depends on: `Hero Camera`, `Hill Back Ridge`, `Hill Far Right`, `Hill Right`, `Hill Mid Left`, `Hill Front Left`, `Ground`, `Sky Backdrop`, `Cloud 0` to `Cloud 33`, `Directional Light`. If a name is missing at load, log a warning and keep the page usable.
-- The Spline file also carries its own motion code (cloud drift, pointer parallax, click gust). One owner per property: if the site drives the camera on scroll, the Spline parallax must not also move it. Decide with me before changing who owns what.
+- The Spline file also carries its own motion code (cloud drift, pointer parallax, click gust). The click gust only reacts to a pointer press inside the scene's sandboxed frame: page code cannot trigger it (checked 2026-12-01). One owner per property: if the site drives the camera on scroll, the Spline parallax must not also move it. Decide with me before changing who owns what.
 - The scene is decoration. Text and buttons never depend on it to render or be readable.
 - Show `public/images/scene-fallback.jpg` until the scene reports loaded, then crossfade.
 - Phones, `prefers-reduced-motion`, or a failed load: static image, no scroll-linked camera.
