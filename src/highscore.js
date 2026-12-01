@@ -4,14 +4,16 @@
 //    the number counts up from 0h 00m to 47h 30m, the sub settles, then the four stats rise in left to right, each
 //    number counting up from 0 as it arrives (the last stays at 0). Counts always land on the real value. Scrolling
 //    back up out of the section resets it, so it plays again;
-// 3. a resting point, like every section.
+// 3. a resting point, like every section;
+// 4. leaving for Final: High score stays pinned while its card fades and drifts up with the scroll (the Full day exit).
 // Screen readers read the visually hidden values ("47 hours 30 minutes"); the counting digits are aria-hidden.
 // Reduced motion and no JS: everything final, no counting.
+import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { tokenMs } from './tokens.js';
-import { LANDING_MIN_HERO_MS, HS_COUNT_MS, HS_STAT_COUNT_MS } from './config.js';
-import { setFallbackShift } from './scene.js';
-import { addLanding, entranceDone } from './landing.js';
+import { LANDING_MIN_HERO_MS, HS_COUNT_MS, HS_STAT_COUNT_MS, PROBLEM_EXIT_SHIFT } from './config.js';
+import { showHillsBehind } from './scene.js';
+import { addLanding, exitGlide, entranceDone } from './landing.js';
 
 const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 // The big number counts in minutes and keeps both parts while it counts (0h 00m ... 47h 30m). Each stat counts in
@@ -27,9 +29,9 @@ export function initHighScore() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 1. Reduced motion: scroll.js does not move the static image, which stays on its sky. Show the hills behind
-  // High score instead (the sections above it cover the image, so nothing else changes).
+  // High score instead (scene.js; Final and the footer share it).
   if (reduced) {
-    new IntersectionObserver(([entry]) => setFallbackShift(entry.isIntersecting ? 1 : 0)).observe(section);
+    showHillsBehind(section);
     return;
   }
 
@@ -83,9 +85,43 @@ export function initHighScore() {
     onRefresh: (self) => { if (self.progress > 0 && !section.classList.contains('is-hs-in')) play(); },
   });
 
-  // 3. Resting point (landing.js)
+  // 4. Leaving for Final (the Full day exit): High score stays pinned in place while Final rises underneath it, and its
+  // card fades and drifts up, tied to the scroll, as the camera settles low (scroll.js). It has gone as Final arrives
+  // at the top and appears in place. Never left half faded: if the scroll stops part way, the page finishes the move
+  // in the direction it was going. Reversible: scrolling back up brings it back.
+  let pin = null;
+  const next = document.getElementById('final');
+  const card = section.querySelector('.hs__card');
+  if (next && card) {
+    pin = ScrollTrigger.create({
+      trigger: section,
+      start: 'top top',
+      endTrigger: next,
+      end: 'top 1px',
+      pin: true,
+      pinSpacing: false,
+      onToggle: (self) => section.classList.toggle('is-hs-pinned', self.isActive),
+    });
+    // The card's own entrance moves its opacity and translate (highscore.css), so the exit moves the section instead.
+    const leave = gsap.parseEase('power2.in');
+    ScrollTrigger.create({
+      trigger: next,
+      start: 'top bottom',
+      end: 'top top',
+      scrub: true,
+      snap: exitGlide(),
+      onUpdate: (self) => {
+        const t = leave(self.progress);
+        section.style.opacity = t ? (1 - t).toFixed(3) : '';
+        section.style.translate = t ? `0 ${(-t * PROBLEM_EXIT_SHIFT).toFixed(1)}px` : '';
+      },
+    });
+  }
+
+  // 3. Resting point (landing.js). Where it rests: the start of its pin, which stays put (a pinned section always
+  // reports itself at the top of the screen, so its own position cannot be used; as Full day).
   addLanding({
-    at: () => Math.round(section.getBoundingClientRect().top + window.scrollY),
+    at: () => (pin ? Math.round(pin.start) : Math.round(section.getBoundingClientRect().top + window.scrollY)),
     range: () => section.offsetHeight,
     ready: entranceDone(section, { started: 'is-hs-in' }), // the hero's rule: the hold counts from when it has fully appeared
     minMs: LANDING_MIN_HERO_MS,
