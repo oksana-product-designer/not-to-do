@@ -194,11 +194,10 @@ Start avoiding is a plain link. The Spline file's click gust cannot be triggered
 
 ## Footer
 
-After Final, at the very bottom of the page, over the hills: a thin white band at the content width. One row on tablet and up, stacked on phones. Small, muted text. Not a resting point. The page ends at the footer: no sky below it, also on phones when the address bar hides.
+At the bottom of Final's screen, visible together with it, over the hills (Oksana, 2026-12-01): no background, small text in Main Black, two centered lines, no links. Not a resting point. The page ends with Final's screen: no sky below it, also on phones when the address bar shows or hides.
 
-- Left: Not To Do · Built during work hours.
-- Right: Privacy · Contact (placeholder links #privacy and #contact)
-- Bottom line: © 2026 Not To Do
+- Not To Do · Built during work hours.
+- © 2026 Not To Do
 
 ## Copy alternatives (kept for testing)
 

@@ -26,6 +26,7 @@ html.is-scroll-held { overflow: hidden; }
 /* Set by landing.js while a section's resting point holds the page (the same hold, for every section) */
 html.is-landing-held { overflow: hidden; }
 body {
+  position: relative; /* the footer's positioning box: it lies over the bottom of the last screen (footer.css) */
   font-family: var(--font-text);
   font-size: var(--text-body);
   font-weight: var(--weight-regular);

@@ -2,11 +2,12 @@
    One centered group: the title block (H2, the sub under it), then the button with the small print under it.
    The group keeps its natural height and starts where every section title starts, so the lower half of the screen
    stays free for the hills and the "Built with Spline" badge (an exception to the edge rule, like High score).
+   The footer lies over the bottom of this screen (footer.css), so it shows together with Final.
    Motion (final.js): the title words rise, the sub settles, then the button, then the small print. */
 .final {
   position: relative;
   min-height: 100vh;
-  min-height: 100lvh; /* the screen with a phone's address bar hidden: the footer follows straight after, no strip of sky */
+  min-height: 100dvh; /* the screen as it is now, with or without a phone's address bar, so the footer at its bottom stays in view */
   display: flex;
   flex-direction: column;
   align-items: center;

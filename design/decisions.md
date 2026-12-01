@@ -715,3 +715,12 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Known: the footer band covers part of the "Built with Spline" badge at 1440 wide and almost all of it at 768 (the badge sits bottom right, under the band). Open for Oksana.
 - Contrast on Final's sky (3D scene, three moments of cloud drift, worst spot): title 11.6:1, sub 5.2:1, small print 5.2:1; all pass AA.
 - Checked (dev and production): header to title 80 / 80 / 32 / 32px; nothing visible while Final rises; the replay; the stop; the swipe stops from the hero through Final, ending at the footer; Start avoiding goes to #signup; Tab reaches the button and the footer links with the focus ring; 58 fps in the camera move (60 with the CPU slowed 4x).
+
+## 2026-12-01 · Footer shown with Final, plain text
+
+- Oksana: the footer shows together with Final, with no white band, black text, and no links. It keeps two lines: "Not To Do · Built during work hours." and "© 2026 Not To Do". Privacy and Contact are removed (page-spec.md first).
+- Layout: the footer lies over the bottom of Final's screen (position absolute at the bottom of the page; body is its positioning box), centered, small text in Main Black, 24px from the bottom. The page now ends with Final's screen: nothing scrolls after it, and the last swipe stops on Final.
+- Final's height is 100dvh (it was 100lvh), so on phones the footer stays at the visible bottom whether the address bar shows or not. Final has no background of its own (the sky is the fixed scene), so nothing shows below it.
+- Tablet with the 3D scene (768 to 1279): the "Built with Spline" badge would cover the end of the first line, so the footer sits 96px from the bottom (--footer-bottom in footer.css), as the hero's scroll cue does. Without the scene there is no badge and it stays low.
+- Contrast of Main Black on the hills, measured with the text hidden: with the 3D scene, worst spot 8.1:1 on desktop and 4.8 to 5.1:1 on tablet (median 6.1 to 6.9). On the static image (phones, reduced motion), median 5.4 to 6.6:1; the thin dark grooves in the hills drop the worst spot to 3.7 to 4.0:1. Black is already the strongest color on that green.
+- Checked: footer bottom = screen bottom = page end at 1440x900, 768x1024, 390x844, 375x667; clear of the badge at 768, 1024, 1279, 1280 and 1440 wide; every swipe stop from the hero to Final still holds; Final's entrance, replay and Start avoiding unchanged.
