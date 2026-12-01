@@ -32,13 +32,13 @@ Motion:
 
 ## Floating nav (appears after the intro)
 
-Not To Do · How to play · High score · Stealth mode · Log in · [Start avoiding]
+Not To Do · How to play · High score · Log in · [Start avoiding]
 
 - Not To Do: wordmark, links to the hero.
-- How to play, High score, Stealth mode: section links. The link of the section in view is highlighted. No highlight on the hero.
+- How to play, High score: section links. The link of the section in view is highlighted. No highlight on the hero.
 - Log in: same muted style as the section links, placed right next to Start avoiding.
 - Start avoiding: the only filled element.
-- Phone (under 768px): Not To Do · [Start avoiding] · Menu. Menu opens a panel under the pill: How to play, High score, Stealth mode, Log in.
+- Phone (under 768px): Not To Do · [Start avoiding] · Menu. Menu opens a panel under the pill: How to play, High score, Log in.
 - Look: a floating white pill, centered, inset from the top.
 - Hidden during the intro. When the hero is reached it slides down and fades in, first in the hero entrance, with the headline right after it. It slides back up when the reader scrolls back into the intro.
 
@@ -171,31 +171,34 @@ Hand-over from Ways out, the same as How to play to Full day: Ways out holds sti
 
 Layout (tablet and up, from the Paper design, 2026-11-30): one white card in the sky (radius 24px, the card shadow, 64px inside), holding one centered group: the badge, the number (128px, Imbue Medium, the largest number on the page), the sub, 12px apart, then 48px below the four stats in one row of equal columns. Each stat: a thin rule on top, the number (Imbue, 40px), the caption (Inter, muted). The card keeps its natural height and sits centered on the screen (an exception to the edge rule; Oksana, 2026-11-30), with the header's room above and below it. It covers the tops of the hills a little, more on phones.
 
-Motion: appears in place once the section reaches the top: the card settles in first (nothing of it shows before), then inside it the badge settles, the number counts up from 0h 00m to 47h 30m, the sub settles, then the four stats rise in left to right (70 ms apart), each number counting up from 0 as its stat arrives; the last stays at 0. Counts always land on the real value. Scrolling back up resets it, so it plays again. Reduced motion and no JS: everything final, no counting. Resting point: a downward scroll stops on it.
+Motion: appears in place once the section reaches the top: the card settles in first (nothing of it shows before), then inside it the badge settles, the number counts up from 0h 00m to 47h 30m, the sub settles, then the four stats rise in left to right (70 ms apart), each number counting up from 0 as its stat arrives; the last stays at 0. Counts always land on the real value. Scrolling back up resets it, so it plays again. Reduced motion and no JS: everything final, no counting. Resting point: a downward scroll stops on it. Leaving for Final: it holds still while its card fades and drifts up (see Screen 7).
 
 Phone (under 768px): fits one screen (390x844 and 375x667), centered in the always-visible part of the screen. The card has 24px inside. Number 64px. The stats in one column, each a compact row under its rule: the number in a fixed column, the caption beside it.
 
-## Screen 7 · Stealth
+## Screen 7 · Final
 
-Scene: camera drifts over the first hill. App screenshot slides in from the right.
-
-- H2: Stealth mode is the default.
-- Body: Cards, projects, estimates, a clean dashboard. From two desks away, you look like the most organized person on the team.
-- Body: Your manager sees a plan. You see a score.
-- Image: app screenshot, Today's Not-to-do's
-
-## Screen 8 · Final
-
-Scene: camera settles low, hills fill the lower half, text sits in the sky.
+Scene: the camera settles low, the hills fill the lower half of the screen, the text sits in the sky above them. Scroll-tied and reversible, from where High score leaves it. Without the 3D scene (phones, reduced motion, no JS): the static image at the hills position.
 
 - H2: Ready player none?
 - Sub: Your tasks will wait. They always do.
-- Primary: Start avoiding
+- Primary: Start avoiding (#signup)
 - Small print: [PRICING OR FREE-PLAN NOTE]
+
+Hand-over from High score: High score holds still while its card fades and drifts up with the scroll (one screen), as the camera settles low; if the scroll stops part way, it finishes the move on its own. Final appears in place once it is at the top. Reversible.
+
+Layout: one centered group in the sky, no card, no dark fill: the title block (H2, the sub 12px under it), then 48px below the button with the small print 12px under it. The group keeps its natural height and starts where every section title starts (80px under the header, 32px on phones), so the lower half stays free for the hills and the "Built with Spline" badge (an exception to the edge rule, like High score). H2 at the H2 size (Imbue), sub in Inter, the Primary button, small print small and muted.
+
+Motion: appears in place once the section reaches the top: the title words rise through their windows, then the sub settles, then the button, then the small print. Scrolling back up resets it, so it plays again. Reduced motion and no JS: everything final, still. Resting point: a downward scroll stops on it.
+
+Start avoiding is a plain link. The Spline file's click gust cannot be triggered from page code (it only reacts to a pointer press inside the scene's own sealed frame), so the button does not play it (Oksana, 2026-12-01).
 
 ## Footer
 
-Not To Do · Built during work hours. · Privacy · Contact
+After Final, at the very bottom of the page, over the hills: a thin white band at the content width. One row on tablet and up, stacked on phones. Small, muted text. Not a resting point. The page ends at the footer: no sky below it, also on phones when the address bar hides.
+
+- Left: Not To Do · Built during work hours.
+- Right: Privacy · Contact (placeholder links #privacy and #contact)
+- Bottom line: © 2026 Not To Do
 
 ## Copy alternatives (kept for testing)
 
