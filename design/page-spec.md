@@ -186,7 +186,7 @@ Scene: the camera settles low, the hills fill the lower half of the screen, the 
 
 Hand-over from High score: High score holds still while its card fades and drifts up with the scroll (one screen), as the camera settles low; if the scroll stops part way, it finishes the move on its own. Final appears in place once it is at the top. Reversible.
 
-Layout: one centered group in the sky, no card, no dark fill: the title block (H2, the sub 12px under it), then 48px below the button with the small print 12px under it. The group keeps its natural height and starts where every section title starts (80px under the header, 32px on phones), so the lower half stays free for the hills and the "Built with Spline" badge (an exception to the edge rule, like High score). H2 at the H2 size (Imbue), sub in Inter, the Primary button, small print small and muted.
+Layout: one centered group in the sky, no card, no dark fill, with the Content sections spacing: the title block (H2, the sub 12px under it), the button, the small print, 48px between each part. The group keeps its natural height and starts where every section title starts (80px under the header, 32px on phones), so the lower half stays free for the hills and the "Built with Spline" badge (an exception to the edge rule, like High score). H2 at the H2 size (Imbue), sub in Inter, the Primary button, small print small and muted.
 
 Motion: appears in place once the section reaches the top: the title words rise through their windows, then the sub settles, then the button, then the small print. Scrolling back up resets it, so it plays again. Reduced motion and no JS: everything final, still. Resting point: a downward scroll stops on it.
 
@@ -194,7 +194,7 @@ Start avoiding is a plain link. The Spline file's click gust cannot be triggered
 
 ## Footer
 
-At the bottom of Final's screen, visible together with it, over the hills (Oksana, 2026-12-01): no background, small text in Main Black, two centered lines, no links. Not a resting point. The page ends with Final's screen: no sky below it, also on phones when the address bar shows or hides.
+At the bottom of Final's screen, visible together with it, over the hills (Oksana, 2026-12-01): no background, small text in Main Black, two centered lines, no links. Its bottom sits the section edge gap from the bottom of the screen (80px, 32px on phones), the same as the header to the title. Not a resting point. The page ends with Final's screen: no sky below it, also on phones when the address bar shows or hides.
 
 - Not To Do · Built during work hours.
 - © 2026 Not To Do

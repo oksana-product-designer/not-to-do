@@ -724,3 +724,10 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Tablet with the 3D scene (768 to 1279): the "Built with Spline" badge would cover the end of the first line, so the footer sits 96px from the bottom (--footer-bottom in footer.css), as the hero's scroll cue does. Without the scene there is no badge and it stays low.
 - Contrast of Main Black on the hills, measured with the text hidden: with the 3D scene, worst spot 8.1:1 on desktop and 4.8 to 5.1:1 on tablet (median 6.1 to 6.9). On the static image (phones, reduced motion), median 5.4 to 6.6:1; the thin dark grooves in the hills drop the worst spot to 3.7 to 4.0:1. Black is already the strongest color on that green.
 - Checked: footer bottom = screen bottom = page end at 1440x900, 768x1024, 390x844, 375x667; clear of the badge at 768, 1024, 1279, 1280 and 1440 wide; every swipe stop from the hero to Final still holds; Final's entrance, replay and Start avoiding unchanged.
+
+## 2026-12-01 · Final and footer on the section spacing
+
+- Oksana: apply the correct spacing. Final now follows the Content sections spacing with no exceptions of mine: header to title 80px (32px on phones), the sub 12px under the title, and the same 48px (--gap-section-group) between every part: title block, button, small print (the small print was 12px under the button).
+- The footer's bottom sits --gap-section-edge from the bottom of the screen (80px, 32px on phones), the same gap as the header to the title. This replaces the 24px gap and the tablet-only 96px lift; at 80px the footer clears the "Built with Spline" badge at every width.
+- Measured at 1440x900, 1110x987, 768x1024, 390x844, 375x667: header to title 80 / 80 / 80 / 32 / 32; title to sub 12; sub to button 48; button to small print 48; footer to the bottom 80 / 80 / 80 / 32 / 32; the page ends there.
+- Contrast: small print on the sky 5.3:1 or better. Footer, Main Black on the hills: with the 3D scene worst spot 4.9:1 (median 7.4 to 7.9); on the static image median 5.4:1 on phones and 4.3:1 with reduced motion on desktop and tablet, worst spots 3.4 to 3.7:1 on the hills' dark grooves.

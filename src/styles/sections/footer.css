@@ -1,9 +1,9 @@
 /* Footer. Visible together with Final, at the bottom of its screen, over the hills (Oksana, 2026-12-01): no
    background, two centered lines of small Main Black text, no links. It lies over the bottom of Final (body is its
-   positioning box, base.css), so the page ends with Final's screen. Not a resting point. Centered, it stays clear of
-   the "Built with Spline" badge at the bottom right, except on tablets, where it sits higher (below). */
+   positioning box, base.css), so the page ends with Final's screen. Not a resting point. Its bottom sits the section
+   edge gap from the bottom of the screen (80px, 32px on phones), the same as the header to the title. Centered, it
+   stays clear of the "Built with Spline" badge at the bottom right. */
 .footer {
-  --footer-bottom: var(--space-5); /* room under the text */
   position: absolute;
   left: 0;
   right: 0;
@@ -13,17 +13,11 @@
   flex-direction: column;
   align-items: center;
   gap: var(--space-1);
-  padding: 0 var(--space-6) var(--footer-bottom);
+  padding: 0 var(--space-6) var(--gap-section-edge);
   font-size: var(--text-small);
   text-align: center;
   color: var(--color-text-primary);
 }
 @media (max-width: 767px) {
   .footer { padding-inline: var(--space-4); }
-}
-/* Tablet with the 3D scene showing: the Spline badge (bottom right) would cover the end of the first line, so the
-   footer sits above it (as the hero's scroll cue). Without the scene there is no badge and it stays low, on the
-   lighter green. */
-@media (min-width: 768px) and (max-width: 1279px) {
-  .scene.is-loaded ~ .footer { --footer-bottom: var(--space-9); }
 }

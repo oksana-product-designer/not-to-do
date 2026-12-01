@@ -1,5 +1,6 @@
 /* Screen 7 · Final. In the sky above the hills (the camera settles low, scroll.js): no card, no fill.
-   One centered group: the title block (H2, the sub under it), then the button with the small print under it.
+   One centered group, the Content sections spacing: the title block (H2, the sub --space-3 under it), the button and
+   the small print, the same --gap-section-group (48px) between each part.
    The group keeps its natural height and starts where every section title starts, so the lower half of the screen
    stays free for the hills and the "Built with Spline" badge (an exception to the edge rule, like High score).
    The footer lies over the bottom of this screen (footer.css), so it shows together with Final.
@@ -23,7 +24,7 @@
   width: min(100%, var(--content-max));
 }
 .final__sub { margin-top: var(--space-3); font-size: var(--text-body); color: var(--color-text-secondary); }
-.final__action { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); }
+.final__action { display: flex; flex-direction: column; align-items: center; gap: var(--gap-section-group); } /* button, then the small print: the same 48px as between every part */
 .final__note { font-size: var(--text-small); color: var(--color-text-secondary); }
 
 @media (max-width: 767px) {
