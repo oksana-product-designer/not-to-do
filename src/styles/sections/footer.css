@@ -1,0 +1,51 @@
+/* Footer. After Final, at the very bottom of the page: a thin white band at the content width, over the hills,
+   flush with the bottom edge. Tablet and up: the line on the left, the links on the right, the copyright under them.
+   Phones: stacked. Not a resting point. */
+.footer {
+  position: relative;
+  z-index: var(--z-content); /* above the fixed 3D scene, like main */
+  padding-inline: var(--space-6);
+}
+.footer__band {
+  display: grid;
+  grid-template-areas: "brand" "links" "copy";
+  align-items: center;
+  width: min(100%, var(--content-max));
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-5) var(--space-4);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--color-surface-default);
+  font-size: var(--text-small);
+  color: var(--color-text-secondary); /* 7.56:1 on white */
+}
+.footer__brand { grid-area: brand; }
+.footer__nav { grid-area: links; }
+.footer__copy { grid-area: copy; }
+.footer__links {
+  display: flex;
+  gap: var(--space-1);
+  margin-inline: calc(var(--space-2) * -1); /* the links' side room, so their text lines up with the text above and below */
+  padding: 0;
+  list-style: none;
+}
+.footer__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch-target); /* 44px touch target */
+  padding-inline: var(--space-2);
+  text-decoration: none;
+  text-underline-offset: var(--space-1);
+}
+.footer__link:hover, .footer__link:focus-visible { text-decoration: underline; }
+
+@media (min-width: 768px) {
+  .footer__band {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand links" "copy copy";
+    column-gap: var(--space-6);
+    padding-top: var(--space-2);
+  }
+}
+@media (max-width: 767px) {
+  .footer { padding-inline: var(--space-4); }
+}
