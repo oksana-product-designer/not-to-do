@@ -44,7 +44,7 @@ export function initNav() {
     // Header hidden (back in the intro) or screen widened past the phone layout: close quietly.
     new MutationObserver(() => { if (!nav.classList.contains('is-shown')) close({ focusButton: false }); })
       .observe(nav, { attributes: true, attributeFilter: ['class'] });
-    window.matchMedia('(min-width: 1280px)').addEventListener('change', (e) => { if (e.matches) close({ focusButton: false }); });
+    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches) close({ focusButton: false }); });
   }
 
   // Highlight the link of the section in view. A section counts as "in view" when it covers

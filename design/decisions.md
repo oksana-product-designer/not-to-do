@@ -752,3 +752,11 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Four links need about 820px of header; the pill is 736px at 768 and 1120px from 1280. So the inline links now start at the desktop breakpoint (1280, was 768). Under 1280 (phones and tablets) the header is Not To Do · Start avoiding · Menu, and the menu panel lists the four links and Log in.
 - The highlight follows the same rule for all four (nav.js SECTIONS): the section covering the line 40% down the screen, once it is in place. Nothing on the hero or Final.
 - Checked: 1440 and 1280 links centered in the pill, nothing overlapping; 1279, 1024, 768 and 390 show Menu; no sideways scroll at any width. Each link (desktop list at 1440, menu at 390) lands its section at the top with its entrance played, and highlights its own link.
+
+## 2026-12-02 · Header links inline on tablets
+
+- Oksana: try the four links inline at 768 instead of the Menu. Replaces the 1280 switch above.
+- From 768 the header is one row again: Not To Do · the four links · Log in · Start avoiding. Phones (under 768) keep Menu.
+- Tablet (768 to 1279): the links cannot be centered on the pill there (that needs about 820px; the pill is 736 at 768), so they take the room between the wordmark and the buttons and center in it, with 8px link padding instead of 12. Room on each side of the links: 52px at 768, 180 at 1024, 244 at 1279. They sit 65px left of the pill's center.
+- Desktop (1280 and up): unchanged, centered on the pill with 12px padding. Resizing across 1280 moves the links 65px; no reader sees it on one device.
+- Checked: no overlap or sideways scroll at 1440, 1280, 1279, 1024, 768, 390; every link lands its section and highlights itself at 1440, 768 and 390 (Menu); nothing highlighted on Final.
