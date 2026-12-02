@@ -3,8 +3,7 @@
 // Link clicks scroll with the page's own smooth scrolling (base.css), which is off with reduced motion.
 
 const SECTIONS = ['how-to-play', 'high-score'];
-// Sections after the last link: while one covers the line, nothing is highlighted (High score, faded out, still
-// lies behind Final after its pin, highscore.js).
+// Sections after the last link (Final has none): while one covers the line, nothing is highlighted.
 const AFTER = ['final'];
 
 export function initNav() {

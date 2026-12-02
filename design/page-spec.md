@@ -171,7 +171,7 @@ Hand-over from Ways out, the same as How to play to Full day: Ways out holds sti
 
 Layout (tablet and up, from the Paper design, 2026-11-30): one white card in the sky (radius 24px, the card shadow, 64px inside), holding one centered group: the badge, the number (128px, Imbue Medium, the largest number on the page), the sub, 12px apart, then 48px below the four stats in one row of equal columns. Each stat: a thin rule on top, the number (Imbue, 40px), the caption (Inter, muted). The card keeps its natural height and sits centered on the screen (an exception to the edge rule; Oksana, 2026-11-30), with the header's room above and below it. It covers the tops of the hills a little, more on phones.
 
-Motion: appears in place once the section reaches the top: the card settles in first (nothing of it shows before), then inside it the badge settles, the number counts up from 0h 00m to 47h 30m, the sub settles, then the four stats rise in left to right (70 ms apart), each number counting up from 0 as its stat arrives; the last stays at 0. Counts always land on the real value. Scrolling back up resets it, so it plays again. Reduced motion and no JS: everything final, no counting. Resting point: a downward scroll stops on it. Leaving for Final: it holds still while its card fades and drifts up (see Screen 7).
+Motion: appears in place once the section reaches the top: the card settles in first (nothing of it shows before), then inside it the badge settles, the number counts up from 0h 00m to 47h 30m, the sub settles, then the four stats rise in left to right (70 ms apart), each number counting up from 0 as its stat arrives; the last stays at 0. Counts always land on the real value. Scrolling back up resets it, so it plays again. Reduced motion and no JS: everything final, no counting. Resting point: a downward scroll stops on it. Leaving for Final: its card fades and drifts up as it scrolls away, the How to play exit (see Screen 7).
 
 Phone (under 768px): fits one screen (390x844 and 375x667), centered in the always-visible part of the screen. The card has 24px inside. Number 64px. The stats in one column, each a compact row under its rule: the number in a fixed column, the caption beside it.
 
@@ -184,7 +184,7 @@ Scene: the camera settles low, the hills fill the lower half of the screen, the 
 - Primary: Start avoiding (#signup)
 - Small print: [PRICING OR FREE-PLAN NOTE]
 
-Hand-over from High score: High score holds still while its card fades and drifts up with the scroll (one screen), as the camera settles low; if the scroll stops part way, it finishes the move on its own. Final appears in place once it is at the top. Reversible.
+Hand-over from High score, the same exit as How to play (Oksana, 2026-12-02): High score scrolls away with the page while its card fades and drifts up 40px, accelerating away, gone by the time it is half way off the screen; the camera settles low meanwhile. No glide. Final appears in place once it is at the top. Reversible.
 
 Layout: one centered group in the sky, no card, no dark fill, with the Content sections spacing: the title block (H2, the sub 12px under it), the button, the small print, 48px between each part. The group keeps its natural height and starts where every section title starts (80px under the header, 32px on phones), so the lower half stays free for the hills and the "Built with Spline" badge (an exception to the edge rule, like High score). H2 at the H2 size (Imbue), sub in Inter, the Primary button, small print small and muted.
 

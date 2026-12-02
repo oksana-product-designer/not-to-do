@@ -731,3 +731,10 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - The footer's bottom sits --gap-section-edge from the bottom of the screen (80px, 32px on phones), the same gap as the header to the title. This replaces the 24px gap and the tablet-only 96px lift; at 80px the footer clears the "Built with Spline" badge at every width.
 - Measured at 1440x900, 1110x987, 768x1024, 390x844, 375x667: header to title 80 / 80 / 80 / 32 / 32; title to sub 12; sub to button 48; button to small print 48; footer to the bottom 80 / 80 / 80 / 32 / 32; the page ends there.
 - Contrast: small print on the sky 5.3:1 or better. Footer, Main Black on the hills: with the 3D scene worst spot 4.9:1 (median 7.4 to 7.9); on the static image median 5.4:1 on phones and 4.3:1 with reduced motion on desktop and tablet, worst spots 3.4 to 3.7:1 on the hills' dark grooves.
+
+## 2026-12-02 · High score leaves like How to play
+
+- Oksana: High score fades away the way How to play does. Replaces the pinned exit with a glide (2026-12-01).
+- Now: High score is not pinned; it scrolls away with the page while the section fades and drifts up 40px (PROBLEM_EXIT_SHIFT, power2.in), from when its bottom leaves the bottom of the screen until it is half way off, trailing the scroll a little (WIPE_SMOOTHING). No glide. The camera still settles low from High score to Final over the same screen of scroll. Its resting point uses its own top again; removed the pin and .is-hs-pinned.
+- As with How to play, the second half of the scroll shows only the sky and the hills until Final arrives at the top and appears in place (its resting point stops it there).
+- Checked at 1440x900 and 390x844: frames at 0, 25, 50, 100% (opacity 1, 0.88, 0, 0); card still centered at rest (219 to 682, 203 to 640); Final's entrance, replay and stop unchanged; every swipe stop from the hero to Final holds; the header highlight leaves High score once Final covers the line.
