@@ -1,6 +1,7 @@
 /* Floating header: a white pill, centered, inset from the top.
-   Tablet and up: wordmark left · section links centered · Log in + Start avoiding right.
-   Phone (under 768px): wordmark · Start avoiding · Menu; the menu opens a panel under the pill.
+   Desktop (1280 and up): wordmark left · four section links centered · Log in + Start avoiding right.
+   Under 1280 (phones and tablets): wordmark · Start avoiding · Menu; the menu opens a panel under the pill.
+   The four links need about 820px of header, more than a tablet's pill has (736px at 768).
    When it shows: intro.js (class is-shown, after the intro). How it shows: this file. */
 .nav {
   --nav-link-current: var(--color-text-primary);
@@ -55,7 +56,7 @@
 .nav__link[href]:hover, .nav__link[aria-current] { color: var(--nav-link-current); }
 .nav__link[aria-current] { text-decoration: underline; text-underline-offset: var(--space-1); }
 .nav__cta { min-height: var(--size-button-compact-height); padding-inline: var(--padding-button-compact-x); } /* the Primary button, shorter to fit the header pill */
-/* Log in sits next to Start avoiding. Phones: it lives in the Menu panel instead. */
+/* Log in sits next to Start avoiding. Under 1280: it lives in the Menu panel instead. */
 .nav__actions { display: flex; align-items: center; gap: var(--space-2); }
 .nav__login { display: none; }
 .nav__menu-button {
@@ -84,8 +85,8 @@
 .nav__panel-links { display: grid; }
 .nav__panel .nav__link { display: flex; padding: var(--space-3) var(--space-4); font-size: var(--text-body); }
 
-/* Tablet and up: links inline, no Menu */
-@media (min-width: 768px) {
+/* Desktop: links inline, no Menu */
+@media (min-width: 1280px) {
   /* Three columns: wordmark left, links centered in the pill, Start avoiding right */
   .nav__pill { display: grid; grid-template-columns: 1fr auto 1fr; }
   .nav__wordmark { justify-self: start; margin-right: 0; }

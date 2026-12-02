@@ -32,13 +32,13 @@ Motion:
 
 ## Floating nav (appears after the intro)
 
-Not To Do · How to play · High score · Log in · [Start avoiding]
+Not To Do · How to play · Full day · Ways out · High score · Log in · [Start avoiding]
 
 - Not To Do: wordmark, links to the hero.
-- How to play, High score: section links. The link of the section in view is highlighted. No highlight on the hero.
+- How to play, Full day, Ways out, High score: section links, the short names of the four content sections (their titles are full sentences, too long for the header). The link of the section in view is highlighted. No highlight on the hero or on Final (the call to action has no link).
 - Log in: same muted style as the section links, placed right next to Start avoiding.
 - Start avoiding: the only filled element.
-- Phone (under 768px): Not To Do · [Start avoiding] · Menu. Menu opens a panel under the pill: How to play, High score, Log in.
+- Under 1280px (phones and tablets): Not To Do · [Start avoiding] · Menu. Menu opens a panel under the pill: How to play, Full day, Ways out, High score, Log in. The four links need about 820px of header; at 768 the pill has 736px.
 - Look: a floating white pill, centered, inset from the top.
 - Hidden during the intro. When the hero is reached it slides down and fades in, first in the hero entrance, with the headline right after it. It slides back up when the reader scrolls back into the intro.
 

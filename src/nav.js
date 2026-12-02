@@ -2,7 +2,7 @@
 // When the header shows is decided by intro.js; how it looks and moves is nav.css.
 // Link clicks scroll with the page's own smooth scrolling (base.css), which is off with reduced motion.
 
-const SECTIONS = ['how-to-play', 'high-score'];
+const SECTIONS = ['how-to-play', 'full-day', 'ways-out', 'high-score'];
 // Sections after the last link (Final has none): while one covers the line, nothing is highlighted.
 const AFTER = ['final'];
 
@@ -44,7 +44,7 @@ export function initNav() {
     // Header hidden (back in the intro) or screen widened past the phone layout: close quietly.
     new MutationObserver(() => { if (!nav.classList.contains('is-shown')) close({ focusButton: false }); })
       .observe(nav, { attributes: true, attributeFilter: ['class'] });
-    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => { if (e.matches) close({ focusButton: false }); });
+    window.matchMedia('(min-width: 1280px)').addEventListener('change', (e) => { if (e.matches) close({ focusButton: false }); });
   }
 
   // Highlight the link of the section in view. A section counts as "in view" when it covers

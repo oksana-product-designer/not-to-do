@@ -745,3 +745,10 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Layout, like High score: the section is a column that centers the group, with the header's room (--header-bottom) above and below it. The group: the title block (H2, the sub 12px under it), then the button 48px below. Final's CLAUDE.md exception updated.
 - Measured, room above / below the group: 1440x900 346 / 346, 1110x987 390 / 390, 768x1024 409 / 408, 390x844 331 / 331, 375x667 242 / 243. The button now sits near the tops of the hills on desktop; the footer stays at the bottom (gap from the button to the footer 167 to 284px).
 - Contrast at the new position: title 12.1:1 or better, sub 6.0:1 or better (1440, 768, 390). Entrance (words, sub, button), replay, resting point and the #signup link unchanged.
+
+## 2026-12-02 · Header: the four section links
+
+- Oksana: the header lists the real sections. The H2s are full sentences ("A full day's work. Allegedly."), so the links use the short section names: How to play · Full day · Ways out · High score. Final is the call to action and gets no link (page-spec.md first).
+- Four links need about 820px of header; the pill is 736px at 768 and 1120px from 1280. So the inline links now start at the desktop breakpoint (1280, was 768). Under 1280 (phones and tablets) the header is Not To Do · Start avoiding · Menu, and the menu panel lists the four links and Log in.
+- The highlight follows the same rule for all four (nav.js SECTIONS): the section covering the line 40% down the screen, once it is in place. Nothing on the hero or Final.
+- Checked: 1440 and 1280 links centered in the pill, nothing overlapping; 1279, 1024, 768 and 390 show Menu; no sideways scroll at any width. Each link (desktop list at 1440, menu at 390) lands its section at the top with its entrance played, and highlights its own link.
