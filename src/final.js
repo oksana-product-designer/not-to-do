@@ -2,7 +2,7 @@
 // 1. without the scroll-linked scene (reduced motion), keeps the static image at the hills while Final or the footer
 //    is in view (scene.js, shared with High score);
 // 2. entrance, the Content sections rules: once the section is in place at the top of the screen the title's words
-//    rise, the sub settles, then the button, then the small print. Scrolling back up out of the section resets it,
+//    rise, the sub settles, then the button. Scrolling back up out of the section resets it,
 //    so it plays again;
 // 3. a resting point, like every section. The footer after it has none.
 // Start avoiding is a plain link: the Spline file's click gust cannot be triggered from page code (decisions.md).

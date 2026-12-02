@@ -182,13 +182,12 @@ Scene: the camera settles low, the hills fill the lower half of the screen, the 
 - H2: Ready player none?
 - Sub: Your tasks will wait. They always do.
 - Primary: Start avoiding (#signup)
-- Small print: [PRICING OR FREE-PLAN NOTE]
 
 Hand-over from High score, the same exit as How to play (Oksana, 2026-12-02): High score scrolls away with the page while its card fades and drifts up 40px, accelerating away, gone by the time it is half way off the screen; the camera settles low meanwhile. No glide. Final appears in place once it is at the top. Reversible.
 
-Layout: one centered group in the sky, no card, no dark fill, with the Content sections spacing: the title block (H2, the sub 12px under it), the button, the small print, 48px between each part. The group keeps its natural height and starts where every section title starts (80px under the header, 32px on phones), so the lower half stays free for the hills and the "Built with Spline" badge (an exception to the edge rule, like High score). H2 at the H2 size (Imbue), sub in Inter, the Primary button, small print small and muted.
+Layout: one group in the sky, no card, no dark fill, with the Content sections spacing: the title block (H2, the sub 12px under it), then the button 48px below. The group keeps its natural height and sits centered on the screen, with the header's room above and below it (an exception to the edge rule, like High score; Oksana, 2026-12-02). H2 at the H2 size (Imbue), sub in Inter, the Primary button. No small print (removed, Oksana, 2026-12-02).
 
-Motion: appears in place once the section reaches the top: the title words rise through their windows, then the sub settles, then the button, then the small print. Scrolling back up resets it, so it plays again. Reduced motion and no JS: everything final, still. Resting point: a downward scroll stops on it.
+Motion: appears in place once the section reaches the top: the title words rise through their windows, then the sub settles, then the button. Scrolling back up resets it, so it plays again. Reduced motion and no JS: everything final, still. Resting point: a downward scroll stops on it.
 
 Start avoiding is a plain link. The Spline file's click gust cannot be triggered from page code (it only reacts to a pointer press inside the scene's own sealed frame), so the button does not play it (Oksana, 2026-12-01).
 

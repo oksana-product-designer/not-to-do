@@ -90,7 +90,7 @@ Exception: How to play follows the appearance rules but not the edge rule. Its m
 
 Exception: High score follows the appearance rules but not the edge rule. Its card keeps its natural height and sits centered on the screen, with the header's room above and below it (`--header-bottom`); on phones it centers in the always-visible part of the screen. Decided 2026-11-29, centered 2026-11-30.
 
-Exception: Final follows the appearance rules but not the edge rule. Its group (title block, then the button with the small print) keeps its natural height and starts at `--offset-section-top`, so the lower half of the screen stays free for the hills and the Spline badge. Decided 2026-12-01. The footer lies over the bottom of Final's screen (plain text, no band), so the page ends with Final.
+Exception: Final follows the appearance rules but not the edge rule. Its group (title block, then the button) keeps its natural height and sits centered on the screen, with the header's room above and below it (`--header-bottom`). Decided 2026-12-01, centered 2026-12-02. The footer lies over the bottom of Final's screen (plain text, no band), so the page ends with Final.
 
 Spacing
 - One centered group: title block (H2 + sub, centered), then the main element, then anything after it. The same gap between each part: `--gap-section-group` (48px).
@@ -147,4 +147,3 @@ Checks for a new or changed section: measure both edge gaps at 1440x900, 768x102
 - Can `@splinetool/runtime` move the camera from page code smoothly enough for scroll scrubbing? Test this first with a throwaway prototype before building sections.
 - Does the Spline file's own motion code run in this export? If not, cloud drift moves into `scene.js`.
 - Signup: where does "Start avoiding" go? Placeholder `#signup` until decided.
-- Pricing or free-plan note: placeholder until decided.

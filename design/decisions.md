@@ -738,3 +738,10 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Now: High score is not pinned; it scrolls away with the page while the section fades and drifts up 40px (PROBLEM_EXIT_SHIFT, power2.in), from when its bottom leaves the bottom of the screen until it is half way off, trailing the scroll a little (WIPE_SMOOTHING). No glide. The camera still settles low from High score to Final over the same screen of scroll. Its resting point uses its own top again; removed the pin and .is-hs-pinned.
 - As with How to play, the second half of the scroll shows only the sky and the hills until Final arrives at the top and appears in place (its resting point stops it there).
 - Checked at 1440x900 and 390x844: frames at 0, 25, 50, 100% (opacity 1, 0.88, 0, 0); card still centered at rest (219 to 682, 203 to 640); Final's entrance, replay and stop unchanged; every swipe stop from the hero to Final holds; the header highlight leaves High score once Final covers the line.
+
+## 2026-12-02 · Final centered, small print removed
+
+- Oksana: Final's group sits centered on the screen, and the small print line ([PRICING OR FREE-PLAN NOTE]) is removed (page-spec.md first; the open question about a pricing note is dropped from CLAUDE.md).
+- Layout, like High score: the section is a column that centers the group, with the header's room (--header-bottom) above and below it. The group: the title block (H2, the sub 12px under it), then the button 48px below. Final's CLAUDE.md exception updated.
+- Measured, room above / below the group: 1440x900 346 / 346, 1110x987 390 / 390, 768x1024 409 / 408, 390x844 331 / 331, 375x667 242 / 243. The button now sits near the tops of the hills on desktop; the footer stays at the bottom (gap from the button to the footer 167 to 284px).
+- Contrast at the new position: title 12.1:1 or better, sub 6.0:1 or better (1440, 768, 390). Entrance (words, sub, button), replay, resting point and the #signup link unchanged.
