@@ -778,3 +778,8 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Oksana: no checkbox on phones (under 768px). Replaces the 16px phone box above: even at 16px it cut off more task names (390: 35 of 80 rows in the loop, was 19).
 - ways.css: the phone media query turns the box and tick off (content: none); the phone-only size overrides are removed. Tablet and up unchanged (22px).
 - Measured again: phones back to the earlier truncation (390: 19 of 80; 375: 22 of 80), rows 44px, edge gaps 32/32; 1440 and 768 unchanged (rows 64px, gaps 80/80, box 22px).
+
+## 2026-12-03 · Scroll cue in Main Black; hero text link at button size
+
+- Oksana: the scroll cue ("Scroll down. Slowly is fine.") in black. It now uses --color-text-primary (was --color-text-secondary). It is one shared component (base.css), so the intro's "Scroll down" turns black too, like the intro's lines. Contrast on the hero's hills: 3.5:1 at the worst spot, about 6.3:1 typical (was 1.3 to 2.6:1). CLAUDE.md's color note updated.
+- Oksana: the hero's "How to play" text link takes the Primary button's type: --text-small (14px) and --line-height-button (20px), medium (was 16px). Set on .text-link (base.css); the hero is its only user. Measured at 1440 and 390: both 14/20 medium, centered on the same line.
