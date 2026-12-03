@@ -29,8 +29,10 @@ function waysOutLists() {
 
 // GitHub Pages serves this site from a subfolder: https://oksana-product-designer.github.io/not-to-do/
 // Every built URL must start with that folder name, so base is set to it.
+// Netlify (the waitlist version) serves it from the root of its own domain. Netlify sets NETLIFY=true while it
+// builds, so there base is '/'. Local dev and the GitHub Pages build keep the subfolder.
 export default defineConfig({
-  base: '/not-to-do/',
+  base: process.env.NETLIFY ? '/' : '/not-to-do/',
   build: { target: 'esnext' },
   plugins: [waysOutLists()],
 });
