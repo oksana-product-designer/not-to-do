@@ -834,3 +834,10 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Fix: while the modal is open, waitlist.js reads the visible part of the screen (visualViewport) and sets --waitlist-view-top, --waitlist-view-bottom and --waitlist-view-height on it; waitlist.css centers the card in that part and caps its height to it, 16px from each edge. On a screen too short for the whole card, the card scrolls inside itself and the email field (with its error line) is brought into view; the page behind does not move. Without the keyboard, and on desktop, nothing changes.
 - Checked in Chromium with the keyboard faked (visualViewport shrunk to the top 430px of 390x844 and 300px of 375x667), with and without the error line: the card stays inside the visible part, the field is in view, the page does not scroll, and it returns to the middle when the keyboard goes; no console errors.
 - Not checked on a real iPhone or in the iOS Simulator (needs a full Xcode install). On the 375x667 case the Join button scrolls inside the card; the keyboard's Go key sends the form.
+
+## 2026-12-03 · Favicon
+
+- Oksana: the favicon from the Figma Assets page (Favicon, node 527:629): a Main Pink (#FF96EA) circle with the Lucide guitar in Main Black (#111827), 16x16.
+- public/favicon.svg: the Figma export (its 12px clip box dropped, it cut nothing). public/favicon-32.png: the same at 32px, for browsers that do not take SVG icons. public/apple-touch-icon.png: 180px on a full pink square, because iPhones round the corners themselves and show transparent corners as black.
+- index.html links all three; Vite adds the base path (/not-to-do/ on GitHub Pages and in dev, / on Netlify). Checked: the dev server serves all three, and both builds point at them.
+- Not checked: how it looks in a real browser tab or on an iPhone home screen.
