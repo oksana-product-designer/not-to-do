@@ -1,9 +1,9 @@
 /* Floating header: a white pill, centered, inset from the top.
-   Tablet and up: wordmark left · four section links · Log in + Start avoiding right.
+   Tablet and up: wordmark left · four section links · Join the waitlist right.
      Desktop (1280 and up): the links centered on the pill.
      Tablet (768 to 1279): the pill is too narrow to center four links on it (736px at 768), so they center in the room
-     between the wordmark and the buttons, with tighter padding (52px of room on each side at 768).
-   Phone (under 768px): wordmark · Start avoiding · Menu; the menu opens a panel under the pill.
+     between the wordmark and the button, with tighter padding (81px of room on each side at 768).
+   Phone (under 768px): wordmark · Join the waitlist · Menu; the menu opens a panel under the pill.
    When it shows: intro.js (class is-shown, after the intro). How it shows: this file. */
 .nav {
   --nav-link-current: var(--color-text-primary);
@@ -58,9 +58,7 @@
 .nav__link[href]:hover, .nav__link[aria-current] { color: var(--nav-link-current); }
 .nav__link[aria-current] { text-decoration: underline; text-underline-offset: var(--space-1); }
 .nav__cta { min-height: var(--size-button-compact-height); padding-inline: var(--padding-button-compact-x); } /* the Primary button, shorter to fit the header pill */
-/* Log in sits next to Start avoiding. Phones: it lives in the Menu panel instead. */
 .nav__actions { display: flex; align-items: center; gap: var(--space-2); }
-.nav__login { display: none; }
 .nav__menu-button {
   display: inline-flex;
   align-items: center;
@@ -93,7 +91,6 @@
   .nav__wordmark { margin-right: 0; }
   .nav__links { display: flex; flex: 1; justify-content: center; align-items: center; gap: var(--space-1); }
   .nav__links .nav__link { padding-inline: var(--space-2); }
-  .nav__login { display: inline-flex; }
   .nav__menu-button, .nav__panel { display: none; }
 }
 /* Desktop: three columns, so the links sit centered on the pill itself */

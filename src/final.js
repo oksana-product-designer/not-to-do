@@ -5,7 +5,7 @@
 //    rise, the sub settles, then the button. Scrolling back up out of the section resets it,
 //    so it plays again;
 // 3. a resting point, like every section. The footer after it has none.
-// Start avoiding is a plain link: the Spline file's click gust cannot be triggered from page code (decisions.md).
+// Join the waitlist opens the Waitlist modal (waitlist.js). The Spline file's click gust cannot be triggered from page code (decisions.md).
 // Reduced motion and no JS: everything final, still.
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LANDING_MIN_HERO_MS } from './config.js';
