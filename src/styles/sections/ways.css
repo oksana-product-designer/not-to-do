@@ -22,7 +22,13 @@
   --ways-drift-x-1-duration: 70s; /* pill rows drift sideways one full set in these, by row (1, 2, 3, 1, 2, 3...) */
   --ways-drift-x-2-duration: 90s;
   --ways-drift-x-3-duration: 80s;
-  --ways-lit-duration: 600ms; /* the line drawing and the pill filling or fading back */
+  --ways-lit-duration: 600ms; /* the line drawing, the checkbox ticking and the pill filling or fading back */
+  --ways-check-size: 22px; /* the checkbox before each task name (decorative, drawn by CSS) */
+  --ways-check-radius: 7px;
+  --ways-check-tick: 13px; /* the tick inside it */
+  /* the tick's shape, a stroked check with rounded ends (2px at 13px, like the page's other stroked icons). It is a
+     mask, so only its shape counts: the color comes from --color-text-primary */
+  --ways-check-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13'%3E%3Cpath d='M2.5 6.9 5.2 9.6 10.5 3.6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --ways-side-min: 11rem; /* the bubble never leaves less than 176px on each side for the tasks and pills */
   --ways-bleed: var(--space-6); /* pill rows run on to the screen edge, past the page margin */
   position: relative;
@@ -175,7 +181,35 @@
   transform-origin: left center;
   transition: transform var(--ways-lit-duration) var(--ease-enter);
 }
+/* The checkbox before the task name: decorative (pseudo-elements, not focusable, no markup). Empty: a translucent white box
+   with a dark outline. Lit: yellow, with a Main Black tick drawn left to right, together with the dotted line. */
+.ways__task { position: relative; } /* the tick lies over the box */
+.ways__task::before {
+  content: '';
+  flex: none;
+  width: var(--ways-check-size);
+  height: var(--ways-check-size);
+  border: var(--size-stroke) solid var(--color-border-checkbox);
+  border-radius: var(--ways-check-radius);
+  background-color: var(--color-surface-checkbox);
+  transition: background-color var(--ways-lit-duration) var(--ease-enter), border-color var(--ways-lit-duration) var(--ease-enter);
+}
+.ways__task::after {
+  content: '';
+  position: absolute;
+  left: calc((var(--ways-check-size) - var(--ways-check-tick)) / 2);
+  top: 50%;
+  width: var(--ways-check-tick);
+  height: var(--ways-check-tick);
+  translate: 0 -50%;
+  background-color: var(--color-text-primary);
+  mask: var(--ways-check-icon) center / contain no-repeat;
+  clip-path: inset(0 100% 0 0); /* hidden: drawn from the left when the task lights up */
+  transition: clip-path var(--ways-lit-duration) var(--ease-enter);
+}
 .ways__task.is-lit { color: var(--color-text-primary); }
+.ways__task.is-lit::before { background-color: var(--color-accent-highlight); border-color: var(--color-accent-highlight); }
+.ways__task.is-lit::after { clip-path: inset(0); }
 .ways__task.is-lit .ways__dots::after { transform: scaleX(1); }
 
 /* Pill rows start at the band's edge; pills drifting left slide under the band. */
@@ -235,6 +269,7 @@
    The count sits over the middle; the rows behind it are dimmed. No sideways drift. */
 @media (max-width: 767px) {
   .ways { padding-inline: var(--space-4); --ways-bleed: var(--space-4); --ways-row-height: 44px; --ways-pill-height: 24px; --ways-pill-padding-x: var(--space-3); --ways-bubble-max: 22rem; }
+  .ways { --ways-check-size: 16px; --ways-check-radius: 5px; --ways-check-tick: 11px; } /* a task and its pill share one row: a smaller box leaves the name more room */
   .ways__stage { container-type: normal; min-height: 0; }
   /* the bubble comes along on phones too, smaller and whiter, so the count reads over the list behind it */
   .ways__center { --ways-bubble: var(--ways-bubble-max); }

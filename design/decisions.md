@@ -760,3 +760,15 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Tablet (768 to 1279): the links cannot be centered on the pill there (that needs about 820px; the pill is 736 at 768), so they take the room between the wordmark and the buttons and center in it, with 8px link padding instead of 12. Room on each side of the links: 52px at 768, 180 at 1024, 244 at 1279. They sit 65px left of the pill's center.
 - Desktop (1280 and up): unchanged, centered on the pill with 12px padding. Resizing across 1280 moves the links 65px; no reader sees it on one device.
 - Checked: no overlap or sideways scroll at 1440, 1280, 1279, 1024, 768, 390; every link lands its section and highlights itself at 1440, 768 and 390 (Menu); nothing highlighted on Final.
+
+## 2026-12-03 · Ways out: checkboxes on the task rows
+
+- Oksana (reference mock): a checkbox before every task name; the lit task's box is yellow. Pink stays on the lit pill and the header button only.
+- Drawn by CSS only (ways.css): the box is the task row's ::before, the tick its ::after. Decorative, not focusable; no markup or JavaScript change.
+- Size: 22px box, radius 7px, 2px outline, 13px tick, 12px from the name (the row's own gap). Phones: 16px box, radius 5px, 11px tick (the same custom properties, overridden), because a task and its pill share one row.
+- Empty: translucent white fill, Main Black outline at 55%. Lit (.is-lit, set by ways.js): fill and outline --color-accent-highlight (#FACC15, not the mock's #FFD84D), a stroked Main Black tick with rounded ends drawn left to right. It changes with the dotted line and the name, over --ways-lit-duration with --ease-enter.
+- New tokens: --alpha-55, --alpha-65 (primitives); --color-surface-checkbox (white at 65%) and --color-border-checkbox (Main Black at 55%) (roles). --color-accent-highlight's comment now names the checkbox too.
+- Reduced motion and no JS: the still state keeps the first pair lit (page-spec), so the first task's box is ticked, the rest empty.
+- Pills unchanged: the live ones (32px, 12px caps, no fill, no shadow) are already as quiet as the mock's (36px, 13px, 20% white fill).
+- Measured, before and after, at 1440x900, 768x1024, 390x844, 375x667, with and without reduced motion: row heights (64, 44) and edge gaps (80/80, 32/32) unchanged. Phones: more task names shorten with an ellipsis (390: 35 of 80 rows in the loop, was 19; 375: 38, was 22).
+- Contrast: tick on yellow 11.6:1; lit name 6.9:1 or better; names (secondary) unchanged, about 2.9:1 on the darkest sky (accepted before); empty outline 2.9 to 3.4:1 against the sky; the yellow box itself is only 1.1 to 1.7:1 against the sky (it reads by hue and by the tick, and is decorative).

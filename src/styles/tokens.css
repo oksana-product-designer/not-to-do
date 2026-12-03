@@ -138,6 +138,8 @@
   --alpha-20: 20%;
   --alpha-25: 25%;
   --alpha-35: 35%;
+  --alpha-55: 55%;
+  --alpha-65: 65%;
 
   /* Tier 2 · Semantic roles */
   --color-text-primary: var(--color-gray-900);
@@ -151,11 +153,13 @@
   --color-border-strong: var(--color-gray-500);
   --color-border-sky: color-mix(in srgb, var(--color-gray-900) var(--alpha-35), transparent);
   --color-accent-brand: var(--color-pink-400);
-  --color-accent-highlight: var(--color-yellow-400); /* High score's "Sample week" badge */
+  --color-accent-highlight: var(--color-yellow-400); /* High score's "Sample week" badge; the lit task's checkbox in Ways out (fill and outline) */
   --color-overlay-hover: color-mix(in srgb, var(--color-gray-900) var(--alpha-10), transparent);
   --color-overlay-pressed: color-mix(in srgb, var(--color-gray-900) var(--alpha-20), transparent);
   --color-overlay-decor-sky: color-mix(in srgb, var(--color-gray-900) var(--alpha-25), transparent); /* decorative lines on the sky */
   --color-focus-ring: var(--color-gray-900);
+  --color-surface-checkbox: color-mix(in srgb, var(--color-white) var(--alpha-65), transparent); /* an empty checkbox on the sky (Ways out's tasks) */
+  --color-border-checkbox: color-mix(in srgb, var(--color-gray-900) var(--alpha-55), transparent); /* and its outline */
   /* see-through versions of a surface, for the far end of soft edges */
   --color-surface-cloud-clear: color-mix(in srgb, var(--color-surface-cloud) 0%, transparent);
   --color-surface-default-clear: color-mix(in srgb, var(--color-surface-default) 0%, transparent);
