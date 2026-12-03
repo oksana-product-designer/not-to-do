@@ -821,3 +821,9 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Error: red edge (--color-accent-live), 2px while typing; the line under the field is 12px semibold red (--text-caption, --weight-strong; Figma 12/16, no 16px line-height token, so --line-height-text, 18px). 4.7:1 on white.
 - Not used from Figma: the lock icon at the right end of the field (not part of the states; the waitlist field has only the mail icon). Height stays 44px (touch), Figma 40.
 - Checked at 1440x900 and 390x844 (touch): computed edge, shadow and type for each state, screenshots in design/screenshots/waitlist-field-*.
+
+## 2026-12-03 · Waitlist version: no "How to play" link in the hero
+
+- Oksana: the hero's secondary "How to play" text link is removed on the waitlist version, so the hero has one action, Join the waitlist. The header link and the scroll cue still lead to How to play.
+- index.html (the link), page-spec.md (the hero's actions), base.css (the .text-link component, which had no other user, removed).
+- Checked at 1440x900 and 390x844: the button sits centered (720 / 195), 32px under the sub as before; no console errors.

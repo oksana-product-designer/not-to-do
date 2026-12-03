@@ -180,17 +180,3 @@ main { position: relative; z-index: var(--z-content); }
   clip-path: inset(50%);
   white-space: nowrap;
 }
-
-/* Text link: a secondary action next to a button. Underlined, full touch height. Same type as the button beside it
-   (14/20 medium, Oksana, 2026-12-03). */
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--size-touch-target);
-  padding-inline: var(--space-2);
-  font-size: var(--text-small);
-  line-height: var(--line-height-button);
-  font-weight: var(--weight-medium);
-  text-decoration: underline;
-  text-underline-offset: var(--space-1);
-}
