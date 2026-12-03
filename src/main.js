@@ -12,6 +12,7 @@ import './styles/sections/ways.css';
 import './styles/sections/highscore.css';
 import './styles/sections/final.css';
 import './styles/sections/footer.css';
+import './styles/sections/waitlist.css';
 import { initScene } from './scene.js';
 import { initScroll, playOpening } from './scroll.js';
 import { initIntro } from './intro.js';
@@ -24,6 +25,7 @@ import { initDay } from './day.js';
 import { initWays } from './ways.js';
 import { initHighScore } from './highscore.js';
 import { initFinal } from './final.js';
+import { initWaitlist } from './waitlist.js';
 
 initHero();
 initNav();
@@ -36,6 +38,7 @@ initDay();
 initWays();
 initHighScore();
 initFinal();
+initWaitlist();
 
 // The 3D scene starts loading only after the first paint, so text never waits for it.
 const sceneReady = new Promise((resolve) => {

@@ -1,0 +1,101 @@
+/* Waitlist modal (waitlist version). One white card over the page, from the Figma Assets page: the "Forgot password"
+   card (title, sub, divider, email field, full-width Primary button), the "Check your email" card for the
+   confirmation, the popups' close icon. Existing tokens only (Oksana, 2026-12-03).
+   It is a <dialog> opened as a modal (waitlist.js): it sits above everything, the page behind it is inert and does
+   not scroll, Esc closes it. Motion: the card fades in and rises a little; none with reduced motion. */
+.waitlist {
+  --waitlist-width: 520px; /* the Figma card */
+  --waitlist-icon-size: 24px; /* the mail and close icons */
+  --waitlist-icon-stroke: 1.5px;
+  width: min(100% - 2 * var(--space-4), var(--waitlist-width));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--space-4));
+  margin: auto;
+  padding: var(--space-5);
+  overflow-y: auto;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-surface-default);
+  box-shadow: var(--shadow-float);
+  color: var(--color-text-primary);
+}
+.waitlist::backdrop { background: var(--color-overlay-pressed); }
+html.is-modal-open { overflow: hidden; } /* the page stays where it is behind the modal */
+
+.waitlist__step { display: flex; flex-direction: column; gap: var(--space-5); }
+.waitlist__step[hidden] { display: none; }
+/* Title block: title, sub 8px under it, a divider 16px below (Figma) */
+.waitlist__head {
+  padding: 0 var(--size-touch-target) var(--space-4) 0; /* the right side stays clear of the close button */
+  border-bottom: 1px solid var(--color-border-strong);
+}
+.waitlist__title {
+  font-family: var(--font-display);
+  font-size: var(--text-h2); /* Figma 48px has no token: the H2 size (64, 40 on phones) */
+  font-weight: var(--weight-medium);
+  line-height: var(--line-height-display);
+  letter-spacing: var(--tracking-display);
+}
+.waitlist__title:focus { outline: none; } /* focused only so screen readers read it after sending */
+.waitlist__sub { margin-top: var(--space-2); font-size: var(--text-small); line-height: var(--line-height-button); font-weight: var(--weight-medium); color: var(--color-text-secondary); }
+
+/* Close: the red ✕ at the top right, in a 44px button */
+.waitlist__close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: var(--size-touch-target);
+  height: var(--size-touch-target);
+  border-radius: var(--radius-pill);
+  color: var(--color-accent-live);
+  transition: box-shadow var(--duration-micro) var(--ease-enter);
+}
+.waitlist__close svg, .waitlist__input svg { width: var(--waitlist-icon-size); height: var(--waitlist-icon-size); fill: none; stroke: currentColor; stroke-width: var(--waitlist-icon-stroke); stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) {
+  .waitlist__close:hover { box-shadow: inset 0 0 0 var(--size-touch-target) var(--color-overlay-hover); }
+}
+
+/* Form: label, the pill field with its mail icon, the error line, then the button */
+.waitlist__form { display: flex; flex-direction: column; gap: var(--space-5); }
+.waitlist__field { display: flex; flex-direction: column; gap: var(--space-1); }
+.waitlist__label { font-size: var(--text-small); line-height: var(--line-height-button); font-weight: var(--weight-medium); color: var(--color-text-secondary); }
+.waitlist__input {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-touch-target);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong); /* darker than Figma, so the field's edge passes AA (Oksana, 2026-12-03) */
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-default);
+  color: var(--color-text-secondary);
+}
+/* the focus ring goes around the whole pill, not the bare input inside it */
+.waitlist__input:has(input:focus-visible) { outline: var(--size-focus-ring) solid var(--color-focus-ring); outline-offset: var(--offset-focus-ring); }
+.waitlist__input input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: var(--text-body); /* 16px: smaller text makes phones zoom in when the field is tapped */
+  color: var(--color-text-primary);
+  outline: none;
+}
+.waitlist__input input::placeholder { font-style: italic; color: var(--color-text-secondary); opacity: 1; }
+.waitlist__input:has(input[aria-invalid="true"]) { border-color: var(--color-accent-live); }
+.waitlist__error { font-size: var(--text-small); line-height: var(--line-height-button); font-weight: var(--weight-medium); color: var(--color-accent-live); }
+.waitlist__error:empty { display: none; }
+.waitlist__submit, .waitlist__done { width: 100%; }
+
+/* Without JS: the link jumps here and the form shows in place, over the page (it posts the normal way) */
+html:not(.js) .waitlist:target { display: block; position: fixed; inset: 0; z-index: var(--z-skip); height: fit-content; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .waitlist[open] { animation: waitlist-in var(--duration-crossfade) var(--ease-enter); }
+  .waitlist[open]::backdrop { animation: waitlist-veil var(--duration-crossfade) var(--ease-enter); }
+}
+@keyframes waitlist-in { from { opacity: 0; translate: 0 var(--reveal-item-shift); } }
+@keyframes waitlist-veil { from { opacity: 0; } }
