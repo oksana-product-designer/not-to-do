@@ -793,3 +793,21 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Accessibility: a real <button>. The card stays hidden from screen readers except the button (aria-hidden moved from the card to its top row, fields and tracked line). Its name changes only with its state: "Start avoiding", "Stop avoiding", "Resume avoiding, 0:00:38 so far", so screen readers do not hear every second. Global focus ring.
 - Scope: the live card only (every screen size with motion). The small cards (reduced motion, no JS) stay pictures.
 - Checked at 1440x900 and 390x844: mouse click, Space and Enter start, stop and resume; the time freezes when stopped and carries on; nothing covers the button; the accessibility tree shows only the button; level 3 shows no pressed shadow once used; no console errors; production build passes.
+
+## 2026-12-03 · Waitlist version (branch waiting-list)
+
+- Oksana: a waitlist version of the page, published on Netlify. One CTA, "Join the waitlist" (header, hero, Final), opening a modal with an email form. No Log in (header row and phone Menu; its .nav__login CSS removed). The app demo's own "Start avoiding" (the stopwatch) stays. Copy in page-spec.md, "Waitlist modal".
+- Header: "Join the waitlist" is 152px; no overlap from 375 to 1440, 81px of room either side of the links at 768.
+- Modal: a native <dialog> opened with showModal() (the page behind is inert; html.is-modal-open stops the scroll). Focus goes to the email field, and back to the button that opened it. Closes with Esc, the close icon, Close, or a click outside the card. States: form, error line under the field (aria-invalid, aria-describedby), confirmation (focus on its title).
+- Looks from the Figma Assets page (Forgot password card, Check your email, the popups' close icon), existing tokens only (Oksana):
+  - card: --color-surface-default, --radius-card, --shadow-float, --space-5 padding; 520px wide (--waitlist-width, in waitlist.css), 16px gutters on phones.
+  - title: --text-h2 (64, 40 on phones). Figma's 48 has no token; H2 is the closest.
+  - sub and label: --text-small, --line-height-button, --color-text-secondary.
+  - divider and field border: --color-border-strong (Oksana; Figma's light border was 1.2:1, this is 7.5:1).
+  - field: --size-touch-target tall (44, Figma 40) for touch; input text 16px so iOS does not zoom.
+  - close icon, error text and the invalid border: --color-accent-live (#D92F4D, 4.7:1 on white; Figma #E33C58). Its comment now names them.
+  - backdrop: --color-overlay-pressed. Buttons: the existing Primary and Secondary, full width.
+  - motion: the card fades and rises by --reveal-item-shift over --duration-crossfade, --ease-enter; none with reduced motion.
+- Netlify Forms: the form is static in index.html (name="waitlist", data-netlify, netlify-honeypot="bot-field", hidden form-name). waitlist.js posts the fields url-encoded to the site root; 2xx shows the confirmation, anything else the error and keeps the email. Without JS the link shows the form in place and it posts the normal way. vite.config.js: base '/' when NETLIFY is set.
+- Checked with Playwright at 1440x900, 768x1024, 390x844, 375x667: every CTA opens it; scroll locked; Esc, close icon, Close and backdrop close it with focus back; empty and invalid emails; a faked 500 and 200 (body form-name=waitlist&bot-field=&email=...); reopening shows an empty form; the tallest state (with error) is 351px and fits 375x667; reduced motion; no console errors. Netlify build: form attributes in dist/index.html, asset paths from /; the plain build keeps /not-to-do/.
+- Not checked: a real Netlify submission (needs the deploy and form detection), Safari, a real phone, a screen reader.

@@ -18,6 +18,7 @@ Read `design/page-spec.md` before any UI work. It holds the section order, copy 
 - 3D: Spline scene loaded with `@splinetool/runtime`.
 - Scroll animation: GSAP + ScrollTrigger.
 - Hosting: GitHub Pages, at https://oksana-product-designer.github.io/not-to-do/ (deployed by `.github/workflows/deploy.yml` on every push to `main`).
+- Waitlist version (branch `waiting-list`): published on Netlify (`netlify.toml`). Netlify sets `NETLIFY=true` while it builds, so `base` is `/` there and `/not-to-do/` everywhere else. The waitlist form is a Netlify Form: it must stay in the static `index.html` (`data-netlify`, `form-name`, `bot-field`), and form detection must be on in the Netlify UI.
 - Base path rule: the site lives in the `/not-to-do/` subfolder (`base` in `vite.config.js`). Never hard-code a path starting with `/` in JS: use `import.meta.env.BASE_URL` (for example `${import.meta.env.BASE_URL}images/scene-fallback.jpg`). Paths in `index.html` that start with `/` are rewritten by Vite at build time.
 - Ask before adding any other dependency. Explain what it does and why plain JS isn't enough.
 
@@ -42,6 +43,7 @@ src/
   intro.js                  intro screen: line reveal, scroll hint, skip
   cover.js                  pauses the 3D scene while white sections (Full day) cover the screen
   final.js                  Final: entrance, resting point, hills behind it with reduced motion
+  waitlist.js               Waitlist modal: opens from every "Join the waitlist", sends the email to Netlify Forms
   config.js                 values only JavaScript reads (timings, shares), as plain constants
   data/ways-out.js          Ways out copy: tasks and suggestions (vite.config.js builds the lists into index.html)
   styles/
@@ -139,11 +141,11 @@ Checks for a new or changed section: measure both edge gaps at 1440x900, 768x102
 - Copy lives in `design/page-spec.md`. Change it there first, then in HTML.
 - Voice: deadpan and supportive. Treat procrastination as a serious metric. No guilt.
 - No exclamation marks. No em or en dashes.
-- The main CTA always reads "Start avoiding" (same as the app button).
+- The main CTA always reads "Start avoiding" (same as the app button). On the waitlist version it reads "Join the waitlist" and opens the Waitlist modal; the app demo's own "Start avoiding" stays. No Log in.
 - Game vocabulary (player, quest, high score, stealth) at most once per section.
 
 ## Open questions
 
 - Can `@splinetool/runtime` move the camera from page code smoothly enough for scroll scrubbing? Test this first with a throwaway prototype before building sections.
 - Does the Spline file's own motion code run in this export? If not, cloud drift moves into `scene.js`.
-- Signup: where does "Start avoiding" go? Placeholder `#signup` until decided.
+- Signup: where does "Start avoiding" go? Placeholder `#signup` until decided. On the waitlist version: the Waitlist modal (`#waitlist`), decided 2026-12-03.
