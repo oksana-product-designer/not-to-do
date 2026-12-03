@@ -6,6 +6,8 @@
 .htp {
   --htp-timer-height: 36px;
   --htp-timer-padding-x: var(--space-3); /* 12px */
+  --htp-timer-width: 136px; /* the Timer button keeps the Figma width, so it does not jump when the label turns into a time */
+  --htp-timer-stop-size: 10px; /* the stop square (the play triangle is 8 by 12) */
   --htp-scroll-length: 300vh; /* pinned scroll: one screen per level */
   --htp-fade-height: 40vh; /* top edge: Problem's cloud white fading into the sky */
   --htp-enter-scale: 0.92; /* the card grows from this size as How to play arrives */
@@ -235,9 +237,30 @@
   transition: box-shadow var(--duration-micro) var(--ease-enter);
 }
 .htp-card__play { width: var(--space-2); height: var(--space-3); fill: currentColor; }
-.htp-card--level-3 .htp-card__button, .htp-card.is-pressed .htp-card__button {
+.htp-card__stop { display: none; width: var(--htp-timer-stop-size); height: var(--htp-timer-stop-size); fill: currentColor; }
+/* The scroll's level 3 shows the button pressed, until the reader has used the stopwatch */
+.htp-card--level-3 .htp-card__button, .htp-card.is-pressed .htp-card__button:not(.is-running, .is-stopped) {
   box-shadow: inset 0 0 0 var(--size-button-height) var(--color-overlay-pressed);
 }
+
+/* Stopwatch (the live card's button, htp.js; Figma Timer button, node 9:436): a real button.
+   Default: "Start avoiding" and the play triangle. Active (running): the time and a stop square, white on the
+   Active red. Stopped: the time stays, back on the light grey with the play triangle. Hover and pressed: Main Black
+   at 10% and 20% over either fill. */
+.htp-card__stopwatch {
+  justify-content: center;
+  min-width: var(--htp-timer-width);
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color var(--duration-micro) var(--ease-enter), color var(--duration-micro) var(--ease-enter), box-shadow var(--duration-micro) var(--ease-enter);
+}
+.htp-card__stopwatch:hover { box-shadow: inset 0 0 0 var(--size-button-height) var(--color-overlay-hover); }
+.htp-card__stopwatch:active { box-shadow: inset 0 0 0 var(--size-button-height) var(--color-overlay-pressed); }
+.htp-card__stopwatch .htp-card__time { font-variant-numeric: tabular-nums; } /* the digits keep their places as they change */
+.htp-card__stopwatch.is-running { background-color: var(--color-accent-live); color: var(--color-text-inverse); }
+.htp-card__stopwatch.is-running .htp-card__play { display: none; }
+.htp-card__stopwatch.is-running .htp-card__stop { display: block; }
 
 /* Shorter screens (laptops): the card a little smaller so title, card and steps all fit */
 @media (max-height: 860px) {

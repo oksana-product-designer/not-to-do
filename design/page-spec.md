@@ -98,6 +98,8 @@ Demo card: a picture of the app's task card (title, project pill "Waffle Cone Pr
 - Choose a distraction: the Instead value spins like a slot machine (Online shopping, Scrolling, Watching Netflix) and lands on "Video gaming".
 - Start avoiding: the button looks pressed (the Figma Timer button's pressed state: darkened, not shrunk), "tracked" counts up from 0h 00m to 1h 32m, and the card gets a soft glow.
 
+Stopwatch (live card only, Oksana, 2026-12-03): the "Start avoiding" button on the live card is a real button and works as a stopwatch (the Figma Timer button, Design Assets node 9:436). Click: it starts counting from 0:00:00 and shows the running time with a stop square, white on the Active red. Click again: it stops; the time stays on the light grey button with the play triangle, and the next click carries on from there (no reset). It keeps counting while the reader scrolls on. Once used, the scroll no longer shows it pressed. Its name for screen readers: "Start avoiding", then "Stop avoiding" while it runs, then "Resume avoiding, 0:00:38 so far" when stopped. The rest of the card stays hidden from screen readers. The small cards (reduced motion, no JS) stay pictures.
+
 Phone (under 768px): pinned like desktop, arranged for a narrow screen: title on top, the live card full width, then three short progress bars in a row with only the active step's title and text below them. Reduced motion and no JS: three stacked blocks, each with its text and a small card in that step's final state.
 
 ## Transition 3 to 4 · Into the clouds

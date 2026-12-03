@@ -783,3 +783,13 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 
 - Oksana: the scroll cue ("Scroll down. Slowly is fine.") in black. It now uses --color-text-primary (was --color-text-secondary). It is one shared component (base.css), so the intro's "Scroll down" turns black too, like the intro's lines. Contrast on the hero's hills: 3.5:1 at the worst spot, about 6.3:1 typical (was 1.3 to 2.6:1). CLAUDE.md's color note updated.
 - Oksana: the hero's "How to play" text link takes the Primary button's type: --text-small (14px) and --line-height-button (20px), medium (was 16px). Set on .text-link (base.css); the hero is its only user. Measured at 1440 and 390: both 14/20 medium, centered on the same line.
+
+## 2026-12-03 · How to play: the live card's button is a stopwatch
+
+- Oksana: the "Start avoiding" button on the live demo card works as a stopwatch, from the Figma Timer button (Design Assets node 9:436: Default and Active types, each with hover and pressed).
+- Behavior: click starts counting from 0:00:00 (H:MM:SS), white on red with a stop square. Click again stops it: the time stays, on the light grey with the play triangle; the next click carries on (no reset, Oksana's choice). It reads the real clock (checked every 250 ms, HTP_STOPWATCH_TICK_MS in config.js) and keeps counting while the reader scrolls on. Once used, the scroll's level 3 no longer shows it pressed.
+- Active red: #D92F4D (new --color-red-500, role --color-accent-live), darkened from Figma's #E33C58 because white 14px text on it is 4.2:1; now 4.7:1 (Oksana chose the darker red). White text: new role --color-text-inverse.
+- Width: 136px (Figma), so the button does not jump when the label turns into a time; digits are tabular.
+- Accessibility: a real <button>. The card stays hidden from screen readers except the button (aria-hidden moved from the card to its top row, fields and tracked line). Its name changes only with its state: "Start avoiding", "Stop avoiding", "Resume avoiding, 0:00:38 so far", so screen readers do not hear every second. Global focus ring.
+- Scope: the live card only (every screen size with motion). The small cards (reduced motion, no JS) stay pictures.
+- Checked at 1440x900 and 390x844: mouse click, Space and Enter start, stop and resume; the time freezes when stopped and carries on; nothing covers the button; the accessibility tree shows only the button; level 3 shows no pressed shadow once used; no console errors; production build passes.

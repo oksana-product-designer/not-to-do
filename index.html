@@ -216,19 +216,20 @@
             </ol>
             <!-- Live demo card: pinned layout only. htp.js moves it through the three levels with the scroll. -->
             <div class="htp__demo">
-              <div class="htp-card htp-card--level-3 htp-card--live" aria-hidden="true">
-              <div class="htp-card__top">
+              <!-- The card is a picture (hidden from screen readers) except its button, a working stopwatch (htp.js) -->
+              <div class="htp-card htp-card--level-3 htp-card--live">
+              <div class="htp-card__top" aria-hidden="true">
                 <span class="htp-card__title"><span class="htp-card__title-text">Prototype for usability testing</span><span class="htp-card__caret"></span></span>
                 <span class="htp-card__pill">Waffle Cone Project</span>
               </div>
-              <div class="htp-card__fields">
+              <div class="htp-card__fields" aria-hidden="true">
                 <span class="htp-card__field"><span class="htp-card__label">When:</span> <span class="htp-card__value">Today, 2:00 PM</span></span>
                 <span class="htp-card__field"><span class="htp-card__label">Instead:</span> <span class="htp-card__value htp-card__instead"><span class="htp-card__icon">🎮</span> Video gaming</span></span>
                 <span class="htp-card__field"><span class="htp-card__label">Estimation:</span> <span class="htp-card__value htp-card__estimate">3h</span></span>
               </div>
               <div class="htp-card__bottom">
-                <span><span class="htp-card__tracked">1h 32m</span> <span class="htp-card__tracked-label">tracked</span></span>
-                <span class="htp-card__button">Start avoiding <svg class="htp-card__play" viewBox="0 0 10 12" aria-hidden="true" focusable="false"><path d="M0 0l10 6-10 6z" /></svg></span>
+                <span aria-hidden="true"><span class="htp-card__tracked">1h 32m</span> <span class="htp-card__tracked-label">tracked</span></span>
+                <button class="htp-card__button htp-card__stopwatch" type="button"><span class="htp-card__time">Start avoiding</span> <svg class="htp-card__play" viewBox="0 0 10 12" aria-hidden="true" focusable="false"><path d="M0 0l10 6-10 6z" /></svg><svg class="htp-card__stop" viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect width="10" height="10" rx="1" /></svg></button>
               </div>
             </div>
             </div>

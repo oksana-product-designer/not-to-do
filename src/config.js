@@ -45,6 +45,7 @@ export const WIPE_CLEAR = 0.85; // the veil has sunk away: Problem fully uncover
 export const HTP_TYPE_SHARE = 0.55; // share of level 1 used to type the title; the estimate ticks up in the rest
 export const HTP_SHUFFLE_TURNS = 3; // times the Instead reel spins through the options before landing
 export const HTP_COUNT_SHARE = 0.8; // share of level 3 used to count the tracked time up
+export const HTP_STOPWATCH_TICK_MS = 250; // how often the live card's stopwatch checks the clock (it shows whole seconds)
 
 // day.js
 export const DAY_TICK_MS = 1200; // each time ticks up from the previous one over this long

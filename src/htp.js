@@ -5,7 +5,7 @@
 // Reduced motion and no JS: the stacked blocks from the HTML, everything in its final state, no movement.
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { LANDING_MIN_HERO_MS, PROBLEM_EXIT_SHIFT, HTP_TYPE_SHARE, HTP_SHUFFLE_TURNS, HTP_COUNT_SHARE } from './config.js';
+import { LANDING_MIN_HERO_MS, PROBLEM_EXIT_SHIFT, HTP_TYPE_SHARE, HTP_SHUFFLE_TURNS, HTP_COUNT_SHARE, HTP_STOPWATCH_TICK_MS } from './config.js';
 import { WIPE_SMOOTHING } from './wipe.js';
 import { addLanding, entranceDone } from './landing.js';
 
@@ -155,11 +155,52 @@ export function initHtp() {
     },
   });
 
+  // Stopwatch: the live card's Start avoiding button really times (htp.css draws its states).
+  if (card) initStopwatch(card.querySelector('.htp-card__stopwatch'));
+
   // Level buttons: go to the start of that level's share of the pinned scroll.
   buttons.forEach((button, i) => {
     button.addEventListener('click', () => {
       const top = trigger.start + (trigger.end - trigger.start) * ((i + 0.02) / levels.length);
       window.scrollTo({ top });
     });
+  });
+}
+
+// Stopwatch on the live card (Figma Timer button). First click: counts up from 0:00:00, white on red with a stop
+// square. Next click: stops, the time stays on the grey button with the play triangle; the click after carries on
+// from there (no reset). It reads the real clock, so it stays right however often it ticks, and keeps counting
+// while the reader scrolls on. Screen readers hear its state, not every second: "Start avoiding", "Stop avoiding",
+// "Resume avoiding, 0:00:38 so far".
+const clock = (ms) => {
+  const all = Math.floor(ms / 1000);
+  return `${Math.floor(all / 3600)}:${String(Math.floor(all / 60) % 60).padStart(2, '0')}:${String(all % 60).padStart(2, '0')}`;
+};
+
+function initStopwatch(button) {
+  const time = button && button.querySelector('.htp-card__time');
+  if (!time) return;
+  let saved = 0; // time counted before the current run, in ms
+  let startedAt = 0; // when the current run started (0: not running)
+  let timer = 0;
+  const elapsed = () => saved + (startedAt ? performance.now() - startedAt : 0);
+  const show = () => { const text = clock(elapsed()); if (time.textContent !== text) time.textContent = text; };
+
+  button.addEventListener('click', () => {
+    if (startedAt) {
+      saved = elapsed();
+      startedAt = 0;
+      clearInterval(timer);
+      show();
+      button.classList.replace('is-running', 'is-stopped');
+      button.setAttribute('aria-label', `Resume avoiding, ${clock(saved)} so far`);
+    } else {
+      startedAt = performance.now();
+      show();
+      timer = setInterval(show, HTP_STOPWATCH_TICK_MS);
+      button.classList.remove('is-stopped');
+      button.classList.add('is-running');
+      button.setAttribute('aria-label', 'Stop avoiding');
+    }
   });
 }

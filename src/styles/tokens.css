@@ -134,6 +134,7 @@
   --color-blue-300: #9fc8ef;
   --color-pink-400: #ff96ea;
   --color-yellow-400: #facc15;
+  --color-red-500: #d92f4d;                /* the running timer: darkened from Figma's #E33C58 so white text passes AA (4.7:1) (Oksana, 2026-12-03) */
   --alpha-10: 10%;
   --alpha-20: 20%;
   --alpha-25: 25%;
@@ -153,6 +154,8 @@
   --color-border-strong: var(--color-gray-500);
   --color-border-sky: color-mix(in srgb, var(--color-gray-900) var(--alpha-35), transparent);
   --color-accent-brand: var(--color-pink-400);
+  --color-accent-live: var(--color-red-500);       /* a running timer (How to play's stopwatch) */
+  --color-text-inverse: var(--color-white);        /* text on a saturated fill (the running timer) */
   --color-accent-highlight: var(--color-yellow-400); /* High score's "Sample week" badge; the lit task's checkbox in Ways out (fill and outline) */
   --color-overlay-hover: color-mix(in srgb, var(--color-gray-900) var(--alpha-10), transparent);
   --color-overlay-pressed: color-mix(in srgb, var(--color-gray-900) var(--alpha-20), transparent);
