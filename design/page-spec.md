@@ -1,5 +1,7 @@
 # Page spec: Not To Do landing (option C2 "Corporate game")
 
+Waitlist version (branch `waiting-list`, Oksana, 2026-12-03): the app is not open yet. The one CTA is "Join the waitlist"; it opens the Waitlist modal (end of this file). No Log in. Published on Netlify.
+
 The 3D scene stays fixed behind the page. Scrolling moves the camera from sky to hills. One focal message per screen.
 
 Priority markers (0 to 5) show the order of attention, one per screen.
@@ -32,14 +34,13 @@ Motion:
 
 ## Floating nav (appears after the intro)
 
-Not To Do · How to play · Full day · Ways out · High score · Log in · [Start avoiding]
+Not To Do · How to play · Full day · Ways out · High score · [Join the waitlist]
 
 - Not To Do: wordmark, links to the hero.
 - How to play, Full day, Ways out, High score: section links, the short names of the four content sections (their titles are full sentences, too long for the header). The link of the section in view is highlighted. No highlight on the hero or on Final (the call to action has no link).
-- Log in: same muted style as the section links, placed right next to Start avoiding.
-- Start avoiding: the only filled element.
+- Join the waitlist: the only filled element; opens the Waitlist modal. No Log in (waitlist version).
 - Tablet (768 to 1279px): the same row. The pill is too narrow to center the four links on it, so they center in the room between the wordmark and the buttons, a little closer together.
-- Phone (under 768px): Not To Do · [Start avoiding] · Menu. Menu opens a panel under the pill: How to play, Full day, Ways out, High score, Log in.
+- Phone (under 768px): Not To Do · [Join the waitlist] · Menu. Menu opens a panel under the pill: How to play, Full day, Ways out, High score.
 - Look: a floating white pill, centered, inset from the top.
 - Hidden during the intro. When the hero is reached it slides down and fades in, first in the hero entrance, with the headline right after it. It slides back up when the reader scrolls back into the intro.
 
@@ -49,7 +50,7 @@ Scene: deep blue sky, one small cloud drifting.
 
 - H1: Climb nothing. Track everything.
 - Sub: Not To Do logs the work you dodge, what you do instead, and how long you get away with it.
-- Primary: Start avoiding · Secondary link: How to play
+- Primary: Join the waitlist (opens the Waitlist modal) · Secondary link: How to play
 - Entrance: each headline word rises up through its own invisible window, one after another (80 ms apart, 1.1 s each, long soft landing), straightening from a 4 degree tilt as it lands. Order: the header slides down first; 120 ms later the words start; then, each 120 ms after the previous, starting 120 ms after the last word starts: the sub, the button row, the scroll cue. Each fades in, rises 16px and comes out of a 6px blur over 0.8 s (the button row also grows from 94%); the header slides down instead of rising. It waits 2 s after the intro hands over (hills first), or starts at once when the reader scrolls or skips to the hero. The idle dip shows the headline rising into the peek. Scrolling back up into the intro resets it, so it plays again. Reduced motion or no JS: shown static.
 - Scroll cue: Scroll down. Slowly is fine.
 
@@ -184,7 +185,7 @@ Scene: the camera settles low, the hills fill the lower half of the screen, the 
 
 - H2: Ready player none?
 - Sub: Your tasks will wait. They always do.
-- Primary: Start avoiding (#signup)
+- Primary: Join the waitlist (opens the Waitlist modal)
 
 Hand-over from High score, the same exit as How to play (Oksana, 2026-12-02): High score scrolls away with the page while its card fades and drifts up 40px, accelerating away, gone by the time it is half way off the screen; the camera settles low meanwhile. No glide. Final appears in place once it is at the top. Reversible.
 
@@ -192,7 +193,7 @@ Layout: one group in the sky, no card, no dark fill, with the Content sections s
 
 Motion: appears in place once the section reaches the top: the title words rise through their windows, then the sub settles, then the button. Scrolling back up resets it, so it plays again. Reduced motion and no JS: everything final, still. Resting point: a downward scroll stops on it.
 
-Start avoiding is a plain link. The Spline file's click gust cannot be triggered from page code (it only reacts to a pointer press inside the scene's own sealed frame), so the button does not play it (Oksana, 2026-12-01).
+Join the waitlist opens the Waitlist modal. The Spline file's click gust cannot be triggered from page code (it only reacts to a pointer press inside the scene's own sealed frame), so the button does not play it (Oksana, 2026-12-01).
 
 ## Footer
 
@@ -200,6 +201,31 @@ At the bottom of Final's screen, visible together with it, over the hills (Oksan
 
 - Not To Do · Built during work hours.
 - © 2026 Not To Do
+
+## Waitlist modal
+
+Opened by every "Join the waitlist" (header, hero, Final). A white card over the page (Figma Assets: the "Forgot password" card for the form, "Check your email" for the confirmation, the popups' close icon), built with the existing tokens. The page behind it does not scroll; a light Main Black veil covers it.
+
+Form:
+- Title (Imbue): Get in line.
+- Sub: We'll email you once, when Not To Do opens. No rush.
+- Divider
+- Label: Email address · field with a mail icon, placeholder: What is your email?
+- Primary button, full width: Join the waitlist
+- Close: an ✕ at the top right (hidden name: Close)
+
+Confirmation (after the email is sent):
+- Title: You're on the list.
+- Sub: We'll write when it's ready. Until then, carry on.
+- Secondary button, full width: Close
+
+Errors (one line under the field):
+- That doesn't look like an email address.
+- That didn't go through. Try again in a moment.
+
+Behavior: it opens with the card fading in and rising a little (none with reduced motion), focus in the email field. Esc, the ✕, Close or a click outside the card close it, and focus goes back to the button that opened it. The email goes to Netlify Forms (form "waitlist"). Without JS the button jumps to the form shown in place, and Netlify shows its own thank-you page.
+
+Phone (under 768px): the card is full width with 16px side gutters; it fits 375x667.
 
 ## Copy alternatives (kept for testing)
 
