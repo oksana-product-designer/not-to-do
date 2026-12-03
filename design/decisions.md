@@ -772,3 +772,9 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Pills unchanged: the live ones (32px, 12px caps, no fill, no shadow) are already as quiet as the mock's (36px, 13px, 20% white fill).
 - Measured, before and after, at 1440x900, 768x1024, 390x844, 375x667, with and without reduced motion: row heights (64, 44) and edge gaps (80/80, 32/32) unchanged. Phones: more task names shorten with an ellipsis (390: 35 of 80 rows in the loop, was 19; 375: 38, was 22).
 - Contrast: tick on yellow 11.6:1; lit name 6.9:1 or better; names (secondary) unchanged, about 2.9:1 on the darkest sky (accepted before); empty outline 2.9 to 3.4:1 against the sky; the yellow box itself is only 1.1 to 1.7:1 against the sky (it reads by hue and by the tick, and is decorative).
+
+## 2026-12-03 · Ways out: no checkbox on phones
+
+- Oksana: no checkbox on phones (under 768px). Replaces the 16px phone box above: even at 16px it cut off more task names (390: 35 of 80 rows in the loop, was 19).
+- ways.css: the phone media query turns the box and tick off (content: none); the phone-only size overrides are removed. Tablet and up unchanged (22px).
+- Measured again: phones back to the earlier truncation (390: 19 of 80; 375: 22 of 80), rows 44px, edge gaps 32/32; 1440 and 768 unchanged (rows 64px, gaps 80/80, box 22px).

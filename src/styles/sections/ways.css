@@ -23,7 +23,7 @@
   --ways-drift-x-2-duration: 90s;
   --ways-drift-x-3-duration: 80s;
   --ways-lit-duration: 600ms; /* the line drawing, the checkbox ticking and the pill filling or fading back */
-  --ways-check-size: 22px; /* the checkbox before each task name (decorative, drawn by CSS) */
+  --ways-check-size: 22px; /* the checkbox before each task name (decorative, drawn by CSS; none on phones) */
   --ways-check-radius: 7px;
   --ways-check-tick: 13px; /* the tick inside it */
   /* the tick's shape, a stroked check with rounded ends (2px at 13px, like the page's other stroked icons). It is a
@@ -181,7 +181,7 @@
   transform-origin: left center;
   transition: transform var(--ways-lit-duration) var(--ease-enter);
 }
-/* The checkbox before the task name: decorative (pseudo-elements, not focusable, no markup). Empty: a translucent white box
+/* The checkbox before the task name (tablet and up; not on phones): decorative (pseudo-elements, not focusable, no markup). Empty: a translucent white box
    with a dark outline. Lit: yellow, with a Main Black tick drawn left to right, together with the dotted line. */
 .ways__task { position: relative; } /* the tick lies over the box */
 .ways__task::before {
@@ -269,7 +269,7 @@
    The count sits over the middle; the rows behind it are dimmed. No sideways drift. */
 @media (max-width: 767px) {
   .ways { padding-inline: var(--space-4); --ways-bleed: var(--space-4); --ways-row-height: 44px; --ways-pill-height: 24px; --ways-pill-padding-x: var(--space-3); --ways-bubble-max: 22rem; }
-  .ways { --ways-check-size: 16px; --ways-check-radius: 5px; --ways-check-tick: 11px; } /* a task and its pill share one row: a smaller box leaves the name more room */
+  .ways__task::before, .ways__task::after { content: none; } /* no checkbox: a task and its pill share one row, so the name keeps the room (Oksana, 2026-12-03) */
   .ways__stage { container-type: normal; min-height: 0; }
   /* the bubble comes along on phones too, smaller and whiter, so the count reads over the list behind it */
   .ways__center { --ways-bubble: var(--ways-bubble-max); }
