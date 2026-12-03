@@ -4,6 +4,9 @@
 // 2. Close: Esc (the browser does it), the ✕, Close, or a click outside the card; focus goes back to what opened it.
 // 3. Send: the email goes to Netlify Forms in the background (a POST of the form's fields to the site), then the
 //    card shows the confirmation. If it fails, one line under the field says so and the email stays.
+// 4. Phones: the on-screen keyboard covers the bottom of the screen without making the page shorter, so a card
+//    centered on the screen would sit under it. While the modal is open it is centered in the part of the screen
+//    that is still visible (visualViewport), and the email field is kept in view inside the card.
 // Without JS the link jumps to the form shown in place, and it posts the normal way.
 
 export function initWaitlist() {
@@ -33,15 +36,45 @@ export function initWaitlist() {
     else email.removeAttribute('aria-invalid');
   };
 
+  // 4. The visible part of the screen, for waitlist.css: --waitlist-view-top / -bottom (how much is hidden above and
+  // below it, the keyboard) and --waitlist-view-height
+  const view = window.visualViewport;
+  const field = email.closest('.waitlist__field') || email;
+  const fitView = () => {
+    if (!view || !dialog.open) return;
+    const top = Math.max(0, view.offsetTop);
+    const bottom = Math.max(0, document.documentElement.clientHeight - view.offsetTop - view.height);
+    dialog.style.setProperty('--waitlist-view-top', `${Math.round(top)}px`);
+    dialog.style.setProperty('--waitlist-view-bottom', `${Math.round(bottom)}px`);
+    dialog.style.setProperty('--waitlist-view-height', `${Math.round(view.height)}px`);
+    // On a short screen the card scrolls inside itself: bring the email field (and its error line) into view.
+    // The card is scrolled by hand, so the page behind it does not move.
+    if (document.activeElement !== email) return;
+    const card = dialog.getBoundingClientRect();
+    const box = field.getBoundingClientRect();
+    if (box.bottom > card.bottom) dialog.scrollTop += box.bottom - card.bottom;
+    else if (box.top < card.top) dialog.scrollTop -= card.top - box.top;
+  };
+  const watchView = (on) => {
+    if (!view) return;
+    const method = on ? 'addEventListener' : 'removeEventListener';
+    view[method]('resize', fitView);
+    view[method]('scroll', fitView);
+  };
+
   const open = (from) => {
     if (dialog.open) return;
     opener = from || document.activeElement;
     dialog.showModal();
     document.documentElement.classList.add('is-modal-open');
+    watchView(true);
+    fitView();
     if (!steps.form.hidden) email.focus();
   };
   dialog.addEventListener('close', () => {
     document.documentElement.classList.remove('is-modal-open');
+    watchView(false);
+    ['--waitlist-view-top', '--waitlist-view-bottom', '--waitlist-view-height'].forEach((name) => dialog.style.removeProperty(name));
     // After a sign-up, the next opening starts with an empty form again
     if (!steps.done.hidden) { form.reset(); setError(''); show('form'); }
     if (opener && opener.isConnected) opener.focus({ preventScroll: true });

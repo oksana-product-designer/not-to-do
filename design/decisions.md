@@ -827,3 +827,10 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Oksana: the hero's secondary "How to play" text link is removed on the waitlist version, so the hero has one action, Join the waitlist. The header link and the scroll cue still lead to How to play.
 - index.html (the link), page-spec.md (the hero's actions), base.css (the .text-link component, which had no other user, removed).
 - Checked at 1440x900 and 390x844: the button sits centered (720 / 195), 32px under the sub as before; no console errors.
+
+## 2026-12-03 · Waitlist modal above the phone keyboard
+
+- Oksana (on an iPhone, on Netlify): with the keyboard up, the modal sat under it and the email field was hidden. Cause: the keyboard covers the bottom of the screen without making the page shorter, and the modal was centered on the whole screen.
+- Fix: while the modal is open, waitlist.js reads the visible part of the screen (visualViewport) and sets --waitlist-view-top, --waitlist-view-bottom and --waitlist-view-height on it; waitlist.css centers the card in that part and caps its height to it, 16px from each edge. On a screen too short for the whole card, the card scrolls inside itself and the email field (with its error line) is brought into view; the page behind does not move. Without the keyboard, and on desktop, nothing changes.
+- Checked in Chromium with the keyboard faked (visualViewport shrunk to the top 430px of 390x844 and 300px of 375x667), with and without the error line: the card stays inside the visible part, the field is in view, the page does not scroll, and it returns to the middle when the keyboard goes; no console errors.
+- Not checked on a real iPhone or in the iOS Simulator (needs a full Xcode install). On the 375x667 case the Join button scrolls inside the card; the keyboard's Go key sends the form.

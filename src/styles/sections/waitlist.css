@@ -9,7 +9,10 @@
   --waitlist-icon-stroke: 1.5px;
   width: min(100% - 2 * var(--space-4), var(--waitlist-width));
   max-width: none;
-  max-height: calc(100dvh - 2 * var(--space-4));
+  /* Centered in the visible part of the screen: on phones the keyboard hides the bottom of it. waitlist.js sets the
+     three values from visualViewport while the modal is open; without them, the whole screen. */
+  inset: var(--waitlist-view-top, 0px) 0 var(--waitlist-view-bottom, 0px);
+  max-height: calc(var(--waitlist-view-height, 100dvh) - 2 * var(--space-4));
   margin: auto;
   padding: var(--space-5);
   overflow-y: auto;
