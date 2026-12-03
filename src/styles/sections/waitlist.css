@@ -57,7 +57,12 @@ html.is-modal-open { overflow: hidden; } /* the page stays where it is behind th
   .waitlist__close:hover { box-shadow: inset 0 0 0 var(--size-touch-target) var(--color-overlay-hover); }
 }
 
-/* Form: label, the pill field with its mail icon, the error line, then the button */
+/* Form: label, the pill field with its mail icon, the error line, then the button.
+   Field states, from the Figma Input Field (Design Assets 19:57), existing tokens only (Oksana, 2026-12-03):
+   Default: --color-border-strong edge, italic grey placeholder. Typing (focused): the edge turns Main Black
+   (--color-focus-ring) and doubles to 2px, drawn inside so nothing moves; no ring around it. Filled: back to the
+   default edge, the email in Main Black, 14/20 medium. Error: red edge (--color-accent-live) and a 12px semibold
+   red line under the field. */
 .waitlist__form { display: flex; flex-direction: column; gap: var(--space-5); }
 .waitlist__field { display: flex; flex-direction: column; gap: var(--space-1); }
 .waitlist__label { font-size: var(--text-small); line-height: var(--line-height-button); font-weight: var(--weight-medium); color: var(--color-text-secondary); }
@@ -67,26 +72,41 @@ html.is-modal-open { overflow: hidden; } /* the page stays where it is behind th
   gap: var(--space-2);
   min-height: var(--size-touch-target);
   padding: 0 var(--space-3);
-  border: 1px solid var(--color-border-strong); /* darker than Figma, so the field's edge passes AA (Oksana, 2026-12-03) */
+  --waitlist-field-edge: var(--color-border-strong); /* darker than Figma's Default, so the field's edge passes AA (Oksana, 2026-12-03) */
+  border: 1px solid var(--waitlist-field-edge);
   border-radius: var(--radius-pill);
   background: var(--color-surface-default);
-  color: var(--color-text-secondary);
+  color: var(--color-text-secondary); /* the mail icon */
+  transition: border-color var(--duration-micro) var(--ease-enter), box-shadow var(--duration-micro) var(--ease-enter);
 }
-/* the focus ring goes around the whole pill, not the bare input inside it */
-.waitlist__input:has(input:focus-visible) { outline: var(--size-focus-ring) solid var(--color-focus-ring); outline-offset: var(--offset-focus-ring); }
+/* Typing: the darker, 2px edge is the focus mark. The transparent outline only shows in Windows high contrast,
+   where shadows are dropped. */
+.waitlist__input:has(input:focus) {
+  --waitlist-field-edge: var(--color-focus-ring);
+  box-shadow: inset 0 0 0 1px var(--waitlist-field-edge);
+  outline: var(--size-focus-ring) solid transparent;
+  outline-offset: var(--offset-focus-ring);
+}
+/* Error, focused or not (after Typing, so the red wins) */
+.waitlist__input:has(input[aria-invalid="true"]) { --waitlist-field-edge: var(--color-accent-live); }
 .waitlist__input input {
   flex: 1;
   min-width: 0;
   border: 0;
   padding: 0;
   background: transparent;
-  font-size: var(--text-body); /* 16px: smaller text makes phones zoom in when the field is tapped */
+  font-size: var(--text-small); /* Figma 14/20 medium */
+  line-height: var(--line-height-button);
+  font-weight: var(--weight-medium);
   color: var(--color-text-primary);
   outline: none;
 }
-.waitlist__input input::placeholder { font-style: italic; color: var(--color-text-secondary); opacity: 1; }
-.waitlist__input:has(input[aria-invalid="true"]) { border-color: var(--color-accent-live); }
-.waitlist__error { font-size: var(--text-small); line-height: var(--line-height-button); font-weight: var(--weight-medium); color: var(--color-accent-live); }
+/* Touch screens: 16px, because smaller text makes iPhones zoom in when the field is tapped */
+@media (pointer: coarse) {
+  .waitlist__input input { font-size: var(--text-body); }
+}
+.waitlist__input input::placeholder { font-style: italic; font-weight: var(--weight-regular); color: var(--color-text-secondary); opacity: 1; }
+.waitlist__error { font-size: var(--text-caption); line-height: var(--line-height-text); font-weight: var(--weight-strong); color: var(--color-accent-live); } /* Figma 12/16 semibold; 16px has no line-height token, 1.5 (18px) is the closest */
 .waitlist__error:empty { display: none; }
 .waitlist__submit, .waitlist__done { width: 100%; }
 

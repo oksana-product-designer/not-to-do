@@ -811,3 +811,13 @@ Checked: every `var(--x)` in src/ is declared (prototype/varcheck.py); every ren
 - Netlify Forms: the form is static in index.html (name="waitlist", data-netlify, netlify-honeypot="bot-field", hidden form-name). waitlist.js posts the fields url-encoded to the site root; 2xx shows the confirmation, anything else the error and keeps the email. Without JS the link shows the form in place and it posts the normal way. vite.config.js: base '/' when NETLIFY is set.
 - Checked with Playwright at 1440x900, 768x1024, 390x844, 375x667: every CTA opens it; scroll locked; Esc, close icon, Close and backdrop close it with focus back; empty and invalid emails; a faked 500 and 200 (body form-name=waitlist&bot-field=&email=...); reopening shows an empty form; the tallest state (with error) is 351px and fits 375x667; reduced motion; no console errors. Netlify build: form attributes in dist/index.html, asset paths from /; the plain build keeps /not-to-do/.
 - Not checked: a real Netlify submission (needs the deploy and form detection), Safari, a real phone, a screen reader.
+
+## 2026-12-03 · Waitlist: email field states from Figma
+
+- Oksana: the waitlist email field follows the Figma Input Field (Design Assets 19:57: Default, Typing, Filled, Error), existing tokens only. waitlist.css.
+- Default: --color-border-strong edge (kept from before; Figma's #E9E9F4 is 1.2:1), mail icon and italic placeholder in --color-text-secondary.
+- Typing (focused): the edge turns Main Black (--color-focus-ring), as Figma darkens it. Figma keeps it 1px; here it is 2px (1px border plus a 1px inset shadow, so nothing moves), because Main Black against the default grey edge is only about 2.2:1 and the edge is now the only focus mark. The 3px ring around the pill is gone. A transparent outline keeps a focus mark in Windows high contrast.
+- Filled: the default edge, the email in Main Black, 14/20 medium (Figma). Touch screens keep 16px (pointer: coarse), because iPhones zoom into fields with smaller text.
+- Error: red edge (--color-accent-live), 2px while typing; the line under the field is 12px semibold red (--text-caption, --weight-strong; Figma 12/16, no 16px line-height token, so --line-height-text, 18px). 4.7:1 on white.
+- Not used from Figma: the lock icon at the right end of the field (not part of the states; the waitlist field has only the mail icon). Height stays 44px (touch), Figma 40.
+- Checked at 1440x900 and 390x844 (touch): computed edge, shadow and type for each state, screenshots in design/screenshots/waitlist-field-*.
